@@ -114,3 +114,12 @@ Catatan materi kuliah 6: [Note 6](note/note-6.md)
 7. Bangun aplikasi web interaktif berbasis Streamlit dan visualisasi graf Pyvis yang siap di-deploy pada server warga laboratorium maupun server kampus.
 
 Catatan materi kuliah 7: [Note 7](note/note-7.md)
+
+## Note 8 — Citation Analysis
+
+1. Kumpulkan korpus makalah ilmiah melalui *crawling* basis data literatur sesuai kueri riset yang ditentukan.
+2. Ekstrak daftar referensi (*references* / bibliografi) dari masing-masing jurnal yang telah terkumpul.
+3. Bangun representasi graf berarah hubungan antar-paper (*paper-to-paper citation graph*) dari hasil ekstraksi referensi tersebut.
+4. Lakukan analisis kositasi (*co-citation analysis*) untuk mengidentifikasi pasangan jurnal yang sama-sama dirujuk oleh jurnal lain serta memetakan keterkaitan topiknya.
+
+Catatan materi kuliah 8: [Note 8](note/note-8.md)

@@ -1,0 +1,374 @@
+﻿node_id,title,year,venue,doi,role,in_degree,cocitation_degree,weighted_cocitation,degree_centrality,betweenness_centrality,community_id
+W2626778328,Attention Is All You Need,2017,neural information processing systems,10.48550/arxiv.1706.03762,reference,30,208,832,0.5591,0.1087,2
+W2972495969,Direct Speech-to-Speech Translation with a Sequence-to-Sequence Model,2019,Interspeech (USB),10.21437/interspeech.2019-1951,reference,37,169,762,0.4543,0.0602,1
+W3169320628,HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units,2021,IEEE/ACM Transactions on Audio Speech and Language Processing,10.1109/taslp.2021.3122291,reference,26,170,748,0.457,0.0315,1
+W4287072252,Translatotron 2: High-quality direct speech-to-speech translation with voice preservation,2022,International Conference on Machine Learning,10.48550/arxiv.2107.08661,reference,30,148,650,0.3978,0.05,1
+W2101105183,BLEU: a method for automatic evaluation of machine translation,2001,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.3115/1073083.1073135,reference,34,185,624,0.4973,0.1417,2
+W2798362442,A Call for Clarity in Reporting BLEU Scores,2018,Conference on Machine Translation (WMT),10.18653/v1/w18-6319,reference,27,159,614,0.4274,0.0492,1
+W2582956876,Listen and Translate: A Proof of Concept for End-to-End Speech-to-Text Translation,2016,arXiv,10.48550/arxiv.1612.01744,reference,18,159,552,0.4274,0.04,2
+W3180374548,Direct Speech-to-Speech Translation With Discrete Units,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.235,corpus+reference,23,130,527,0.3495,0.0203,1
+W4287854499,Textless Speech-to-Speech Translation on Real Data,2022,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/2022.naacl-main.63,reference,21,125,518,0.336,0.0134,1
+W3099782249,wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,2020,neural information processing systems,,reference,18,142,516,0.3817,0.0203,1
+W4296070387,Enhanced Direct Speech-to-Speech Translation Using Self-supervised Pre-training and Data Augmentation,2022,Interspeech (USB),10.21437/interspeech.2022-11032,reference,17,132,500,0.3548,0.0208,1
+W4226444650,CVSS Corpus and Massively Multilingual Speech-to-Speech Translation,2022,Language Resources and Evaluation Conference (LREC),10.63317/38skf3jhvobn,reference,22,127,497,0.3414,0.0236,1
+W2945700568,MuST-C: a Multilingual Speech Translation Corpus,2019,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n19-1202,reference,19,145,490,0.3898,0.0264,2
+W3098403858,HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis,2020,neural information processing systems,10.48550/arxiv.2010.05646,reference,20,122,434,0.328,0.0151,1
+W2995929068,Common Voice: A Massively-Multilingual Speech Corpus,2019,arXiv,10.48550/arxiv.1912.06670,reference,21,121,419,0.3253,0.028,2
+W3119308075,"VoxPopuli: A Large-Scale Multilingual Speech Corpus for Representation Learning, Semi-Supervised Learning and Interpretation",2021,,10.18653/v1/2021.acl-long.80,reference,12,121,406,0.3253,0.0089,1
+W4311000453,Robust Speech Recognition via Large-Scale Weak Supervision,2023,International Conference on Machine Learning,10.48550/arxiv.2212.04356,reference,21,129,392,0.3468,0.0873,3
+W2127141656,Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks,2006,International Conference on Machine Learning,10.1145/1143844.1143891,reference,15,118,386,0.3172,0.0125,2
+W3175871055,UWSpeech: Speech to Speech Translation for Unwritten Languages,2021,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v35i16.17684,corpus+reference,15,102,384,0.2742,0.0067,1
+W2891066653,Pre-training on high-resource speech recognition improves low-resource speech-to-text translation,2019,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n19-1006,reference,14,123,376,0.3306,0.0307,2
+W3097777922,Conformer: Convolution-augmented Transformer for Speech Recognition,2020,Interspeech (USB),10.21437/interspeech.2020-3015,reference,14,100,350,0.2688,0.0074,1
+W1494198834,Librispeech: An ASR corpus based on public domain audio books,2015,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2015.7178964,reference,13,113,346,0.3038,0.025,1
+W4385570550,UnitY: Two-pass Direct Speech-to-speech Translation with Discrete Units,2023,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2023.acl-long.872,reference,14,99,330,0.2661,0.009,1
+W2136545725,The ATR Multilingual Speech-to-Speech Translation System,2006,IEEE Transactions on Audio Speech and Language Processing,10.1109/tsa.2005.860774,reference,17,86,329,0.2312,0.0061,1
+W2605131327,Sequence-to-Sequence Models Can Directly Translate Foreign Speech,2017,Interspeech (USB),10.21437/interspeech.2017-503,reference,14,98,317,0.2634,0.0191,2
+W3001434439,Multilingual Denoising Pre-training for Neural Machine Translation,2020,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00343,reference,13,99,297,0.2661,0.0111,1
+W2972448360,End-to-End Speech Translation with Knowledge Distillation,2019,Interspeech (USB),10.21437/interspeech.2019-2582,reference,9,107,297,0.2876,0.01,2
+W3007068036,Speech-to-Speech Translation Between Untranscribed Unknown Languages,2019,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),10.1109/asru46091.2019.9003853,reference,11,79,296,0.2124,0.0023,1
+W3173767661,Multilingual Speech Translation from Efficient Finetuning of Pretrained Models,2021,,10.18653/v1/2021.acl-long.68,reference,8,100,280,0.2688,0.0042,2
+W4386142098,SeamlessM4T: Massively Multilingual & Multimodal Machine Translation,2023,arXiv,10.48550/arxiv.2308.11596,reference,17,90,279,0.2419,0.0354,1
+W4385572318,SpeechMatrix: A Large-Scale Mined Corpus of Multilingual Speech-to-Speech Translations,2023,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2023.acl-long.899,reference,13,83,278,0.2231,0.0149,1
+W3196509775,CoVoST 2 and Massively Multilingual Speech Translation,2021,Interspeech (USB),10.21437/interspeech.2021-2027,reference,10,96,269,0.2581,0.009,2
+W2936774411,SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition,2019,Interspeech (USB),10.21437/interspeech.2019-2680,reference,11,85,268,0.2285,0.0068,2
+W2466918907,An Attentional Model for Speech Translation Without Transcription,2016,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n16-1109,reference,9,90,267,0.2419,0.0048,2
+W3054645415,CoVoST 2 and Massively Multilingual Speech-to-Text Translation,2020,arXiv,10.48550/arxiv.2007.10310,corpus+reference,11,92,263,0.2473,0.0174,1
+W3113908264,"Listen, Understand and Translate: Triple Supervision Decouples End-to-end Speech-to-text Translation",2021,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v35i14.17509,reference,7,98,257,0.2634,0.0057,2
+W2933138175,"fairseq: A Fast, Extensible Toolkit for Sequence Modeling",2019,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n19-4009,reference,11,84,252,0.2258,0.0027,2
+W4281789500,TranSpeech: Speech-to-Speech Translation With Bilateral Perturbation,2023,International Conference on Learning Representations,10.48550/arxiv.2205.12523,reference,12,66,241,0.1774,0.0021,1
+W3036601975,wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,2020,neural information processing systems,10.48550/arxiv.2006.11477,reference,9,90,241,0.2419,0.0059,1
+W4319862635,FLEURS: FEW-Shot Learning Evaluation of Universal Representations of Speech,2023,IEEE Spoken Language Technology Workshop (SLT),10.1109/slt54892.2023.10023141,reference,12,82,237,0.2204,0.0141,1
+W4226033575,w2v-BERT: Combining Contrastive Learning and Masked Language Modeling for Self-Supervised Speech Pre-Training,2021,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),10.1109/asru51503.2021.9688253,reference,8,91,229,0.2446,0.0088,1
+W2964161387,Leveraging Weakly Supervised Data to Improve End-to-end Speech-to-text Translation,2019,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2019.8683343,reference,8,83,224,0.2231,0.0096,2
+W3033411150,FastSpeech 2: Fast and High-Quality End-to-End Text to Speech,2021,International Conference on Learning Representations,10.48550/arxiv.2006.04558,reference,10,77,215,0.207,0.0025,1
+W2786891429,End-to-End Automatic Speech Translation of Audiobooks,2018,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2018.8461690,reference,10,72,213,0.1935,0.005,2
+W3037217258,ESPnet-ST: All-in-One Speech Translation Toolkit,2020,Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),10.18653/v1/2020.acl-demos.34,reference,7,82,212,0.2204,0.0105,2
+W4287079508,Direct speech-to-speech translation with discrete units,2021,arXiv,10.48550/arxiv.2107.05604,reference,9,63,205,0.1694,0.0014,1
+W3015698636,Europarl-ST: A Multilingual Corpus for Speech Translation of Parliamentary Debates,2020,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp40776.2020.9054626,reference,7,75,205,0.2016,0.0024,1
+W3142316150,Transformer-Based Direct Speech-To-Speech Translation with Transcoder,2021,IEEE Spoken Language Technology Workshop (SLT),10.1109/slt48900.2021.9383496,reference,8,63,201,0.1694,0.0011,1
+W2889326796,Understanding Back-Translation at Scale,2018,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d18-1045,reference,7,82,200,0.2204,0.005,3
+W3140429000,Speech Resynthesis from Discrete Disentangled Self-Supervised Representations,2021,Interspeech (USB),10.21437/interspeech.2021-475,reference,8,58,195,0.1559,0.0006,1
+W4285077564,No Language Left Behind: Scaling Human-Centered Machine Translation,2022,arXiv,10.48550/arxiv.2207.04672,reference,14,62,188,0.1667,0.0163,1
+W3129009457,On Generative Spoken Language Modeling from Raw Audio,2021,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00430,reference,7,67,185,0.1801,0.0011,1
+W4394642489,"VoxPopuli: A Large-Scale Multilingual Speech Corpus for Representation Learning, Semi-Supervised Learning and Interpretation",2021,arXiv,10.48550/arxiv.2101.00390,reference,8,61,183,0.164,0.0017,1
+PDFREF_708192cf7c,JANUSIII: Speech-to-speech translation in multiple languages,1997,,,reference,8,55,179,0.1478,0.0013,1
+W2788575190,Tied Multitask Learning for Neural Speech Translation,2018,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n18-1008,reference,7,68,178,0.1828,0.0033,2
+W3176711365,Improving Speech Translation by Understanding and Learning from the Auxiliary Text Translation Task,2021,,10.18653/v1/2021.acl-long.328,reference,5,72,176,0.1935,0.0019,2
+W3008549139,Multilingual End-to-End Speech Translation,2019,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),10.1109/asru46091.2019.9003832,reference,7,56,173,0.1505,0.0012,2
+W2885185669,SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing,2018,Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP),10.18653/v1/d18-2012,reference,8,63,162,0.1694,0.0019,2
+W4280601369,Leveraging Pseudo-labeled Data to Improve Direct Speech-to-Speech Translation,2022,Interspeech (USB),10.21437/interspeech.2022-10011,reference,7,53,159,0.1425,0.0018,1
+W3113676066,Consecutive Decoding for Speech-to-text Translation,2020,arXiv,10.48550/arxiv.2009.09737,corpus+reference,4,66,151,0.1774,0.0012,2
+W2995181338,Libri-Light: A Benchmark for ASR with Limited or No Supervision,2020,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp40776.2020.9052942,reference,6,50,147,0.1344,0.0004,1
+W4221153524,Leveraging unsupervised and weakly-supervised data to improve direct speech-to-speech translation,2022,Interspeech (USB),10.21437/interspeech.2022-10938,corpus+reference,6,50,146,0.1344,0.0004,1
+W2970049541,Cross-lingual Language Model Pretraining,2019,neural information processing systems,10.48550/arxiv.1901.07291,reference,5,58,145,0.1559,0.0009,2
+W3126261584,Fused Acoustic and Text Encoding for Multimodal Bilingual Pretraining and Speech Translation,2021,International Conference on Machine Learning,10.48550/arxiv.2102.05766,reference,4,64,145,0.172,0.001,2
+W2963799213,Neural Discrete Representation Learning,2017,neural information processing systems,10.48550/arxiv.1711.00937,reference,6,61,138,0.164,0.0022,2
+W4287890956,Cross-modal Contrastive Learning for Speech Translation,2022,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/2022.naacl-main.376,reference,4,61,136,0.164,0.0021,2
+W2952509486,"fairseq: A Fast, Extensible Toolkit for Sequence Modeling",2019,arXiv,10.48550/arxiv.1904.01038,reference,5,61,135,0.164,0.0009,2
+W3118578889,fairseq S2T: Fast Speech-to-Text Modeling with fairseq,2020,arXiv,10.48550/arxiv.2010.05171,reference,6,57,134,0.1532,0.0026,2
+W3120929527,Findings of the 2020 Conference on Machine Translation (WMT20),2020,Conference on Machine Translation (WMT),10.18653/v1/2020.wmt-1.1,reference,4,58,134,0.1559,0.0005,2
+W2962775040,Augmenting Librispeech with French Translations: A Multimodal Corpus for Direct Speech Translation Evaluation,2018,Language Resources and Evaluation Conference (LREC),10.63317/4tgpdx9xax4j,reference,5,51,131,0.1371,0.0007,2
+W3196833881,End-to-End Speech Translation via Cross-Modal Progressive Training,2021,Interspeech (USB),10.21437/interspeech.2021-1065,reference,4,59,131,0.1586,0.0005,2
+W3176455679,Learning Shared Semantic Space for Speech-to-Text Translation,2021,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),10.18653/v1/2021.findings-acl.195,reference,3,59,131,0.1586,0.0005,2
+W4221163209,STEMM: Self-learning with Speech-text Manifold Mixup for Speech Translation,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.486,reference,3,59,131,0.1586,0.0005,2
+W6910785497,Revisiting End-to-End Speech-to-Text Translation From Scratch,2022,arXiv,10.48550/arxiv.2206.04571,corpus+reference,3,59,131,0.1586,0.0005,2
+W4221155340,mSLAM: Massively multilingual joint pre-training for speech and text,2022,arXiv,10.48550/arxiv.2202.01374,reference,5,50,127,0.1344,0.0007,1
+W1816313093,Neural Machine Translation of Rare Words with Subword Units,2016,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/p16-1162,reference,8,46,123,0.1237,0.0023,2
+W2939710050,wav2vec: Unsupervised Pre-Training for Speech Recognition,2019,Interspeech (USB),10.21437/interspeech.2019-1873,reference,5,50,115,0.1344,0.0012,2
+W3209984917,WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing,2022,IEEE Journal of Selected Topics in Signal Processing,10.1109/jstsp.2022.3188113,reference,5,51,114,0.1371,0.0008,2
+W3034571331,Curriculum Pre-training for End-to-End Speech Translation,2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.344,reference,4,47,114,0.1263,0.0006,2
+W4392903062,Translatotron 3: Speech to Speech Translation with Monolingual Data,2024,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp48485.2024.10448426,reference,8,40,113,0.1075,0.0006,1
+W2284660317,Improving Neural Machine Translation Models with Monolingual Data,2016,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/p16-1009,reference,6,51,113,0.1371,0.0024,3
+W3213018012,Multimodal and Multilingual Embeddings for Large-Scale Speech Mining,2021,neural information processing systems,,reference,6,43,113,0.1156,0.002,1
+W2097203679,Janus-III: speech-to-speech translation in multiple languages,2002,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.1997.599557,reference,6,38,112,0.1022,0.0007,1
+W2973048981,Adapting Transformer to End-to-End Spoken Language Translation,2019,Interspeech (USB),10.21437/interspeech.2019-3045,reference,5,43,110,0.1156,0.0007,2
+W4385573012,SpeechUT: Bridging Speech and Text with Hidden-Unit for Encoder-Decoder Based Speech-Text Pre-training,2022,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2022.emnlp-main.108,reference,4,46,109,0.1237,0.0003,2
+W3198694222,"GigaSpeech: An Evolving, Multi-Domain ASR Corpus with 10,000 Hours of Transcribed Audio",2021,Interspeech (USB),10.21437/interspeech.2021-1965,reference,4,50,109,0.1344,0.0023,2
+W3175809709,NeurST: Neural Speech Translation Toolkit,2021,Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),10.18653/v1/2021.acl-demo.7,reference,3,52,109,0.1398,0.0006,2
+W4372349107,Textless Direct Speech-to-Speech Translation with Discrete Speech Representation,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10096797,reference,6,40,106,0.1075,0.0004,1
+W3172698324,Lightweight Adapter Tuning for Multilingual Speech Translation,2021,arXiv,10.18653/v1/2021.acl-short.103,reference,3,50,105,0.1344,0.0006,2
+W2997436923,Bridging the Gap between Pre-Training and Fine-Tuning for End-to-End Speech Translation,2020,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v34i05.6452,reference,5,38,103,0.1022,0.0004,2
+W4381827575,AudioPaLM: A Large Language Model That Can Speak and Listen,2023,arXiv,10.48550/arxiv.2306.12925,reference,7,38,102,0.1022,0.0008,1
+W2990025607,A Comparative Study on End-to-End Speech to Text Translation,2019,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),10.1109/asru46091.2019.9003774,reference,4,42,102,0.1129,0.0003,2
+W4389600306,Seamless: Multilingual Expressive and Streaming Speech Translation,2023,arXiv,10.48550/arxiv.2312.05187,reference,6,40,100,0.1075,0.01,1
+W4385823048,StyleS2ST: Zero-shot Style Transfer for Direct Speech-to-speech Translation,2023,Interspeech (USB),10.21437/interspeech.2023-648,corpus+reference,5,38,100,0.1022,0.001,1
+W3004753145,CoVoST: A Diverse Multilingual Speech-To-Text Translation Corpus,2020,arXiv,10.48550/arxiv.2002.01320,corpus+reference,5,38,99,0.1022,0.0003,2
+W7133231661,DASpeech: Directed Acyclic Transformer for Fast and High-quality Speech-to-Speech Translation,2023,neural information processing systems,10.52202/075280-3173,reference,5,37,99,0.0995,0.0007,1
+W3095410713,MLS: A Large-Scale Multilingual Dataset for Speech Research,2020,Interspeech (USB),10.21437/interspeech.2020-2826,reference,5,40,98,0.1075,0.0018,1
+W4223622550,Unified Speech-Text Pre-training for Speech Translation and Recognition,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.105,reference,4,45,97,0.121,0.0008,2
+W2980300246,One-to-Many Multilingual End-to-End Speech Translation,2019,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),10.1109/asru46091.2019.9004003,reference,5,34,96,0.0914,0.0002,2
+W3207222250,SLAM: A Unified Encoder for Speech and Language Modeling via Speech-Text Joint Pre-Training,2021,arXiv,10.48550/arxiv.2110.10329,reference,3,45,96,0.121,0.0002,2
+W2901607128,End-to-End Speech Translation with the Transformer,2018,IberSPEECH,10.21437/iberspeech.2018-13,reference,6,34,94,0.0914,0.0007,2
+W3162471442,Task Aware Multi-Task Learning for Speech to Text Tasks,2021,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp39728.2021.9414703,reference,3,45,93,0.121,0.0004,2
+W2936969148,Attention-Passing Models for Robust and Data-Efficient End-to-End Speech Translation,2019,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00270,reference,5,36,89,0.0968,0.0015,2
+W4415796555,TransVIP: Speech to Speech Translation System with Voice and Isochrony Preservation,2024,neural information processing systems,10.52202/079017-2847,reference,4,38,88,0.1022,0.0011,1
+W4385570170,FINDINGS OF THE IWSLT 2023 EVALUATION CAMPAIGN,2023,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2023.iwslt-1.1,reference,6,36,85,0.0968,0.0027,3
+W3167968824,Cascade versus Direct Speech Translation: Do the Differences Still Make a Difference?,2021,arXiv,10.18653/v1/2021.acl-long.224,reference,6,37,85,0.0995,0.0059,3
+W3127012371,The Multilingual TEDx Corpus for Speech Recognition and Translation,2021,Interspeech (USB),10.21437/interspeech.2021-11,reference,5,37,85,0.0995,0.0004,1
+W4372260139,Improving Speech-to-Speech Translation Through Unlabeled Text,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10095578,corpus+reference,3,39,84,0.1048,0.0001,2
+W2938973646,Towards End-to-end Speech-to-text Translation with Two-pass Decoding,2019,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2019.8682801,reference,4,34,81,0.0914,0.0003,2
+W2799473636,TED-LIUM 3: Twice as Much Data and Corpus Repartition for Experiments on Speaker Adaptation,2018,Lecture notes in computer science,10.1007/978-3-319-99579-3_21,reference,4,35,81,0.0941,0.0001,1
+W4372270126,Wav2Seq: Pre-Training Speech-to-Text Encoder-Decoder Models Using Pseudo Languages,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10096988,reference,3,37,77,0.0995,0.0001,2
+W3213029956,XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale,2022,Interspeech (USB),10.21437/interspeech.2022-143,reference,5,31,76,0.0833,0.0001,1
+W3205644108,SpeechT5: Unified-Modal Encoder-Decoder Pre-Training for Spoken Language Processing,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.393,reference,3,36,76,0.0968,0.0001,2
+W4372191700,Joint Pre-Training with Speech and Bilingual Text for Direct Speech to Speech Translation,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10095616,corpus+reference,4,29,75,0.078,0.0001,1
+W2981622296,Analyzing ASR pretraining for low-resource speech-to-text translation,2019,arXiv,10.48550/arxiv.1910.10762,corpus+reference,5,27,72,0.0726,0.0002,2
+W4385764125,Recent Advances in Direct Speech-to-text Translation,2023,International Joint Conference on Artificial Intelligence,10.24963/ijcai.2023/761,reference,4,35,72,0.0941,0.0009,3
+W4378505287,IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages,2023,Transactions on machine learning research,10.48550/arxiv.2305.16307,reference,5,30,71,0.0806,0.0004,1
+W1524333225,The Kaldi Speech Recognition Toolkit,2011,Infoscience (Ecole Polytechnique Fédérale de Lausanne),,reference,4,29,71,0.078,0.0003,2
+W3024869864,"ECAPA-TDNN: Emphasized Channel Attention, Propagation and Aggregation in TDNN Based Speaker Verification",2020,Interspeech (USB),10.21437/interspeech.2020-2650,reference,6,26,70,0.0699,0.0002,1
+W3169905056,Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech,2021,International Conference on Machine Learning,10.48550/arxiv.2106.06103,reference,6,31,69,0.0833,0.0056,1
+W3198299542,Large-Scale Self- and Semi-Supervised Learning for Speech Translation,2021,Interspeech (USB),10.21437/interspeech.2021-1912,reference,3,31,68,0.0833,0.0001,2
+W3176382501,Stacked Acoustic-and-Textual Encoding: Integrating the Pre-trained Models into Speech Translation Encoders,2021,arXiv,10.18653/v1/2021.acl-long.204,reference,4,29,66,0.078,0.0002,2
+W2966095117,MaSS: A Large and Clean Multilingual Corpus of Sentence-aligned Spoken Utterances Extracted from the Bible,2019,arXiv,10.48550/arxiv.1907.12895,reference,4,30,66,0.0806,0.0012,1
+W2973126383,VizSeq: a visual analysis toolkit for text generation tasks,2019,Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP),10.18653/v1/d19-3043,reference,4,23,65,0.0618,0.0,2
+W2989819126,On Using SpecAugment for End-to-End Speech Translation,2019,arXiv,10.48550/arxiv.1911.08876,reference,3,26,63,0.0699,0.0001,2
+W2593011301,Towards speech-to-text translation without speech recognition,2017,Conference of the European Chapter of the Association for Computational Linguistics,10.18653/v1/e17-2076,reference,4,26,60,0.0699,0.0002,2
+W4386566860,Towards Speech to Speech Machine Translation focusing on Indian Languages,2023,Conference of the European Chapter of the Association for Computational Linguistics,10.18653/v1/2023.eacl-demo.19,reference,4,26,59,0.0699,0.0002,1
+W2891205112,LRS3-TED: a large-scale dataset for visual speech recognition,2018,arXiv,10.48550/arxiv.1809.00496,reference,3,27,59,0.0726,0.0,1
+W2886095922,Iterative Back-Translation for Neural Machine Translation,2018,,10.18653/v1/w18-2703,reference,2,29,58,0.078,0.0,2
+W2950169745,Tagged Back-Translation,2019,Conference on Machine Translation (WMT),10.18653/v1/w19-5206,reference,2,29,58,0.078,0.0,2
+W3198217962,Text-Free Prosody-Aware Generative Spoken Language Modeling,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.593,reference,2,29,58,0.078,0.0,2
+W3087597081,COMET: A Neural Framework for MT Evaluation,2020,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2020.emnlp-main.213,reference,5,25,57,0.0672,0.0054,1
+W3012492057,Improved Speech-to-Text Translation with the Fisher and Callhome Spanish–English Speech Translation Corpus,2013,Edinburgh Research Explorer (University of Edinburgh),,reference,5,25,57,0.0672,0.0003,2
+W2905749056,Massively Multilingual Sentence Embeddings for Zero-Shot Cross-Lingual Transfer and Beyond,2019,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00288,reference,3,27,56,0.0726,0.0001,1
+W3102811925,Dual-decoder Transformer for Joint Automatic Speech Recognition and Multilingual Speech Translation,2020,International Conference on Computational Linguistics,10.18653/v1/2020.coling-main.314,reference,2,28,56,0.0753,0.0,2
+W4221161311,"Sample, Translate, Recombine: Leveraging Audio Alignments for Data Augmentation in End-to-end Speech Translation",2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-short.27,reference,2,28,56,0.0753,0.0,2
+W4385570154,CMOT: Cross-modal Mixup via Optimal Transport for Speech Translation,2023,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2023.acl-long.436,reference,2,28,56,0.0753,0.0,2
+W3198959024,Speechformer: Reducing Information Loss in Direct Speech Translation,2021,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2021.emnlp-main.127,reference,2,28,56,0.0753,0.0,2
+W4372265871,M3ST: Mix at Three Levels for Speech Translation,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10095090,reference,2,28,56,0.0753,0.0,2
+W1537859740,On the integration of speech recognition and statistical machine translation,2005,Interspeech (USB),10.21437/interspeech.2005-726,reference,5,21,54,0.0565,0.0,1
+W2762715843,A Very Low Resource Language Speech Corpus for Computational Language Documentation Experiments,2018,Language Resources and Evaluation Conference (LREC),10.63317/52v32ouunucq,reference,4,22,54,0.0591,0.0002,2
+W4385893869,Simple and Effective Unsupervised Speech Translation,2022,arXiv,10.48550/arxiv.2210.10191,corpus+reference,4,25,53,0.0672,0.0007,1
+W2389817599,Speech-to-Speech Translation: A Review,2015,International Journal of Computer Applications,10.5120/ijca2015907079,reference,3,24,53,0.0645,0.0,1
+W2133564696,Neural Machine Translation by Jointly Learning to Align and Translate,2014,arXiv,10.48550/arxiv.1409.0473,reference,5,23,52,0.0618,0.0002,2
+W4378105483,"Scaling Speech Technology to 1,000+ Languages",2023,arXiv,10.48550/arxiv.2305.13516,reference,6,21,51,0.0565,0.0001,1
+W2250342921,chrF: character n-gram F-score for automatic MT evaluation,2015,Conference on Machine Translation (WMT),10.18653/v1/w15-3049,reference,5,22,50,0.0591,0.0001,1
+W3092424727,Fairseq S2T: Fast Speech-to-Text Modeling with Fairseq,2020,,10.18653/v1/2020.aacl-demo.6,reference,4,22,50,0.0591,0.0,1
+W3186200218,FINDINGS OF THE IWSLT 2021 EVALUATION CAMPAIGN,2021,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2021.iwslt-1.1,reference,3,24,50,0.0645,0.0,2
+W3169369929,The Flores-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation,2022,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00474,reference,5,23,49,0.0618,0.0059,1
+W3203407300,WENETSPEECH: A 10000+ Hours Multi-Domain Mandarin Corpus for Speech Recognition,2022,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp43922.2022.9746682,reference,3,22,49,0.0591,0.0,1
+W2964121744,Adam: A Method for Stochastic Optimization,2015,UvA-DARE (University of Amsterdam),,reference,6,19,48,0.0511,0.0006,2
+W2988451549,CCMatrix: Mining Billions of High-Quality Parallel Sentences on the Web,2021,arXiv,10.18653/v1/2021.acl-long.507,reference,3,21,48,0.0565,0.0,1
+W2903739847,Neural Speech Synthesis with Transformer Network,2019,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v33i01.33016706,reference,4,21,47,0.0565,0.0,1
+W4309129001,Speech-to-Speech Translation For A Real-world Unwritten Language,2022,arXiv,10.48550/arxiv.2211.06474,corpus+reference,3,21,47,0.0565,0.0,1
+W2948845926,Exploring Phoneme-Level Speech Representations for End-to-End Speech Translation,2019,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/p19-1179,reference,3,22,47,0.0591,0.0,2
+W3092085609,MuST-C: A multilingual corpus for end-to-end speech translation,2020,Computer Speech & Language,10.1016/j.csl.2020.101155,reference,3,23,46,0.0618,0.0005,1
+W3093933225,MAM: Masked Acoustic Modeling for End-to-End Speech-to-Text Translation,2020,arXiv,10.48550/arxiv.2010.11445,reference,2,22,44,0.0591,0.0,2
+W3181014475,kosp2e: Korean Speech to English Translation Corpus,2021,Interspeech (USB),10.21437/interspeech.2021-1040,reference,2,22,44,0.0591,0.0,2
+W3183859557,Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021,2021,,10.18653/v1/2021.findings-acl,reference,2,22,44,0.0591,0.0,2
+W4235902765,Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing: System Demonstrations,2021,,10.18653/v1/2021.acl-demo,reference,2,22,44,0.0591,0.0,2
+W2525778437,Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation,2016,arXiv,10.48550/arxiv.1609.08144,reference,6,18,43,0.0484,0.0008,2
+W3168867926,LoRA: Low-Rank Adaptation of Large Language Models,2022,International Conference on Learning Representations,10.48550/arxiv.2106.09685,reference,5,20,43,0.0538,0.0029,3
+W3096490862,Self-Training for End-to-End Speech Translation,2020,Interspeech (USB),10.21437/interspeech.2020-2938,reference,4,20,43,0.0538,0.0007,2
+W4402670338,CTC-based Non-autoregressive Textless Speech-to-Speech Translation,2024,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),10.18653/v1/2024.findings-acl.543,reference,3,19,43,0.0511,0.0001,1
+W4372260216,Towards Building Text-to-Speech Systems for the Next Billion Users,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10096069,reference,3,19,41,0.0511,0.0001,1
+W3095950464,Low-Latency Sequence-to-Sequence Speech Recognition and Translation by Partial Hypothesis Selection,2020,Interspeech (USB),10.21437/interspeech.2020-2897,reference,2,20,40,0.0538,0.0,2
+W4406385636,Joint speech and text machine translation for up to 100 languages,2025,Nature,10.1038/s41586-024-08359-z,reference,3,18,39,0.0484,0.0,1
+W2991213871,End-to-end ASR: from Supervised to Semi-Supervised Learning with Modern Architectures,2019,arXiv,10.48550/arxiv.1911.08460,reference,3,17,38,0.0457,0.0,2
+W1522301498,Adam: A Method for Stochastic Optimization,2014,arXiv,10.48550/arxiv.1412.6980,reference,4,17,37,0.0457,0.0002,2
+W2983040767,Unsupervised Cross-lingual Representation Learning at Scale,2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.747,reference,4,17,37,0.0457,0.0,1
+W4402672075,Can We Achieve High-quality Direct Speech-to-Speech Translation without Parallel Speech Data?,2024,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2024.acl-long.392,reference,3,18,37,0.0484,0.0004,1
+W4407231766,High-Fidelity Simultaneous Speech-To-Speech Translation,2025,International Conference on Machine Learning,10.48550/arxiv.2502.03382,reference,3,17,36,0.0457,0.0017,1
+W4206712611,Cascade or Direct Speech Translation? A Case Study,2022,Applied Sciences,10.3390/app12031097,reference,3,17,34,0.0457,0.0004,1
+W3174758275,A Survey on Neural Speech Synthesis,2021,arXiv,10.48550/arxiv.2106.15561,reference,2,17,34,0.0457,0.0,1
+W3178321840,SoundStream: An End-to-End Neural Audio Codec,2021,IEEE/ACM Transactions on Audio Speech and Language Processing,10.1109/taslp.2021.3129994,reference,3,15,33,0.0403,0.0,1
+W4308349017,SpeechT5: Unified-Modal Encoder-Decoder Pre-Training for Spoken Language Processing,2021,arXiv,10.48550/arxiv.2110.07205,reference,3,16,33,0.043,0.0001,1
+W4415255153,Qwen3-Omni Technical Report,2025,arXiv,10.48550/arxiv.2509.17765,reference,3,16,33,0.043,0.0005,1
+W2130942839,Sequence to Sequence Learning with Neural Networks,2014,neural information processing systems,10.48550/arxiv.1409.3215,reference,5,14,32,0.0376,0.0001,2
+W4385571229,Speech-to-Speech Translation for a Real-world Unwritten Language,2023,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),10.18653/v1/2023.findings-acl.307,reference,4,14,32,0.0376,0.0,1
+W2970295111,Facebook FAIR’s WMT19 News Translation Task Submission,2019,Conference on Machine Translation (WMT),10.18653/v1/w19-5333,reference,3,15,32,0.0403,0.0,2
+W3034586846,SimulSpeech: End-to-End Simultaneous Speech to Text Translation,2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.350,reference,3,16,32,0.043,0.0,2
+W4385571996,Proceedings of the 20th International Conference on Spoken Language Translation (IWSLT 2023),2023,,10.18653/v1/2023.iwslt-1,reference,3,16,32,0.043,0.0001,3
+W4367841185,T-Modules: Translation Modules for Zero-Shot Cross-Modal Machine Translation,2022,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2022.emnlp-main.391,reference,2,16,32,0.043,0.0,1
+W4221153068,Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction,2022,International Conference on Learning Representations,10.48550/arxiv.2201.02184,reference,2,16,32,0.043,0.0,1
+W2149327368,A Study of Translation Edit Rate with Targeted Human Annotation,2006,Conference of the Association for Machine Translation in the Americas,,reference,4,15,31,0.0403,0.0,3
+W4402670519,Pushing the Limits of Zero-shot End-to-End Speech Translation,2024,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),10.18653/v1/2024.findings-acl.847,reference,3,15,31,0.0403,0.0001,3
+W4389611346,Multi-Task Self-Supervised Learning Based Tibetan-Chinese Speech-to-Speech Translation,2023,International Conference on Asian Language Processing,10.1109/ialp61005.2023.10337040,reference,2,15,30,0.0403,0.0,1
+W2986963494,Data Efficient Direct Speech-to-Text Translation with Modality Agnostic Meta-Learning,2019,arXiv,10.48550/arxiv.1911.04283,reference,2,15,30,0.0403,0.0,2
+W4385569956,BLASER: A Text-Free Speech-to-Speech Translation Evaluation Metric,2023,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2023.acl-long.504,reference,4,14,29,0.0376,0.0,1
+W2120847449,Signal estimation from modified short-time Fourier transform,1984,IEEE Transactions on Acoustics Speech and Signal Processing,10.1109/tassp.1984.1164317,reference,3,14,29,0.0376,0.0,1
+W2979476256,vq-wav2vec: Self-Supervised Learning of Discrete Speech Representations,2020,International Conference on Learning Representations,10.48550/arxiv.1910.05453,reference,3,14,29,0.0376,0.0002,2
+W2765961751,Unsupervised Machine Translation Using Monolingual Corpora Only,2017,arXiv,10.48550/arxiv.1711.00043,reference,3,14,29,0.0376,0.0008,6
+W4307323391,High Fidelity Neural Audio Compression,2023,Transactions on machine learning research,10.48550/arxiv.2210.13438,reference,3,13,29,0.0349,0.0,1
+W4386805190,LSTM-Based Machine Translation for Madurese-Indonesian,2023,Journal of Applied Data Sciences,10.47738/jads.v4i3.113,corpus+reference,7,13,28,0.0349,0.045,4
+PDFREF_a81aaa56cf,RDrop: Regularized dropout for neural networks,2021,,,reference,3,14,28,0.0376,0.0,1
+W2982399380,"BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.703,reference,3,14,28,0.0376,0.0,1
+W2962753370,SpanBERT: Improving Pre-training by Representing and Predicting Spans,2020,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00300,reference,2,14,28,0.0376,0.0,1
+W3032816972,CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data,2019,arXiv,10.48550/arxiv.1911.00359,reference,2,14,28,0.0376,0.0,1
+W3197324626,PnG BERT: Augmented BERT on Phonemes and Graphemes for Neural TTS,2021,Interspeech (USB),10.21437/interspeech.2021-1757,reference,2,14,28,0.0376,0.0,1
+W2064675550,Long Short-Term Memory,1997,Neural Computation,10.1162/neco.1997.9.8.1735,reference,6,12,27,0.0323,0.0128,2
+W4402671605,StreamSpeech: Simultaneous Speech-to-Speech Translation with Multi-task Learning,2024,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2024.acl-long.485,reference,3,13,26,0.0349,0.0,1
+W2798685342,Word Error Rate Estimation for Speech Recognition: e-WER,2018,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/p18-2004,reference,2,13,26,0.0349,0.0,1
+W3150572638,Fastpitch: Parallel Text-to-Speech with Pitch Prediction,2021,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp39728.2021.9413889,reference,2,13,26,0.0349,0.0,1
+W4404783121,EmphAssess : a Prosodic Benchmark on Assessing Emphasis Transfer in Speech-to-Speech Models,2024,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2024.emnlp-main.30,reference,2,13,26,0.0349,0.0,1
+W2937197076,CMU Wilderness Multilingual Speech Dataset,2019,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2019.8683536,reference,4,12,25,0.0323,0.0,2
+W4404781204,BLASER 2.0: a metric for evaluation and quality estimation of massively multilingual speech and text translation,2024,Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP),10.18653/v1/2024.findings-emnlp.943,reference,4,11,25,0.0296,0.0,1
+W2519091744,WaveNet: A Generative Model for Raw Audio,2016,arXiv,10.48550/arxiv.1609.03499,reference,3,11,25,0.0296,0.0,1
+W2758950307,chrF++: words helping character n-grams,2017,Conference on Machine Translation (WMT),10.18653/v1/w17-4770,reference,3,12,25,0.0323,0.0,3
+W4402670203,FINDINGS OF THE IWSLT 2024 EVALUATION CAMPAIGN,2024,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2024.iwslt-1.1,reference,4,9,24,0.0242,0.0001,3
+W2998386507,Synchronous Speech Recognition and Speech-to-Text Translation with Interactive Decoding,2020,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v34i05.6360,reference,2,12,24,0.0323,0.0,2
+W3039256091,Computational Optimal Transport with Applications to Data Sciences,2019,Foundations and Trends® in Machine Learning,10.1561/2200000073,reference,2,12,24,0.0323,0.0,3
+W3097301532,Bridging the Modality Gap for Speech-to-Text Translation,2020,arXiv,10.48550/arxiv.2010.14920,reference,2,12,24,0.0323,0.0,3
+W2219249508,"MUSAN: A Music, Speech, and Noise Corpus",2015,arXiv,10.48550/arxiv.1510.08484,reference,2,12,24,0.0323,0.0,1
+W4226212120,Regularizing End-to-End Speech Translation with Triangular Decomposition Agreement,2022,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v36i10.21303,reference,2,12,24,0.0323,0.0,2
+W1538023239,Verbmobil: Foundations of Speech-to-Speech Translation,2000,Artificial intelligence,10.1007/978-3-662-04230-4,reference,3,10,23,0.0269,0.0,1
+W3198189804,Survey of Low-Resource Machine Translation,2022,Computational Linguistics,10.1162/coli_a_00446,reference,3,11,22,0.0296,0.0,3
+PDFREF_626996e4bb,Adaptation of Machine Translation Models with Back-Translated Data Using Transductive Data Selection Methods,2019,,,reference,2,11,22,0.0296,0.0,3
+W2949555133,Adaptation of Machine Translation Models with Back-Translated Data Using Transductive Data Selection Methods,2023,Lecture notes in computer science,10.1007/978-3-031-24337-0_40,reference,2,11,22,0.0296,0.0,3
+W3201284524,Terminology-aware sentence mining for NMT domain adaptation: ADAPT’s submission to the Adap-MT 2020 English-to-Hindi AI translation shared task,2020,Dublin City University Open Access Institutional Repository (Dublin City University),,reference,2,11,22,0.0296,0.0,3
+W4404784425,SEACrowd: A Multilingual Multimodal Data Hub and Benchmark Suite for Southeast Asian Languages,2024,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2024.emnlp-main.296,reference,2,11,22,0.0296,0.0,3
+W2896457183,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,2018,arXiv,10.48550/arxiv.1810.04805,reference,2,11,22,0.0296,0.0,2
+W3112092703,Multilingual Speech Translation with Efficient Finetuning of Pretrained Models,2020,arXiv,10.48550/arxiv.2010.12829,reference,2,11,22,0.0296,0.0,1
+W2788381663,Sequence-Based Multi-Lingual Low Resource Speech Recognition,2018,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2018.8461802,reference,2,10,20,0.0269,0.0,2
+W2808640845,Multilingual End-to-End Speech Recognition with A Single Transformer on Low-Resource Languages,2018,arXiv,10.48550/arxiv.1806.05059,reference,2,10,20,0.0269,0.0,2
+W2894835365,"Multilingual Sequence-to-Sequence Speech Recognition: Architecture, Transfer Learning, and Language Modeling",2018,IEEE Spoken Language Technology Workshop (SLT),10.1109/slt.2018.8639655,reference,2,10,20,0.0269,0.0,2
+W2152834109,Prosody Generation for Speech-to-Speech Translation,2006,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2006.1660081,reference,2,10,20,0.0269,0.0,1
+W2292087804,Speech recognition and keyword spotting for low-resource languages : Babel project research at CUED,2014,"White Rose Research Online (University of Leeds, The University of Sheffield, University of York)",,reference,2,10,20,0.0269,0.0,1
+W3144173820,Robust wav2vec 2.0: Analyzing Domain Shift in Self-Supervised Pre-Training,2021,Interspeech (USB),10.21437/interspeech.2021-236,reference,2,10,20,0.0269,0.0,1
+W4318621015,Pre-training for Speech Translation: CTC Meets Optimal Transport,2023,International Conference on Machine Learning,10.48550/arxiv.2301.11716,reference,2,10,20,0.0269,0.0,3
+W4415433212,Scheduled Interleaved Speech-Text Training for Speech-to-Speech Translation with LLMs,2025,Interspeech (USB),10.21437/interspeech.2025-1595,reference,2,10,20,0.0269,0.0,1
+W2964243274,Natural TTS Synthesis by Conditioning Wavenet on MEL Spectrogram Predictions,2018,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2018.8461368,reference,5,8,19,0.0215,0.0,1
+W4387891768,SALMONN: Towards Generic Hearing Abilities for Large Language Models,2024,International Conference on Learning Representations,10.48550/arxiv.2310.13289,reference,3,9,19,0.0242,0.0004,3
+PDFREF_5c4f146290,Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality,2023,,,reference,3,8,18,0.0215,0.0,3
+W4318718936,BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models,2023,International Conference on Machine Learning,10.48550/arxiv.2301.12597,reference,3,8,18,0.0215,0.0,3
+W1902237438,Effective Approaches to Attention-based Neural Machine Translation,2015,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d15-1166,reference,3,9,18,0.0242,0.0001,2
+W2963609956,Tacotron: Towards End-to-End Speech Synthesis,2017,Interspeech (USB),10.21437/interspeech.2017-1452,reference,3,9,18,0.0242,0.0,1
+W3017258074,Speech Translation and the End-to-End Promise: Taking Stock of Where We Are,2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.661,reference,3,9,18,0.0242,0.0008,3
+W4313679638,Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers,2023,arXiv,10.48550/arxiv.2301.02111,reference,3,9,18,0.0242,0.0,1
+W4372346850,DSPGAN: A Gan-Based Universal Vocoder for High-Fidelity TTS by Time-Frequency Domain Supervision from DSP,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10095105,reference,2,9,18,0.0242,0.0,1
+W2980463663,LibriVoxDeEn: A Corpus for German-to-English Speech Translation and German Speech Recognition,2019,arXiv,10.48550/arxiv.1910.07924,reference,2,9,18,0.0242,0.0,1
+W3156404059,Samanantar: The Largest Publicly Available Parallel Corpora Collection for 11 Indic Languages,2022,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00452,reference,2,9,18,0.0242,0.0,1
+W3213618310,Towards Building ASR Systems for the Next Billion Users,2022,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v36i10.21327,reference,2,9,18,0.0242,0.0,1
+W3097627357,Dnsmos: A Non-Intrusive Perceptual Objective Speech Quality Metric to Evaluate Noise Suppressors,2021,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp39728.2021.9414878,reference,2,9,18,0.0242,0.0,1
+W4382202818,VideoDubber: Machine Translation with Speech-Aware Length Control for Video Dubbing,2023,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v37i11.26613,reference,2,9,18,0.0242,0.0,1
+W4385823321,CAM++: A Fast and Efficient Network for Speaker Verification Using Context-Aware Masking,2023,Interspeech (USB),10.21437/interspeech.2023-1513,reference,2,9,18,0.0242,0.0,1
+W4386566878,NusaX: Multilingual Parallel Sentiment Dataset for 10 Indonesian Local Languages,2023,Conference of the European Chapter of the Association for Computational Linguistics,10.18653/v1/2023.eacl-main.57,reference,5,6,17,0.0161,0.0004,4
+W2794999731,Low-Resource Speech-to-Text Translation,2018,Interspeech (USB),10.21437/interspeech.2018-1326,reference,4,7,17,0.0188,0.0001,2
+W3039695075,Language-agnostic BERT Sentence Embedding,2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.62,reference,3,8,16,0.0215,0.0,1
+W3181440838,Improving Speech Translation by Understanding and Learning from the Auxiliary Text Translation Task,2021,arXiv,10.48550/arxiv.2107.05782,reference,2,8,16,0.0215,0.0,7
+W4385570101,DUB: Discrete Unit Back-translation for Speech Translation,2023,arXiv,10.48550/arxiv.2305.11411,corpus+reference,2,8,16,0.0215,0.0,7
+W2945078028,Almost Unsupervised Text to Speech and Automatic Speech Recognition,2019,International Conference on Machine Learning,10.48550/arxiv.1905.06791,reference,2,8,16,0.0215,0.0,2
+W4414939355,Qwen3 Technical Report,2025,arXiv,10.48550/arxiv.2505.09388,reference,3,7,15,0.0188,0.0,1
+W3167303983,Beyond English-Centric Multilingual Machine Translation,2020,Journal of Machine Learning Research,10.48550/arxiv.2010.11125,reference,3,7,15,0.0188,0.0,3
+W4285060468,"One Country, 700+ Languages: NLP Challenges for Underrepresented Languages and Dialects in Indonesia",2022,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2022.acl-long.500,reference,3,7,14,0.0188,0.0053,4
+PDFREF_c97fe7aa21,Stanford Alpaca: An Instruction-following LLaMA model,2023,,,reference,2,7,14,0.0188,0.0,3
+W4377130946,"Listen, Think, and Understand",2024,International Conference on Learning Representations,10.48550/arxiv.2305.10790,reference,2,7,14,0.0188,0.0,3
+W4405709862,E-Chat: Emotion-Sensitive Spoken Dialogue System with Large Language Models,2024,International Symposium on Chinese Spoken Language Processing (ISCSLP),10.1109/iscslp63861.2024.10800447,reference,2,7,14,0.0188,0.0,3
+W4388017359,End-to-End Speech Recognition: A Survey,2023,IEEE/ACM Transactions on Audio Speech and Language Processing,10.1109/taslp.2023.3328283,reference,2,7,14,0.0188,0.0,3
+W2945286432,Fluent Translations from Disfluent Speech in End-to-End Speech Translation,2019,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n19-1285,reference,2,7,14,0.0188,0.0,2
+W3033996734,End-to-End Speech-Translation with Knowledge Distillation: FBK@IWSLT2020,2020,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2020.iwslt-1.8,reference,2,7,14,0.0188,0.0,2
+W3037186962,Start-Before-End and End-to-End: Neural Speech Translation by AppTek and RWTH Aachen University,2020,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2020.iwslt-1.3,reference,2,7,14,0.0188,0.0,2
+W3037465386,FINDINGS OF THE IWSLT 2020 EVALUATION CAMPAIGN,2020,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2020.iwslt-1.1,reference,2,7,14,0.0188,0.0,2
+W90695545,Improving speech translation with automatic boundary prediction,2007,Interspeech (USB),10.21437/interspeech.2007-644,reference,2,7,14,0.0188,0.0,2
+W2946200149,"FastSpeech: Fast, Robust and Controllable Text to Speech",2019,neural information processing systems,10.48550/arxiv.1905.09263,reference,2,7,14,0.0188,0.0,1
+W4385570761,BUT Systems for IWSLT 2023 Marathi - Hindi Low Resource Speech Translation Task,2023,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2023.iwslt-1.19,reference,2,7,14,0.0188,0.0,3
+W4385823008,Strategies for Improving Low Resource Speech to Text Translation Relying on Pre-trained ASR Models,2023,Interspeech (USB),10.21437/interspeech.2023-2506,reference,2,7,14,0.0188,0.0,3
+W4415313017,Direct speech-to-speech neural machine translation: A survey,2025,Speech Communication,10.1016/j.specom.2025.103317,reference,2,7,14,0.0188,0.0,1
+W4392793612,Comparison of Adam Optimization and RMS prop in Minangkabau-Indonesian Bidirectional Translation with Neural Machine Translation,2024,JOIV International Journal on Informatics Visualization,10.62527/joiv.8.1.1818,reference,3,6,13,0.0161,0.0,4
+W4392669926,NusaWrites: Constructing High-Quality Corpora for Underrepresented and Extremely Low-Resource Languages,2023,International Joint Conference on Natural Language Processing and Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL),10.18653/v1/2023.ijcnlp-main.60,reference,4,5,12,0.0134,0.0,4
+W2572044271,"Microsoft Speech Language Translation (MSLT) Corpus: The IWSLT 2016 release for English, French and German",2016,,,reference,2,6,12,0.0161,0.0,3
+W2913946806,Parameter-Efficient Transfer Learning for NLP,2019,International Conference on Machine Learning,10.48550/arxiv.1902.00751,reference,2,6,12,0.0161,0.0,3
+W3166908602,BSTC: A Large-Scale Chinese-English Speech Translation Dataset,2021,arXiv,10.18653/v1/2021.autosimtrans-1.5,reference,2,6,12,0.0161,0.0,3
+W2963242190,AISHELL-1: An open-source Mandarin speech corpus and a speech recognition baseline,2017,International Conference on Speech Database and Assessments,10.1109/icsda.2017.8384449,reference,2,6,12,0.0161,0.0,2
+W2883586237,Back-Translation-Style Data Augmentation for end-to-end ASR,2018,IEEE Spoken Language Technology Workshop (SLT),10.1109/slt.2018.8639619,reference,2,6,12,0.0161,0.0,2
+W4389524500,SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities,2023,Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP),10.18653/v1/2023.findings-emnlp.1055,reference,2,6,12,0.0161,0.0,3
+W2941983400,Chinese-Catalan: A Neural Machine Translation Approach Based on Pivoting and Attention Mechanisms,2019,ACM Transactions on Asian and Low-Resource Language Information Processing,10.1145/3312575,reference,2,6,12,0.0161,0.0,4
+W2955686828,The Javanese language at risk? Perspectives from an East Java village,2019,NVA (Nasjonalt vitenarkiv),,reference,2,6,12,0.0161,0.0,4
+W2970109976,Pivot-based Transfer Learning for Neural Machine Translation between Non-English Languages,2019,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d19-1080,reference,2,6,12,0.0161,0.0,4
+W3155572818,Simultaneous Multi-Pivot Neural Machine Translation,2021,arXiv,10.48550/arxiv.2104.07410,reference,2,6,12,0.0161,0.0,4
+W2095705004,Dropout: a simple way to prevent neural networks from overfitting,2014,Journal of Machine Learning Research,,reference,3,5,11,0.0134,0.0,2
+W2970641574,Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,2019,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d19-1410,reference,3,5,11,0.0134,0.0,3
+W3017311573,The State and Fate of Linguistic Diversity and Inclusion in the NLP World,2020,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2020.acl-main.560,reference,5,5,10,0.0134,0.0063,4
+W4394640960,Breaking the Data Barrier: Towards Robust Speech Translation via Adversarial Stability Training,2019,arXiv,10.48550/arxiv.1909.11430,reference,3,5,10,0.0134,0.0053,3
+PDFREF_a087aa64b5,Verbmobil: foundations of speech-tospeech translation,2013,,,reference,2,5,10,0.0134,0.0,1
+PDFREF_cce1715f9d,Seed liveinterpret 2.0: End-to-end simultaneous speech-to-speech translation with your voice,,arXiv,,reference,2,5,10,0.0134,0.0,1
+W4402227281,x comet: Transparent Machine Translation Evaluation through Fine-grained Error Detection,2024,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00683,reference,2,5,10,0.0134,0.0,1
+W7126278909,Qwen3-ASR Technical Report,2026,arXiv,10.48550/arxiv.2601.21337,reference,2,5,10,0.0134,0.0,1
+W2011783148,Some approaches to statistical and finite-state speech-to-speech translation,2003,Computer Speech & Language,10.1016/s0885-2308(03)00028-7,reference,2,5,10,0.0134,0.0,1
+W2139647714,Finite-state speech-to-speech translation,2002,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.1997.599563,reference,2,5,10,0.0134,0.0,1
+W4285158119,Findings of the IWSLT 2022 Evaluation Campaign,2022,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2022.iwslt-1.10,reference,2,5,10,0.0134,0.0,2
+W4225956675,UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022,2022,Interspeech (USB),10.21437/interspeech.2022-439,reference,2,5,10,0.0134,0.0,1
+W4390037801,AfriSpeech-200: Pan-African Accented Speech Dataset for Clinical and General Domain ASR,2023,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00627,reference,2,5,10,0.0134,0.0,1
+W4393027241,MSLM-S2ST: A Multitask Speech Language Model for Textless Speech-to-Speech Translation with Speaker Style Preservation,2024,arXiv,10.48550/arxiv.2403.12408,reference,2,5,10,0.0134,0.0,1
+W4402671149,Speech-to-Speech Translation with Discrete-Unit-Based Style Transfer,2024,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2024.acl-srw.5,corpus+reference,2,5,10,0.0134,0.0,1
+W7131852740,ÌròyìnSpeech: A Multi-purpose Yorùbá Speech Corpus,2024,Language Resources and Evaluation Conference (LREC),10.63317/4vjkomqsg6a8,reference,2,5,10,0.0134,0.0,1
+W7131884028,Indic-TEDST: Datasets and Baselines for Low-Resource Speech to Text Translation,2024,Language Resources and Evaluation Conference (LREC),10.63317/4zgxs245ujee,reference,2,5,10,0.0134,0.0,3
+W2990883877,Improving the role of language model in statistical machine translation (Indonesian-Javanese),2020,International Journal of Electrical and Computer Engineering (IJECE),10.11591/ijece.v10i2.pp2102-2109,reference,3,4,9,0.0108,0.0002,4
+W3116407756,IndoNLU: Benchmark and Resources for Evaluating Indonesian Natural Language Understanding,2020,Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the International Joint Conference on Natural Language Processing (AACL-IJCNLP),10.18653/v1/2020.aacl-main.85,reference,3,4,9,0.0108,0.0,4
+W4400717319,Qwen2-Audio Technical Report,2024,arXiv,10.48550/arxiv.2407.10759,reference,3,4,9,0.0108,0.0,3
+W2625092622,Six Challenges for Neural Machine Translation,2017,arXiv,10.18653/v1/w17-3204,reference,3,4,8,0.0108,0.0005,2
+W2337363174,Transfer Learning for Low-Resource Neural Machine Translation,2016,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d16-1163,reference,3,4,8,0.0108,0.0017,5
+W2964085268,When and Why Are Pre-Trained Word Embeddings Useful for Neural Machine Translation?,2018,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n18-2084,reference,3,4,8,0.0108,0.004,5
+PDFREF_5baf57e52f,Switchboard-1 Release 2 (LDC97S62),1993,,,reference,2,4,8,0.0108,0.0,2
+PDFREF_be00433c19,Unsupervised neural machine translation,2018,,,reference,2,4,8,0.0108,0.0,6
+W2899134946,Towards Unsupervised Speech-to-text Translation,2019,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2019.8683550,reference,2,4,8,0.0108,0.0,6
+W2940544976,The Zero Resource Speech Challenge 2019: TTS Without T,2019,Interspeech (USB),10.21437/interspeech.2019-2904,reference,2,4,8,0.0108,0.0,2
+W3105825505,Effectively pretraining a speech translation decoder with Machine Translation data,2020,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/2020.emnlp-main.644,reference,2,4,8,0.0108,0.0,3
+W4297808394,Representation Learning with Contrastive Predictive Coding,2018,arXiv,10.48550/arxiv.1807.03748,reference,2,4,8,0.0108,0.0,2
+W2982727400,Neural Speech Translation using Lattice Transformations and Graph Networks,2019,Workshop on Graph Based Methods for Natural Language Processing,10.18653/v1/d19-5304,reference,2,4,8,0.0108,0.0,3
+W3175181074,End-to-End Speech Translation with Pre-trained Models and Adapters: UPC at IWSLT 2021,2021,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2021.iwslt-1.11,reference,2,4,8,0.0108,0.0,1
+W3037625699,SRPOL’s System for the IWSLT 2020 End-to-End Speech Translation Task,2020,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2020.iwslt-1.9,reference,2,4,8,0.0108,0.0,3
+W3157233339,Beyond Voice Activity Detection: Hybrid Audio Segmentation for Direct Speech Translation,2021,arXiv,10.48550/arxiv.2104.11710,reference,2,4,8,0.0108,0.0,3
+W4388718054,Qwen-Audio: Advancing Universal Audio Understanding via Unified Large-Scale Audio-Language Models,2023,arXiv,10.48550/arxiv.2311.07919,reference,2,4,8,0.0108,0.0,3
+W4372267440,Effectiveness of Mining Audio and Text Pairs from Public Data for Improving ASR Systems for Low-Resource Languages,2023,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49357.2023.10096933,reference,2,4,8,0.0108,0.0,1
+W2124807415,Moses: open source toolkit for statistical machine translation,2007,,10.3115/1557769.1557821,reference,3,3,6,0.0081,0.0,2
+W2574872930,OpenNMT: Open-Source Toolkit for Neural Machine Translation,2017,Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),10.18653/v1/p17-4012,reference,3,3,6,0.0081,0.0001,2
+W2963432880,Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis,2018,neural information processing systems,10.48550/arxiv.1806.04558,reference,3,3,6,0.0081,0.0,1
+W3169483174,mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer,2021,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/2021.naacl-main.41,reference,3,3,6,0.0081,0.0,2
+W4399365598,Scaling neural machine translation to 200 languages,2024,Nature,10.1038/s41586-024-07335-x,reference,3,3,6,0.0081,0.0,1
+PDFREF_74f883a301,Toward multilingual neural machine translation with universal encoder and decoder,2016,,,reference,2,3,6,0.0081,0.0,2
+W4384918448,Llama 2: Open Foundation and Fine-Tuned Chat Models,2023,arXiv,10.48550/arxiv.2307.09288,reference,2,3,6,0.0081,0.0,3
+W2123301721,METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments,2005,,,reference,2,3,6,0.0081,0.0,3
+W222053410,Statistical Significance Tests for Machine Translation Evaluation.,2004,Conference on Empirical Methods in Natural Language Processing (EMNLP),,reference,2,3,6,0.0081,0.0,2
+W4240592325,Dynamic Time Warping,2007,Springer eBooks,10.1007/978-3-540-74048-3_4,reference,2,3,6,0.0081,0.0,1
+W4386185606,SONAR: Sentence-Level Multimodal and Language-Agnostic Representations,2023,arXiv,10.48550/arxiv.2308.11466,reference,2,3,6,0.0081,0.0,1
+W4402111377,A Unit-based System and Dataset for Expressive Direct Speech-to-Speech Translation,2024,Interspeech (USB),10.21437/interspeech.2024-2548,reference,2,3,6,0.0081,0.0,1
+W4402672020,VoiceCraft: Zero-Shot Speech Editing and Text-to-Speech in the Wild,2024,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2024.acl-long.673,reference,2,3,6,0.0081,0.0,1
+W4285045129,"BibleTTS: a large, high-fidelity, multilingual, and uniquely African speech corpus",2022,Interspeech (USB),10.21437/interspeech.2022-10850,reference,2,3,6,0.0081,0.0,1
+W4283834483,M-Adapter: Modality Adaptation for End-to-End Speech-to-Text Translation,2022,Interspeech (USB),10.21437/interspeech.2022-592,reference,2,3,6,0.0081,0.0,1
+W4385570757,WACO: Word-Aligned Contrastive Learning for Speech Translation,2023,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2023.acl-long.216,reference,2,3,6,0.0081,0.0,1
+W4323304822,MadureseSet: Madurese-Indonesian Dataset,2023,Data in Brief,10.1016/j.dib.2023.109035,corpus+reference,4,2,4,0.0054,0.0,4
+W4409647763,Benchmarking Hindi-to-English direct speech-to-speech translation with synthetic data,2025,Language Resources and Evaluation,10.1007/s10579-025-09827-2,corpus+reference,4,2,4,0.0054,0.0053,10
+W2550821151,Google’s Multilingual Neural Machine Translation System: Enabling Zero-Shot Translation,2017,Transactions of the Association for Computational Linguistics,10.1162/tacl_a_00065,reference,3,2,4,0.0054,0.0,5
+W2958953787,Massively Multilingual Neural Machine Translation in the Wild: Findings and Challenges,2019,arXiv,10.48550/arxiv.1907.05019,reference,3,2,4,0.0054,0.0001,5
+W4412889660,Towards Building Large Scale Datasets and State-of-the-Art Automatic Speech Translation Systems for 14 Indian Languages,2025,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/2025.acl-long.1582,reference,3,2,4,0.0054,0.0,1
+W2888958984,Revisiting Character-Based Neural Machine Translation with Capacity and Compression,2018,Conference on Empirical Methods in Natural Language Processing (EMNLP),10.18653/v1/d18-1461,reference,2,2,4,0.0054,0.0,2
+W2941115821,End-to-End Spoken Language Translation,2019,arXiv,10.48550/arxiv.1904.10760,reference,2,2,4,0.0054,0.0,2
+W3035160371,Self-Training With Noisy Student Improves ImageNet Classification,2020,IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings,10.1109/cvpr42600.2020.01070,reference,2,2,4,0.0054,0.0,3
+W3100732527,Automatic speech recognition: a survey,2020,Multimedia Tools and Applications,10.1007/s11042-020-10073-7,reference,2,2,4,0.0054,0.0,2
+W2789541106,Self-Attention with Relative Position Representations,2018,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/n18-2074,reference,2,2,4,0.0054,0.0,2
+W3005680577,A Simple Framework for Contrastive Learning of Visual Representations,2020,arXiv,10.48550/arxiv.2002.05709,reference,2,2,4,0.0054,0.0,2
+W7126431584,COMET-22: Unbabel-IST 2022 Submission for the Metrics Shared Task,2022,Conference on Machine Translation (WMT),10.18653/v1/2022.wmt-1.52,reference,2,2,4,0.0054,0.0,3
+W3094502228,An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,2020,arXiv,10.48550/arxiv.2010.11929,reference,2,2,4,0.0054,0.0,3
+W3167533889,SpeechBrain: A General-Purpose Speech Toolkit,2021,arXiv,10.48550/arxiv.2106.04624,reference,2,2,4,0.0054,0.0,1
+W4402683096,Leveraging Synthetic Audio Data for End-to-End Low-Resource Speech Translation,2024,arXiv,10.48550/arxiv.2406.17363,corpus+reference,2,2,4,0.0054,0.0,9
+W4412944361,Findings of the IWSLT 2025 Evaluation Campaign,2025,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2025.iwslt-1.44,reference,2,2,4,0.0054,0.0,9
+W1920064753,Use of statistical N-gram models in natural language generation for machine translation,2003,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2003.1198861,reference,2,1,2,0.0027,0.0,3
+W3210548688,"A Study of English-Indonesian Neural Machine Translation with Attention (Seq2Seq, ConvSeq2Seq, RNN, and MHA)",2021,International Conference on Sustainable Information Engineering and Technology (SIET),10.1145/3479645.3479703,reference,2,1,2,0.0027,0.0,2
+W2946091400,Translation of Sentence Lampung-Indonesian Languages with Neural Machine Translation Attention Based Approach,2018,Inovasi Pembangunan Jurnal Kelitbangan,10.35450/jip.v6i02.97,reference,2,1,2,0.0027,0.0,2
+W3082928416,OPUS-MT – Building open translation services for the World,2020,Helda - University of Helsinki Institutional Repository,,reference,2,1,2,0.0027,0.0,2
+W4320801810,ModifiedECS (mECS) Algorithm for Madurese-Indonesian Rule-Based Machine Translation,2022,International Conference of Science and Information Technology in Smart Administration (ICSINTESA),10.1109/icsintesa56431.2022.10041470,corpus+reference,2,1,2,0.0027,0.0,2
+W2134202996,Automatic discovery of a phonetic inventory for unwritten languages for statistical speech synthesis,2014,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2014.6854069,reference,2,1,2,0.0027,0.0,8
+W2507959295,Deriving Phonetic Transcriptions and Discovering Word Segmentations for Speech-to-Speech Translation in Low-Resource Settings,2016,Interspeech (USB),10.21437/interspeech.2016-1319,reference,2,1,2,0.0027,0.0,8
+W2951476960,Generalized Data Augmentation for Low-Resource Translation,2019,Proceedings of the conference - Association for Computational Linguistics. Meeting,10.18653/v1/p19-1579,reference,2,1,2,0.0027,0.0,2
+W3037932933,Layer Normalization,2016,arXiv,10.48550/arxiv.1607.06450,reference,2,1,2,0.0027,0.0,2
+W7160280901,"Parallel Data, Tools and Interfaces in OPUS",2012,Language Resources and Evaluation Conference (LREC),10.63317/59wvhpiwbv7y,reference,2,1,2,0.0027,0.0,1
+W2953063840,Low-Resource Corpus Filtering Using Multilingual Sentence Embeddings,2019,Conference on Machine Translation (WMT),10.18653/v1/w19-5435,reference,2,1,2,0.0027,0.0,1
+W2962788625,Generalized End-to-End Loss for Speaker Verification,2018,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp.2018.8462665,reference,2,1,2,0.0027,0.0,2
+W4392884616,Direct Punjabi to English speech translation using discrete units,2024,arXiv,10.48550/arxiv.2402.15967,corpus+reference,2,1,2,0.0027,0.0,1
+W4393178509,"AudioGPT: Understanding and Generating Speech, Music, Sound, and Talking Head",2024,Proceedings of the AAAI Conference on Artificial Intelligence,10.1609/aaai.v38i21.30570,reference,2,1,2,0.0027,0.0,1
+W3153638094,Long Short-Term Memory to Predict Unique Visitors of an Electronic Journal,2020,International Conference on Science in Information Technology,10.1109/icsitech49800.2020.9392031,reference,2,1,2,0.0027,0.0,4
+W6929519280,Direct Speech to Speech Translation: A Review,2025,arXiv,10.48550/arxiv.2503.04799,corpus+reference,2,1,2,0.0027,0.0,3
+W4401042645,AfriMTE and AfriCOMET: Enhancing COMET to Embrace Under-resourced African Languages,2024,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/2024.naacl-long.334,reference,2,1,2,0.0027,0.0,1
+W4296070422,When Is TTS Augmentation Through a Pivot Language Useful?,2022,Interspeech (USB),10.21437/interspeech.2022-11203,reference,2,1,2,0.0027,0.0,1
+W4388878576,Direct Vs Cascaded Speech-to-Speech Translation Using Transformer,2023,Lecture notes in computer science,10.1007/978-3-031-48312-7_21,reference,2,1,2,0.0027,0.0,1
+W4414790649,UniSS: Unified Expressive Speech-to-Speech Translation with Your Voice,2026,International Conference on Learning Representations,10.48550/arxiv.2509.21144,reference,2,1,2,0.0027,0.0,1
+W4415797171,IndicVoices-R: Unlocking a Massive Multilingual Multi-speaker Speech Corpus for Scaling Indian TTS,2024,neural information processing systems,10.52202/079017-2176,reference,2,1,2,0.0027,0.0,1
+W4384648564,Multilingual Speech-to-Speech Translation into Multiple Target Languages,2023,arXiv,10.48550/arxiv.2307.08655,reference,2,1,2,0.0027,0.0,1
+W4312048190,BEATs: Audio Pre-Training with Acoustic Tokenizers,2023,International Conference on Machine Learning,10.48550/arxiv.2212.09058,reference,2,1,2,0.0027,0.0,3
+W4411119642,AudioBench: A Universal Benchmark for Audio Large Language Models,2025,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),10.18653/v1/2025.naacl-long.218,reference,2,1,2,0.0027,0.0,3
+W4402683071,JHU IWSLT 2024 Dialectal and Low-resource System Description,2024,International Conference on Spoken Language Translation (IWSLT),10.18653/v1/2024.iwslt-1.19,reference,2,1,2,0.0027,0.0,1
+W4414896452,Speech-to-Speech Translation Pipelines for Conversations in Low-Resource Languages,2025,arXiv,10.48550/arxiv.2506.01406,corpus+reference,2,1,2,0.0027,0.0,1
+W4406607037,Tibetan–Chinese speech-to-speech translation based on discrete units,2025,Scientific Reports,10.1038/s41598-025-85782-w,corpus+reference,2,1,2,0.0027,0.0,10

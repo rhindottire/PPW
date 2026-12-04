@@ -233,3 +233,38 @@ Proses pengerjaan: [Book 6](book/book-6.ipynb)
 
 Proses pengerjaan: [Book 7](book/book-7.ipynb)
 
+## Book 8 — Citation Analysis
+
+- **Korpus 2-jalur S2ST & MT (2019–2026)**: Perayapan etis melalui **OpenAlex**
+  (163 kandidat jalur S2ST *low-resource* diambil 60 teratas; 29 makalah jalur Bahasa
+  Madura NLP/MT/Speech) dan **arXiv** (55 pracetak) menghasilkan **111 makalah unik**
+  (82 jalur S2ST *low-resource*, 29 jalur Bahasa Madura; 33 duplikat digabung).
+- **Pengunduhan PDF *Open Access***: Sebanyak **72 dari 111 berkas PDF** (64,9%)
+  berhasil diunduh dan tervalidasi melalui arXiv, OpenAlex OA, ACL Anthology, dan
+  Unpaywall, sedangkan 39 makalah tercatat gagal/*paywall* di `pdf_failed.csv`.
+- **Ekstraksi Referensi Hybrid**: Pengurai PDF (`pypdf`) mengekstrak **2.540 entri
+  daftar pustaka mentah** dari 72 PDF dan merekonsiliasikannya dengan data
+  `referenced_works` OpenAlex (1.644 karya target) serta korpus internal menjadi
+  **3.406 busur sitasi unik** (`2.177 pdf+openalex`, `898 openalex`, `331 pdf`).
+- **Graf Sitasi Berarah**: Terbentuk **2.028 simpul** dan **3.406 busur**
+  (kepadatan **0,000829**, termasuk **144 sitasi internal korpus**), dengan rujukan
+  paling populer *Translatotron* (2019: **37** sitasi), *BLEU* (2001: **34**),
+  *Translatotron 2* (2022: **30**), dan *Attention Is All You Need* (2017: **30**).
+- **Analisis Kositasi ($C = A^T A$)**: Matriks kositasi $107 \times 400$ memetakan
+  **373 simpul** dan **5.619 pasangan kositasi** (bobot $\ge 2$). Pasangan terkuat
+  adalah **Translatotron (2019) ↔ Translatotron 2 (2022)** (**25** rujukan bersama,
+  *Salton cosine* **0,7504**), disusul **Translatotron (2019) ↔ HuBERT (2021)**
+  (**22**) dan **Translatotron (2019) ↔ Direct S2ST with Discrete Units (2022)** (**21**).
+- **Kositasi Kanal Publikasi**: Pertemuan terbanyak terjadi antara **Interspeech ↔ arXiv**
+  (bobot **650**), **Interspeech ↔ NeurIPS** (**414**), dan **ACL ↔ arXiv** (**410**).
+- **Klaster Komunitas & Posisi Skripsi Madura ↔ Indonesia**: Deteksi komunitas
+  menemukan **10 klaster** dengan 4 klaster inti: Klaster 1 (*Direct/Discrete-Unit
+  S2ST*, 158 simpul), Klaster 2 (*Transformer/S2TT & BLEU*, 133 simpul), Klaster 3
+  (*Whisper & Back-Translation*, 53 simpul), dan Klaster 4 (*NLP/MT Regional Indonesia
+  & Madura*, 14 simpul), di mana *LSTM-Based Machine Translation for
+  Madurese-Indonesian* (2023) menjadi jembatan penting (*betweenness centrality*
+  **0,0453**, bobot kositasi **28**), sementara keterhubungan langsung ke klaster
+  *Direct/Textless S2ST* masih terbuka lebar sebagai ruang kebaruan skripsi.
+
+Proses pengerjaan: [Book 8](book/book-8.ipynb)
+

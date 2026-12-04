@@ -1,0 +1,5 @@
+﻿database,track,date,years,total_matched,fetched,status
+OpenAlex,track1_s2st_low_resource,2026-12-04,2019-2026,163,60,ok
+OpenAlex,track2_madurese_mt_speech,2026-12-04,2019-2026,29,29,ok
+arXiv,track1_s2st_low_resource,2026-12-04,2019-2026,66,55,ok
+arXiv,track2_madurese_mt_speech,2026-12-04,2019-2026,0,0,ok

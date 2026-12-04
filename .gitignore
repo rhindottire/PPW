@@ -50,4 +50,9 @@ data/IE/
 # the pipeline output directory stays untracked.
 data/Web-Mining/models/
 
+# Heavy local PDF/API cache/zip bundles for S2ST citation analysis (reproducible via scripts)
+data/Web-Mining/s2st/pdf/
+data/Web-Mining/s2st/cache/
+data/Web-Mining/Tugas_PPW_Citation_Analysis_230411100197.zip
+
 graphify-out

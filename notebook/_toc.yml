@@ -12,6 +12,7 @@ chapters:
       - file: note/note-4
       - file: note/note-5
       - file: note/note-6
+      - file: note/note-8
   - file: book
     sections:
       - file: book/book-1
@@ -20,6 +21,7 @@ chapters:
       - file: book/book-4
       - file: book/book-5
       - file: book/book-6
+      - file: book/book-8
   - file: UTS
   - file: UAS
   - file: CRISP-DM
