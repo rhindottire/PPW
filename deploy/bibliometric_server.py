@@ -1,0 +1,491 @@
+"""FastAPI workbench serving Note 8 S2ST/MT citation, co-citation, and coupling graphs."""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from collections import Counter
+from pathlib import Path
+from typing import Annotated, Any, Literal
+
+import networkx as nx
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
+
+from scripts.citation_network import (
+    build_citation_graph,
+    classify_work_category,
+    compute_bibliographic_coupling,
+    compute_cocitation_analysis,
+    run_sensitivity_sweep,
+    summarize_descriptive_stats,
+)
+from scripts.extract_references import (
+    extract_pdf_text,
+    isolate_references_section,
+    match_pdf_ref_to_canonical,
+    split_reference_entries,
+)
+from scripts.slr_common import normalize_doi, read_csv_rows
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_S2ST_DIR = Path(
+    os.environ.get("PPW_S2ST_DIR", str(ROOT_DIR / "data" / "Web-Mining" / "s2st"))
+)
+STATIC_DIR = Path(__file__).resolve().parent / "bibliometric_static"
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+
+
+class BibliometricRepository:
+    """In-memory data holder and query engine for the citation workbench."""
+
+    def __init__(self, s2st_dir: Path) -> None:
+        self.s2st_dir = s2st_dir
+        slr_path = s2st_dir / "slr" / "papers_corpus.csv"
+        refs_path = s2st_dir / "citations" / "references_normalized.csv"
+        summary_path = s2st_dir / "graphs" / "citation_network.json"
+
+        self.corpus_rows: list[dict[str, str]] = (
+            read_csv_rows(slr_path) if slr_path.exists() else []
+        )
+        self.edge_rows: list[dict[str, str]] = (
+            read_csv_rows(refs_path) if refs_path.exists() else []
+        )
+        self.cite_graph, _ = build_citation_graph(self.corpus_rows, self.edge_rows)
+        self.pagerank_scores: dict[str, float] = (
+            {str(k): float(v) for k, v in nx.pagerank(self.cite_graph).items()}
+            if self.cite_graph.number_of_edges() > 0
+            else {}
+        )
+        self.top_cited: list[dict[str, Any]] = self._build_top_cited()
+        self.canonical_pool: list[dict[str, str]] = self._build_canonical_pool()
+
+        if summary_path.exists():
+            self.summary: dict[str, Any] = json.loads(
+                summary_path.read_text(encoding="utf-8")
+            )
+        else:
+            self.summary = self._compute_summary()
+
+        self.corpus_ref_sets: dict[str, set[str]] = {
+            str(n): {str(v) for _, v in self.cite_graph.out_edges(n)}
+            for n, d in self.cite_graph.nodes(data=True)
+            if "corpus" in str(dict(d).get("role", ""))
+        }
+        self._network_cache: dict[tuple[str, int, int, int, int], dict[str, Any]] = {}
+
+    def _build_top_cited(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for nid, data in self.cite_graph.nodes(data=True):
+            in_deg = int(self.cite_graph.in_degree(nid))
+            if in_deg <= 0:
+                continue
+            title_str = str(data.get("title", ""))
+            rows.append(
+                {
+                    "node_id": str(nid),
+                    "paper_id": str(data.get("paper_id", "")),
+                    "title": title_str,
+                    "year": str(data.get("year", "")),
+                    "venue": str(data.get("venue", "")),
+                    "doi": str(data.get("doi", "")),
+                    "role": str(data.get("role", "")),
+                    "work_category": classify_work_category(title_str),
+                    "in_degree": in_deg,
+                    "out_degree": int(self.cite_graph.out_degree(nid)),
+                    "pagerank": round(self.pagerank_scores.get(str(nid), 0.0), 6),
+                }
+            )
+        rows.sort(key=lambda r: (-int(r["in_degree"]), -float(r["pagerank"])))
+        return rows
+
+    def _build_canonical_pool(self) -> list[dict[str, str]]:
+        pool_map: dict[str, dict[str, str]] = {}
+        for row in self.corpus_rows:
+            cid = (row.get("openalex_id") or "").strip() or row.get("paper_id", "")
+            if cid and cid not in pool_map:
+                pool_map[cid] = {
+                    "target_id": cid,
+                    "target_title": row.get("title", ""),
+                    "target_year": row.get("year", ""),
+                    "target_doi": normalize_doi(row.get("doi", "")),
+                    "target_arxiv_id": row.get("arxiv_id", ""),
+                    "target_venue": row.get("journal", ""),
+                }
+        for edge in self.edge_rows:
+            tid = (edge.get("target_id") or "").strip()
+            if tid and tid not in pool_map:
+                pool_map[tid] = {
+                    "target_id": tid,
+                    "target_title": edge.get("target_title", ""),
+                    "target_year": edge.get("target_year", ""),
+                    "target_doi": normalize_doi(edge.get("target_doi", "")),
+                    "target_arxiv_id": edge.get("target_arxiv_id", ""),
+                    "target_venue": edge.get("target_venue", ""),
+                }
+        return list(pool_map.values())
+
+    def _compute_summary(self) -> dict[str, Any]:
+        cocite = compute_cocitation_analysis(
+            self.cite_graph, min_in_degree=2, min_cocite=2
+        )
+        coupling = compute_bibliographic_coupling(self.cite_graph, min_shared_refs=3)
+        sensitivity = run_sensitivity_sweep(self.cite_graph)
+        desc_stats = summarize_descriptive_stats(self.corpus_rows, self.edge_rows)
+        work_cats = Counter(str(r["work_category"]) for r in self.top_cited)
+        return {
+            "directed_citation_graph": {
+                "nodes": self.cite_graph.number_of_nodes(),
+                "edges": self.cite_graph.number_of_edges(),
+                "density": round(float(nx.density(self.cite_graph)), 6)
+                if self.cite_graph.number_of_nodes() > 1
+                else 0.0,
+                "corpus_nodes": len(self.corpus_rows),
+                "cited_nodes_total": len(self.top_cited),
+                "work_category_counts": dict(work_cats),
+                "internal_corpus_edges": sum(
+                    1
+                    for u, v in self.cite_graph.edges()
+                    if "corpus" in str(self.cite_graph.nodes[u].get("role", ""))
+                    and "corpus" in str(self.cite_graph.nodes[v].get("role", ""))
+                ),
+            },
+            "cocitation_graph": {
+                "matrix_shape": cocite["matrix_shape"],
+                "effective_min_cocite": cocite["effective_min_cocite"],
+                "nodes": cocite["cocite_graph"].number_of_nodes(),
+                "edges": cocite["cocite_graph"].number_of_edges(),
+                "communities": len(cocite["clusters"]),
+                "modularity": cocite["modularity"],
+                "clusters": cocite["clusters"],
+                "top_pairs": cocite["pairs"][:15],
+            },
+            "bibliographic_coupling": {
+                "effective_min_shared": coupling["effective_min_shared"],
+                "nodes": coupling["coupling_graph"].number_of_nodes(),
+                "edges": coupling["coupling_graph"].number_of_edges(),
+                "communities": len(coupling["clusters"]),
+                "modularity": coupling["modularity"],
+                "clusters": coupling["clusters"],
+                "top_pairs": coupling["pairs"][:15],
+            },
+            "sensitivity_analysis": sensitivity,
+            "descriptive_stats": desc_stats,
+        }
+
+    def get_overview(self) -> dict[str, Any]:
+        venues_path = self.s2st_dir / "graphs" / "cocitation_venues.csv"
+        venue_rows = read_csv_rows(venues_path)[:15] if venues_path.exists() else []
+        cocite_themes = self.summary.get("cocitation_graph", {}).get("clusters", [])
+        coupling_themes = self.summary.get("bibliographic_coupling", {}).get(
+            "clusters", []
+        )
+        return {
+            **self.summary,
+            "top_cited": self.top_cited[:25],
+            "cocitation_venues": venue_rows,
+            "cluster_themes": [{"graph_type": "cocitation", **c} for c in cocite_themes]
+            + [{"graph_type": "bibliographic_coupling", **c} for c in coupling_themes],
+        }
+
+    def get_network(
+        self,
+        mode: Literal["cocitation", "coupling", "directed"],
+        min_k: int,
+        min_w: int,
+        min_s: int,
+        max_nodes: int,
+    ) -> dict[str, Any]:
+        """Return interactive nodes, links, clusters, and pair tables for a graph view."""
+        cache_key = (mode, min_k, min_w, min_s, max_nodes)
+        cached = self._network_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        if mode == "directed":
+            selected_rows = self.top_cited[:max_nodes]
+            keep_ids = {r["node_id"] for r in selected_rows}
+            nodes_out = [
+                {
+                    "id": r["node_id"],
+                    "title": r["title"],
+                    "year": r["year"],
+                    "venue": r["venue"],
+                    "doi": r["doi"],
+                    "role": r["role"],
+                    "work_category": r["work_category"],
+                    "base_degree": r["in_degree"],
+                    "weighted_degree": r["in_degree"],
+                    "betweenness": r["pagerank"],
+                    "community_id": 1 if "corpus" in r["role"] else 2,
+                }
+                for r in selected_rows
+            ]
+            links_out = [
+                {"source": str(u), "target": str(v), "weight": 1}
+                for u, v in self.cite_graph.edges()
+                if str(u) in keep_ids and str(v) in keep_ids
+            ]
+            payload = {
+                "mode": mode,
+                "params": {"min_k": min_k, "min_w": min_w, "min_s": min_s},
+                "stats": {
+                    "nodes": self.cite_graph.number_of_nodes(),
+                    "edges": self.cite_graph.number_of_edges(),
+                    "rendered_nodes": len(nodes_out),
+                    "rendered_edges": len(links_out),
+                    "density": self.summary["directed_citation_graph"]["density"],
+                    "communities": 2,
+                    "modularity": 0.0,
+                    "effective_threshold": 1,
+                },
+                "clusters": [
+                    {
+                        "community_id": 1,
+                        "theme_name": "In-Corpus S2ST & Madurese Papers",
+                        "node_count": sum(
+                            1 for n in nodes_out if n["community_id"] == 1
+                        ),
+                    },
+                    {
+                        "community_id": 2,
+                        "theme_name": "External Foundational References",
+                        "node_count": sum(
+                            1 for n in nodes_out if n["community_id"] == 2
+                        ),
+                    },
+                ],
+                "nodes": nodes_out,
+                "links": links_out,
+                "top_pairs": [],
+            }
+            self._network_cache[cache_key] = payload
+            return payload
+
+        if mode == "coupling":
+            res = compute_bibliographic_coupling(self.cite_graph, min_shared_refs=min_s)
+            proj_graph = res["coupling_graph"]
+            node_rows = res["nodes"]
+            pair_rows = res["pairs"]
+            weight_key = "shared_refs_count"
+            base_key = "out_degree"
+            weighted_key = "weighted_coupling"
+            effective = res["effective_min_shared"]
+        else:
+            res = compute_cocitation_analysis(
+                self.cite_graph, min_in_degree=min_k, min_cocite=min_w
+            )
+            proj_graph = res["cocite_graph"]
+            node_rows = res["nodes"]
+            pair_rows = res["pairs"]
+            weight_key = "cocitation_count"
+            base_key = "in_degree"
+            weighted_key = "weighted_cocitation"
+            effective = res["effective_min_cocite"]
+
+        rendered = node_rows[:max_nodes]
+        keep_ids = {str(r["node_id"]) for r in rendered}
+        nodes_out = [
+            {
+                "id": str(r["node_id"]),
+                "title": r["title"],
+                "year": r["year"],
+                "venue": r["venue"],
+                "doi": r.get("doi", ""),
+                "role": r.get("role", "corpus"),
+                "work_category": r.get("work_category", "topical_domain"),
+                "base_degree": int(r.get(base_key, 0)),
+                "weighted_degree": int(r.get(weighted_key, 0)),
+                "betweenness": float(r.get("betweenness_centrality", 0.0)),
+                "community_id": int(r.get("community_id", 1)),
+            }
+            for r in rendered
+        ]
+        links_out = [
+            {
+                "source": str(u),
+                "target": str(v),
+                "weight": int(d.get("weight", 1)),
+            }
+            for u, v, d in proj_graph.edges(data=True)
+            if str(u) in keep_ids and str(v) in keep_ids
+        ]
+        density = (
+            round(float(nx.density(proj_graph)), 4)
+            if proj_graph.number_of_nodes() > 1
+            else 0.0
+        )
+        top_pairs_out = [
+            {
+                "paper_a_title": p["paper_a_title"],
+                "paper_a_year": p["paper_a_year"],
+                "paper_b_title": p["paper_b_title"],
+                "paper_b_year": p["paper_b_year"],
+                "weight": p[weight_key],
+                "salton_cosine": p["salton_cosine"],
+                "jaccard_similarity": p["jaccard_similarity"],
+            }
+            for p in pair_rows[:25]
+        ]
+        payload = {
+            "mode": mode,
+            "params": {"min_k": min_k, "min_w": min_w, "min_s": min_s},
+            "stats": {
+                "nodes": proj_graph.number_of_nodes(),
+                "edges": proj_graph.number_of_edges(),
+                "rendered_nodes": len(nodes_out),
+                "rendered_edges": len(links_out),
+                "density": density,
+                "communities": len(res["clusters"]),
+                "modularity": res["modularity"],
+                "effective_threshold": effective,
+            },
+            "clusters": res["clusters"],
+            "nodes": nodes_out,
+            "links": links_out,
+            "top_pairs": top_pairs_out,
+        }
+        self._network_cache[cache_key] = payload
+        return payload
+
+    def analyze_uploaded_pdf(self, filename: str, raw_bytes: bytes) -> dict[str, Any]:
+        """Extract references from an uploaded PDF and match against known citation graph."""
+        if not raw_bytes:
+            raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+        if len(raw_bytes) > MAX_UPLOAD_BYTES:
+            raise HTTPException(
+                status_code=413, detail="PDF exceeds 25 MB upload limit."
+            )
+
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+            tmp.write(raw_bytes)
+            tmp_path = Path(tmp.name)
+
+        try:
+            full_text = extract_pdf_text(tmp_path, max_pages=100)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=400, detail=f"Unable to parse PDF file: {exc}"
+            ) from exc
+        finally:
+            tmp_path.unlink(missing_ok=True)
+
+        ref_block = isolate_references_section(full_text)
+        used_fallback = False
+        if not ref_block:
+            ref_block = full_text
+            used_fallback = True
+        parsed_refs = split_reference_entries(ref_block)
+
+        extracted: list[dict[str, Any]] = []
+        matched_target_ids: set[str] = set()
+        for idx, ref in enumerate(parsed_refs, start=1):
+            match = match_pdf_ref_to_canonical(ref, self.canonical_pool)
+            tid = match["target_id"] if match else ""
+            if tid:
+                matched_target_ids.add(tid)
+            in_deg = (
+                int(self.cite_graph.in_degree(tid))
+                if tid and tid in self.cite_graph
+                else 0
+            )
+            extracted.append(
+                {
+                    "index": idx,
+                    "title_guess": ref.get("title_guess")
+                    or ref.get("raw_reference", "")[:140],
+                    "year": ref.get("year", ""),
+                    "doi": ref.get("doi", ""),
+                    "arxiv_id": ref.get("arxiv_id", ""),
+                    "matched_target_id": tid,
+                    "matched_title": match["target_title"] if match else "",
+                    "matched_in_degree": in_deg,
+                    "match_status": "matched_known" if match else "unmatched_external",
+                }
+            )
+
+        related_corpus: list[dict[str, Any]] = []
+        for nid, ref_set in self.corpus_ref_sets.items():
+            shared = matched_target_ids & ref_set
+            if not shared:
+                continue
+            node_data = dict(self.cite_graph.nodes[nid])
+            related_corpus.append(
+                {
+                    "node_id": nid,
+                    "paper_id": str(node_data.get("paper_id", "")),
+                    "title": str(node_data.get("title", "")),
+                    "year": str(node_data.get("year", "")),
+                    "venue": str(node_data.get("venue", "")),
+                    "shared_refs_count": len(shared),
+                    "corpus_out_degree": len(ref_set),
+                }
+            )
+        related_corpus.sort(
+            key=lambda r: (-int(r["shared_refs_count"]), str(r["paper_id"]))
+        )
+
+        return {
+            "filename": filename,
+            "used_fulltext_fallback": used_fallback,
+            "extracted_count": len(extracted),
+            "matched_known_count": sum(
+                1 for r in extracted if r["match_status"] == "matched_known"
+            ),
+            "unique_matched_targets": len(matched_target_ids),
+            "extracted_references": extracted[:100],
+            "closest_corpus_papers": related_corpus[:10],
+        }
+
+
+def create_app(s2st_dir: Path | None = None) -> FastAPI:
+    """Instantiate FastAPI application backed by the citation repository."""
+    repo = BibliometricRepository(s2st_dir or DEFAULT_S2ST_DIR)
+    application = FastAPI(
+        title="S2ST & Low-Resource MT Bibliometric Workbench",
+        version="1.0.0",
+    )
+
+    @application.get("/health")
+    def health() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "corpus_papers": len(repo.corpus_rows),
+            "citation_edges": len(repo.edge_rows),
+            "cocitation_nodes": repo.summary["cocitation_graph"]["nodes"],
+            "coupling_nodes": repo.summary["bibliographic_coupling"]["nodes"],
+        }
+
+    @application.get("/")
+    def index() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html")
+
+    @application.get("/api/overview")
+    def overview() -> dict[str, Any]:
+        return repo.get_overview()
+
+    @application.get("/api/network")
+    def network(
+        mode: Literal["cocitation", "coupling", "directed"] = "cocitation",
+        min_k: int = Query(default=2, ge=1, le=20),
+        min_w: int = Query(default=2, ge=1, le=20),
+        min_s: int = Query(default=3, ge=1, le=25),
+        max_nodes: int = Query(default=80, ge=10, le=200),
+    ) -> dict[str, Any]:
+        return repo.get_network(mode, min_k, min_w, min_s, max_nodes)
+
+    @application.post("/api/upload-pdf")
+    async def upload_pdf(file: Annotated[UploadFile, File()]) -> dict[str, Any]:
+        fname = (file.filename or "uploaded.pdf").strip()
+        if not fname.lower().endswith(".pdf"):
+            raise HTTPException(
+                status_code=400, detail="Only .pdf files are supported."
+            )
+        raw_bytes = await file.read()
+        return repo.analyze_uploaded_pdf(fname, raw_bytes)
+
+    return application
+
+
+app = create_app()

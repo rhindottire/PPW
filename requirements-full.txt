@@ -1,0 +1,121 @@
+# ============================================================
+# requirements.txt
+# Proyek          : Pencarian & Penambangan Web (PPW)
+# Environment     : .venv (Python 3.14.7)
+# Cara install    : pip install -r requirements.txt
+# Cara freeze     : pip freeze > requirements.txt (regenerate versi ter-pin)
+# ------------------------------------------------------------
+# NOTE: File ini disusun manual per topik. Versi di bawah ADALAH
+# versi ter-pin dan tersimpan (has been verified working).
+# ============================================================
+
+# ------------------------------------------------------------
+# [1] PRIORITAS KELAS — Ekstraksi konten web
+# ------------------------------------------------------------
+trafilatura==2.2.0
+
+# ------------------------------------------------------------
+# [2] FONDASI WEB SCRAPING & DATA
+# ------------------------------------------------------------
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.1.3
+pandas==3.0.5
+numpy==2.5.2
+matplotlib==3.11.1
+seaborn==0.13.2
+
+# ------------------------------------------------------------
+# [3] JUPYTER / KERNEL (aturan kelas)
+# ------------------------------------------------------------
+ipykernel==7.3.0
+ipython==9.17.1
+jupyterlab==4.6.3
+
+# ------------------------------------------------------------
+# [4] CRAWLING & SCRAPING LANJUTAN
+# ------------------------------------------------------------
+scrapy==2.18.0
+selenium==4.48.0
+webdriver-manager==4.1.2
+
+# ------------------------------------------------------------
+# [5] INFORMATION RETRIEVAL & TEXT MINING
+# ------------------------------------------------------------
+indoNLP==0.3.4
+langid==1.1.6
+rank-bm25==0.2.2
+scikit-learn==1.9.0
+scipy==1.18.1
+nltk==3.10.3
+spacy==3.8.16
+wordcloud==1.9.6
+
+# ------------------------------------------------------------
+# [6] NLP BAHASA INDONESIA (stemmer)
+# ------------------------------------------------------------
+Sastrawi==1.0.1
+
+# ------------------------------------------------------------
+# [7] DEEP LEARNING — PyTorch (CUDA-enabled)
+# ------------------------------------------------------------
+torch==2.14.0
+torchvision==0.29.0
+
+# ------------------------------------------------------------
+# [8] OPSIONAL / DISABLED — framework lain
+# Hanya pilih SATU framework DL (torch ATAU tensorflow), jangan keduanya.
+# ------------------------------------------------------------
+# tensorflow
+
+# ------------------------------------------------------------
+# [9] JUPYTER BOOK — build website (buku daring)
+# ------------------------------------------------------------
+jupyter-book==1.0.4.post1
+
+# ------------------------------------------------------------
+# [10] DEVELOPER TOOLS — formatter & type checker (opencode)
+# ------------------------------------------------------------
+ruff==0.16.6
+pyright==1.1.414
+pyrefly==1.3.2
+
+# ------------------------------------------------------------
+# [11] INFO EXTRACTION / NER — sub-proyek resource/IE
+# gensim: tidak dapat dipasang lewat pip di CPython 3.14;
+# dipasang via skrip reproduksi (lihat seksi [12]).
+# TensorFlow: sengaja tidak dimasukkan (section [8]); bi-LSTM
+# diverifikasi by-inspection, dijalankan di Colab/Kaggle.
+# ------------------------------------------------------------
+python-crfsuite==0.9.12
+sklearn-crfsuite==0.5.0
+flair==0.15.1
+gdown==6.2.0
+gradio==6.15.0
+rapidfuzz==3.14.6
+PyPDF2==3.0.1
+pypdf==6.18.1  # dipakai notebook/IE/02-RuleBased-IE (PDF -> TXT)
+transformers==4.57.6
+huggingface-hub==0.36.2  # pin: transformers 4.57 butuh hub<1.0; gradio 6.15 terima hub>=0.33.5,<2.0; flair butuh >=0.10
+tokenizers==0.22.2
+eli5==0.16.0
+
+# ------------------------------------------------------------
+# [11b] GAGAL / DIKECUALIKAN (Python 3.14)
+# ------------------------------------------------------------
+# - tensorflow    : no wheel cp314; lihat [8].
+# - keras-contrib : repo mati; CRF layer tak pernah terpakai
+#      (notebook DL memakai softmax sebagai layer akhir).
+
+# ------------------------------------------------------------
+# [12] TUGAS 4 — WORD EMBEDDING (gensim / skip-gram)
+# gensim 4.4.0 belum menyediakan wheel CPython 3.14 dan build
+# langsung dari PyPI gagal ('PyLongObject.ob_digit' dihapus di
+# CPython 3.14). Instalasi harus melalui skrip reproduksi:
+#     source .venv/bin/activate && python scripts/install_gensim.py
+# Skrip membangun dari sdist memakai Cython terbaru, lalu
+# memasang stub 'fastss' (source absen pada sdist 4.4.0).
+# Karena tidak bisa dipasang lewat pip, gensim sengaja TIDAK
+# dicantumkan pada daftar dependensi di bawah.
+# ------------------------------------------------------------
+Cython==3.3.0

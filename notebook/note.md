@@ -121,5 +121,6 @@ Catatan materi kuliah 7: [Note 7](note/note-7.md)
 2. Ekstrak daftar referensi (*references* / bibliografi) dari masing-masing jurnal yang telah terkumpul.
 3. Bangun representasi graf berarah hubungan antar-paper (*paper-to-paper citation graph*) dari hasil ekstraksi referensi tersebut.
 4. Lakukan analisis kositasi (*co-citation analysis*) untuk mengidentifikasi pasangan jurnal yang sama-sama dirujuk oleh jurnal lain serta memetakan keterkaitan topiknya.
+5. Lakukan analisis *bibliographic coupling* ($B = A A^T$), evaluasi *modularity*, penamaan tema klaster, uji sensitivitas ambang $(k, w)$, serta penyajian hasil melalui aplikasi web terkontainerisasi Docker.
 
 Catatan materi kuliah 8: [Note 8](note/note-8.md)

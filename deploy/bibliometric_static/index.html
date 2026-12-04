@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S2ST &amp; Low-Resource MT — Bibliometric Workbench</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f2ee;
+      --border: #e2e0d8;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --ink-subtle: #71717a;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-tag {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .nav-tab:hover { background: var(--surface-alt); color: var(--ink); }
+    .nav-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 16px;
+      align-items: start;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .card-body { padding: 16px; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-alt);
+      padding: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .ctrl-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .ctrl-field input, .ctrl-field select {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .ctrl-field input[type="number"] { width: 42px; text-align: right; }
+    .ctrl-field input[type="search"] { font-family: var(--font-sans); font-weight: 400; width: 170px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #1e40af; }
+
+    .canvas-wrap {
+      position: relative;
+      height: 540px;
+      background: #fcfcfa;
+    }
+    canvas#graphCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas#graphCanvas:active { cursor: grabbing; }
+
+    .canvas-status {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .tooltip {
+      position: absolute;
+      display: none;
+      max-width: 300px;
+      background: rgba(24, 24, 27, 0.94);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .legend-bar {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+    }
+    .cluster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .cluster-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .inspector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .inspector-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+    .badge-topic { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .badge-method { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .metrics-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .metric-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      background: var(--surface-alt);
+    }
+    .metric-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+    .metric-box strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    .neighbor-list {
+      list-style: none;
+      max-height: 165px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+    .neighbor-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .neighbor-item:hover { color: var(--accent); }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .upload-box {
+      border: 1px dashed #a1a1aa;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .gap-note {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    a.ext-link { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-size: 11.5px; }
+    a.ext-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1120px) {
+      .workbench-grid { grid-template-columns: 1fr; }
+      .analysis-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .topbar-inner { height: auto; padding: 10px 14px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>S2ST &amp; Low-Resource MT — Bibliometric Workbench</h1>
+        <span class="brand-tag" id="corpusBadge">Loading dataset...</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Workspace Sections">
+        <button class="nav-tab active" data-view="workbench">Network Workbench</button>
+        <button class="nav-tab" data-view="clusters">Clusters &amp; Sensitivity</button>
+        <button class="nav-tab" data-view="extractor">PDF Reference Extractor</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Key Bibliometric Metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">Directed Citation Graph</div>
+        <div class="kpi-value" id="kpiDirected">—</div>
+        <div class="kpi-sub" id="kpiDirectedSub">Loading corpus &amp; edges...</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Co-Citation Network (C = A^T A)</div>
+        <div class="kpi-value" id="kpiCocite">—</div>
+        <div class="kpi-sub" id="kpiCociteSub">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Bibliographic Coupling (B = A A^T)</div>
+        <div class="kpi-value" id="kpiCoupling">—</div>
+        <div class="kpi-sub" id="kpiCouplingSub">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Topical vs Methodological Works</div>
+        <div class="kpi-value" id="kpiCategories">—</div>
+        <div class="kpi-sub" id="kpiCategoriesSub">Work role taxonomy across cited works</div>
+      </article>
+    </section>
+
+    <!-- VIEW 1: NETWORK WORKBENCH -->
+    <section id="view-workbench" class="view-section active">
+      <div class="workbench-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="controls-row">
+              <div class="segmented" role="group" aria-label="Graph Mode">
+                <button class="seg-btn active" data-mode="cocitation">Co-Citation</button>
+                <button class="seg-btn" data-mode="coupling">Coupling</button>
+                <button class="seg-btn" data-mode="directed">Directed</button>
+              </div>
+              <label class="ctrl-field" id="wrapMinK">
+                <span>min k</span>
+                <input id="inputMinK" type="number" min="1" max="15" value="2" />
+              </label>
+              <label class="ctrl-field" id="wrapMinW">
+                <span>min w</span>
+                <input id="inputMinW" type="number" min="1" max="15" value="2" />
+              </label>
+              <label class="ctrl-field" id="wrapMinS" style="display:none;">
+                <span>min s</span>
+                <input id="inputMinS" type="number" min="1" max="20" value="3" />
+              </label>
+              <label class="ctrl-field">
+                <span>Nodes</span>
+                <select id="selectMaxNodes">
+                  <option value="40">40</option>
+                  <option value="60">60</option>
+                  <option value="80" selected>80</option>
+                  <option value="120">120</option>
+                </select>
+              </label>
+            </div>
+            <div class="controls-row">
+              <label class="ctrl-field">
+                <input id="searchNodeInput" type="search" placeholder="Filter paper title / venue..." />
+              </label>
+              <button class="btn" id="btnResetZoom" type="button">Reset View</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <div class="canvas-status" id="canvasStatus">Initializing graph...</div>
+            <div class="tooltip" id="nodeTooltip"></div>
+            <canvas id="graphCanvas"></canvas>
+          </div>
+          <div class="legend-bar" id="clusterLegend"></div>
+        </div>
+
+        <aside class="inspector-stack">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Node Inspector</span>
+              <span class="badge" id="inspectorModeTag">Co-Citation</span>
+            </div>
+            <div class="card-body" id="inspectorBody">
+              <div class="inspector-title" id="insTitle">Select a node on the canvas</div>
+              <div class="badge-row" id="insBadges"></div>
+              <div class="metrics-mini">
+                <div class="metric-box"><span id="insBaseLabel">In-Degree</span><strong id="insBaseVal">—</strong></div>
+                <div class="metric-box"><span>Weighted Deg</span><strong id="insWeightVal">—</strong></div>
+                <div class="metric-box"><span>Betweenness</span><strong id="insBtwVal">—</strong></div>
+              </div>
+              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:8px;" id="insMeta">—</div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-subtle); font-weight:600; margin-bottom:4px;">Connected Partners</div>
+              <ul class="neighbor-list" id="insNeighbors"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" id="pairsCardTitle">Top Co-Cited Pairs</span>
+              <span class="badge" id="pairsCountBadge">—</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Paper Pair</th>
+                    <th class="num">Wt</th>
+                    <th class="num">Salton</th>
+                  </tr>
+                </thead>
+                <tbody id="topPairsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CLUSTERS & SENSITIVITY -->
+    <section id="view-clusters" class="view-section">
+      <div class="analysis-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Named Community Themes (Co-Citation &amp; Coupling)</span>
+          </div>
+          <div class="table-scroll" style="max-height:420px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Graph</th>
+                  <th class="num">ID</th>
+                  <th>Theme Label</th>
+                  <th class="num">Nodes</th>
+                  <th>Lead Paper</th>
+                </tr>
+              </thead>
+              <tbody id="themesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Threshold Sensitivity Sweep (k, w)</span>
+          </div>
+          <div class="card-body">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">k</th>
+                    <th class="num">w</th>
+                    <th class="num">Nodes</th>
+                    <th class="num">Edges</th>
+                    <th class="num">Density</th>
+                    <th class="num">Comm</th>
+                    <th class="num">Q</th>
+                    <th class="num">Max Wt</th>
+                  </tr>
+                </thead>
+                <tbody id="sensitivityTableBody"></tbody>
+              </table>
+            </div>
+            <div class="gap-note" id="madureseGapNote">
+              <strong>Madurese ↔ Indonesian Thesis Positioning:</strong> Co-citation community #5 (<em>Indonesian &amp; Madurese Low-Resource MT</em>, 14 nodes) is bridged primarily by <em>LSTM-Based Machine Translation for Madurese-Indonesian</em> (2023; betweenness 0.0450), while direct edges linking Madurese MT to Cluster #1 (<em>Direct &amp; Discrete-Unit S2ST</em>) remain sparse — highlighting a concrete thesis research gap.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Descriptive Corpus &amp; Reference Year Distribution</span>
+          </div>
+          <div class="card-body">
+            <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px;">Corpus Publication Years (2019–2026)</div>
+            <div id="pubYearBars" style="margin-bottom:16px;"></div>
+            <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px;">Cited Reference Periods</div>
+            <div id="refPeriodBars"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Top Venue Co-Citation Pairs &amp; Top Cited Works</span>
+          </div>
+          <div class="table-scroll" style="max-height:380px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Top Cited Reference / Venue Pair</th>
+                  <th class="num">Year / Cat</th>
+                  <th class="num">Count</th>
+                </tr>
+              </thead>
+              <tbody id="topCitedBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LIVE PDF EXTRACTOR -->
+    <section id="view-extractor" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Live PDF Reference Extraction &amp; Corpus Matching</span>
+          <span class="badge">Hybrid parser: pypdf + normalized target reconciliation</span>
+        </div>
+        <div class="card-body">
+          <form id="pdfUploadForm" class="upload-box">
+            <div>
+              <div style="font-weight:600; margin-bottom:3px;">Upload an academic paper (.pdf)</div>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Extracts bibliography entries live, matches DOIs/arXiv IDs/titles against the 1,963+ known targets, and ranks bibliographically coupled corpus papers.</div>
+            </div>
+            <div class="controls-row">
+              <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" required />
+              <button class="btn btn-primary" id="pdfSubmitBtn" type="submit">Extract &amp; Match</button>
+            </div>
+          </form>
+
+          <div id="pdfStatusText" style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">
+            No PDF uploaded yet. Select a research paper above to inspect live reference matching.
+          </div>
+
+          <div class="analysis-grid" id="pdfResultsGrid" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Closest Bibliographically Coupled Corpus Papers</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Corpus Paper</th>
+                      <th class="num">Year</th>
+                      <th class="num">Shared</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfCoupledBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Extracted &amp; Reconciled References</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="num">#</th>
+                      <th>Parsed Reference</th>
+                      <th class="num">Yr</th>
+                      <th>Match Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfRefsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CLUSTER_PALETTE = [
+      "#1d4ed8",
+      "#d97706",
+      "#047857",
+      "#b91c1c",
+      "#6d28d9",
+      "#0e7490",
+      "#64748b",
+    ];
+
+    const state = {
+      overview: null,
+      network: null,
+      mode: "cocitation",
+      selectedNodeId: null,
+      hoveredNodeId: null,
+      activeClusterId: null,
+      searchQuery: "",
+      nodesSim: [],
+      edgesSim: [],
+      nodeById: new Map(),
+      transform: { x: 0, y: 0, k: 1 },
+      dragNode: null,
+      isPanning: false,
+      panStart: { x: 0, y: 0 },
+    };
+
+    const canvas = document.getElementById("graphCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function clusterColor(cid) {
+      if (!cid || cid < 1) return "#64748b";
+      return CLUSTER_PALETTE[(cid - 1) % CLUSTER_PALETTE.length];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function fmtInt(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    async function loadOverview() {
+      const resp = await fetch("/api/overview");
+      const data = await resp.json();
+      state.overview = data;
+
+      const dc = data.directed_citation_graph || {};
+      const cc = data.cocitation_graph || {};
+      const cp = data.bibliographic_coupling || {};
+      const wc = dc.work_category_counts || {};
+
+      document.getElementById("corpusBadge").textContent =
+        `${dc.corpus_nodes || 0} Corpus Papers • ${fmtInt(dc.edges)} Citations • Host :9001`;
+      document.getElementById("kpiDirected").textContent =
+        `${fmtInt(dc.nodes)} nodes / ${fmtInt(dc.edges)} edges`;
+      document.getElementById("kpiDirectedSub").textContent =
+        `Density ${dc.density ?? 0} • ${dc.internal_corpus_edges || 0} internal corpus links`;
+
+      document.getElementById("kpiCocite").textContent =
+        `${fmtInt(cc.nodes)} nodes / ${fmtInt(cc.edges)} pairs`;
+      document.getElementById("kpiCociteSub").textContent =
+        `${cc.communities || 0} clusters • Modularity Q = ${cc.modularity ?? 0}`;
+
+      document.getElementById("kpiCoupling").textContent =
+        `${fmtInt(cp.nodes)} corpus / ${fmtInt(cp.edges)} pairs`;
+      document.getElementById("kpiCouplingSub").textContent =
+        `${cp.communities || 0} clusters • Modularity Q = ${cp.modularity ?? 0}`;
+
+      document.getElementById("kpiCategories").textContent =
+        `${fmtInt(wc.topical_domain)} / ${fmtInt(wc.methodological_general)}`;
+      document.getElementById("kpiCategoriesSub").textContent =
+        "Topical S2ST/MT works vs general evaluation/architecture works";
+
+      renderAnalysisViews(data);
+    }
+
+    function renderBarList(el, countsObj) {
+      const entries = Object.entries(countsObj || {});
+      const maxVal = Math.max(1, ...entries.map(([, v]) => Number(v)));
+      el.innerHTML = entries
+        .map(([label, val]) => {
+          const pct = Math.round((Number(val) / maxVal) * 100);
+          return `<div class="bar-row">
+            <span style="font-family:var(--font-mono); color:var(--ink-muted);">${escapeHtml(label)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span style="font-family:var(--font-mono); text-align:right; font-variant-numeric:tabular-nums;">${fmtInt(val)}</span>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function renderAnalysisViews(data) {
+      const themesBody = document.getElementById("themesTableBody");
+      themesBody.innerHTML = (data.cluster_themes || [])
+        .map(
+          (row) => `<tr>
+            <td><span class="badge">${row.graph_type === "cocitation" ? "Co-Cite" : "Coupling"}</span></td>
+            <td class="num">#${row.community_id}</td>
+            <td><strong>${escapeHtml(row.theme_name)}</strong></td>
+            <td class="num">${fmtInt(row.node_count)}</td>
+            <td>${escapeHtml((row.lead_paper || "").slice(0, 56))} (${escapeHtml(row.lead_year)})</td>
+          </tr>`
+        )
+        .join("");
+
+      const sensBody = document.getElementById("sensitivityTableBody");
+      sensBody.innerHTML = (data.sensitivity_analysis || [])
+        .map(
+          (row) => `<tr>
+            <td class="num">${row.min_citations_k}</td>
+            <td class="num">${row.min_cocite_w}</td>
+            <td class="num">${fmtInt(row.nodes)}</td>
+            <td class="num">${fmtInt(row.edges)}</td>
+            <td class="num">${Number(row.density).toFixed(4)}</td>
+            <td class="num">${row.communities}</td>
+            <td class="num">${Number(row.modularity).toFixed(4)}</td>
+            <td class="num">${row.top_pair_weight}</td>
+          </tr>`
+        )
+        .join("");
+
+      const desc = data.descriptive_stats || {};
+      renderBarList(document.getElementById("pubYearBars"), desc.corpus_by_year);
+      renderBarList(document.getElementById("refPeriodBars"), desc.references_by_period);
+
+      const madTheme = (data.cluster_themes || []).find(
+        (r) => r.graph_type === "cocitation" && String(r.theme_name || "").includes("Madurese")
+      );
+      if (madTheme) {
+        document.getElementById("madureseGapNote").innerHTML =
+          `<strong>Madurese ↔ Indonesian Thesis Positioning:</strong> Co-citation community #${madTheme.community_id} (<em>${escapeHtml(madTheme.theme_name)}</em>, ${fmtInt(madTheme.node_count)} nodes) is bridged primarily by <em>${escapeHtml(madTheme.lead_paper)}</em> (${escapeHtml(madTheme.lead_year)}), while direct edges linking Madurese MT to Cluster #1 remain sparse — highlighting a concrete thesis research gap.`;
+      }
+
+      const topCitedBody = document.getElementById("topCitedBody");
+      topCitedBody.innerHTML = (data.top_cited || [])
+        .slice(0, 15)
+        .map(
+          (r) => `<tr>
+            <td><strong>${escapeHtml((r.title || "").slice(0, 65))}</strong><div style="font-size:11px; color:var(--ink-subtle);">${escapeHtml(r.venue)}</div></td>
+            <td class="num">${escapeHtml(r.year)}<div style="font-size:10px; color:var(--ink-subtle);">${r.work_category === "methodological_general" ? "Method" : "Topical"}</div></td>
+            <td class="num">${r.in_degree}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    async function loadNetwork() {
+      const k = document.getElementById("inputMinK").value || 2;
+      const w = document.getElementById("inputMinW").value || 2;
+      const s = document.getElementById("inputMinS").value || 3;
+      const maxNodes = document.getElementById("selectMaxNodes").value || 80;
+      const url = `/api/network?mode=${state.mode}&min_k=${k}&min_w=${w}&min_s=${s}&max_nodes=${maxNodes}`;
+
+      document.getElementById("canvasStatus").textContent = "Computing network...";
+      const resp = await fetch(url);
+      const data = await resp.json();
+      state.network = data;
+      state.activeClusterId = null;
+
+      initSimulation(data);
+      renderLegend(data.clusters || []);
+      renderTopPairs(data);
+
+      const firstNode = state.nodesSim[0] || null;
+      selectNode(firstNode ? firstNode.id : null);
+    }
+
+    function initSimulation(data) {
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width || 800;
+      const height = rect.height || 540;
+      const nodes = (data.nodes || []).map((n, idx) => {
+        const comm = Number(n.community_id || 1);
+        const angle = (idx / Math.max(1, data.nodes.length)) * Math.PI * 2 + comm * 0.7;
+        const radius = Math.min(width, height) * (0.14 + (comm % 4) * 0.08);
+        return {
+          ...n,
+          x: width / 2 + Math.cos(angle) * radius,
+          y: height / 2 + Math.sin(angle) * radius,
+          vx: 0,
+          vy: 0,
+          r: Math.max(5.5, Math.min(18, 4.5 + Math.sqrt(Number(n.base_degree || 1)) * 1.9)),
+        };
+      });
+
+      const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+      const links = (data.links || [])
+        .map((l) => ({
+          source: nodeMap.get(l.source),
+          target: nodeMap.get(l.target),
+          weight: Number(l.weight || 1),
+        }))
+        .filter((l) => l.source && l.target);
+
+      // Deterministic fast spring layout pass so graph opens clean immediately
+      const cx = width / 2;
+      const cy = height / 2;
+      const clusterCenters = new Map();
+      const cids = [...new Set(nodes.map((n) => n.community_id))];
+      cids.forEach((cid, i) => {
+        const a = (i / Math.max(1, cids.length)) * Math.PI * 2;
+        clusterCenters.set(cid, {
+          x: cx + Math.cos(a) * Math.min(width, height) * 0.2,
+          y: cy + Math.sin(a) * Math.min(width, height) * 0.2,
+        });
+      });
+
+      for (let iter = 0; iter < 140; iter++) {
+        const alpha = 1 - iter / 145;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const cc = clusterCenters.get(a.community_id) || { x: cx, y: cy };
+          a.vx += (cc.x - a.x) * 0.025 * alpha;
+          a.vy += (cc.y - a.y) * 0.025 * alpha;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            let dx = a.x - b.x;
+            let dy = a.y - b.y;
+            let dist2 = dx * dx + dy * dy + 16;
+            const rep = (1100 * alpha) / dist2;
+            const inv = 1 / Math.sqrt(dist2);
+            const fx = dx * inv * rep * 14;
+            const fy = dy * inv * rep * 14;
+            a.vx += fx;
+            a.vy += fy;
+            b.vx -= fx;
+            b.vy -= fy;
+          }
+        }
+        for (const l of links) {
+          const dx = l.target.x - l.source.x;
+          const dy = l.target.y - l.source.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const strength = Math.min(0.08, 0.012 + l.weight * 0.0025) * alpha;
+          const desired = 78;
+          const pull = (dist - desired) * strength;
+          const px = (dx / dist) * pull;
+          const py = (dy / dist) * pull;
+          l.source.vx += px;
+          l.source.vy += py;
+          l.target.vx -= px;
+          l.target.vy -= py;
+        }
+        for (const n of nodes) {
+          n.vx *= 0.72;
+          n.vy *= 0.72;
+          n.x = Math.max(36, Math.min(width - 36, n.x + n.vx));
+          n.y = Math.max(36, Math.min(height - 36, n.y + n.vy));
+        }
+      }
+
+      state.nodesSim = nodes;
+      state.edgesSim = links;
+      state.nodeById = nodeMap;
+      state.transform = { x: 0, y: 0, k: 1 };
+      updateCanvasStatus();
+      drawGraph();
+    }
+
+    function updateCanvasStatus() {
+      const st = state.network?.stats || {};
+      const label =
+        state.mode === "coupling"
+          ? "Bibliographic Coupling"
+          : state.mode === "directed"
+            ? "Directed Citations"
+            : "Co-Citation";
+      document.getElementById("canvasStatus").textContent =
+        `${label}: showing ${st.rendered_nodes || 0}/${fmtInt(st.nodes)} nodes • ${fmtInt(st.rendered_edges)}/${fmtInt(st.edges)} edges • Q=${Number(st.modularity || 0).toFixed(4)}`;
+    }
+
+    function renderLegend(clusters) {
+      const box = document.getElementById("clusterLegend");
+      box.innerHTML = clusters
+        .slice(0, 7)
+        .map((c) => {
+          const isActive = state.activeClusterId === c.community_id;
+          return `<button type="button" class="cluster-pill ${isActive ? "selected" : ""}" data-cid="${c.community_id}">
+            <span class="dot" style="background:${clusterColor(c.community_id)}"></span>
+            <span>#${c.community_id} ${escapeHtml(c.theme_name)} (${c.node_count})</span>
+          </button>`;
+        })
+        .join("");
+
+      box.querySelectorAll(".cluster-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = Number(btn.dataset.cid);
+          state.activeClusterId = state.activeClusterId === cid ? null : cid;
+          renderLegend(state.network?.clusters || []);
+          drawGraph();
+        });
+      });
+    }
+
+    function renderTopPairs(data) {
+      const titleEl = document.getElementById("pairsCardTitle");
+      const badgeEl = document.getElementById("pairsCountBadge");
+      const body = document.getElementById("topPairsBody");
+      titleEl.textContent =
+        data.mode === "coupling"
+          ? "Top Coupled Corpus Pairs"
+          : data.mode === "directed"
+            ? "Most Cited Works"
+            : "Top Co-Cited Pairs";
+
+      if (data.mode === "directed") {
+        const nodes = data.nodes || [];
+        badgeEl.textContent = `${nodes.length} shown`;
+        body.innerHTML = nodes
+          .slice(0, 15)
+          .map(
+            (n) => `<tr style="cursor:pointer" data-nid="${escapeHtml(n.id)}">
+              <td><strong>${escapeHtml((n.title || "").slice(0, 48))}</strong> (${escapeHtml(n.year)})</td>
+              <td class="num">${n.base_degree}</td>
+              <td class="num">${Number(n.betweenness || 0).toFixed(4)}</td>
+            </tr>`
+          )
+          .join("");
+        body.querySelectorAll("tr").forEach((tr) => {
+          tr.addEventListener("click", () => selectNode(tr.dataset.nid));
+        });
+        return;
+      }
+
+      const pairs = data.top_pairs || [];
+      badgeEl.textContent = `${fmtInt(data.stats?.edges)} total`;
+      body.innerHTML = pairs
+        .slice(0, 15)
+        .map(
+          (p) => `<tr>
+            <td>
+              <div>${escapeHtml((p.paper_a_title || "").slice(0, 42))} (${escapeHtml(p.paper_a_year)})</div>
+              <div style="color:var(--ink-subtle);">↔ ${escapeHtml((p.paper_b_title || "").slice(0, 42))} (${escapeHtml(p.paper_b_year)})</div>
+            </td>
+            <td class="num">${p.weight}</td>
+            <td class="num">${Number(p.salton_cosine).toFixed(3)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function selectNode(nodeId) {
+      state.selectedNodeId = nodeId;
+      const node = state.nodeById.get(nodeId);
+      const modeTag = document.getElementById("inspectorModeTag");
+      modeTag.textContent =
+        state.mode === "coupling"
+          ? "Coupling"
+          : state.mode === "directed"
+            ? "Directed"
+            : "Co-Citation";
+      document.getElementById("insBaseLabel").textContent =
+        state.mode === "coupling" ? "Out-Degree" : "In-Degree";
+
+      if (!node) {
+        document.getElementById("insTitle").textContent = "No node matches current filter";
+        document.getElementById("insBadges").innerHTML = "";
+        document.getElementById("insBaseVal").textContent = "—";
+        document.getElementById("insWeightVal").textContent = "—";
+        document.getElementById("insBtwVal").textContent = "—";
+        document.getElementById("insMeta").textContent = "Adjust thresholds above.";
+        document.getElementById("insNeighbors").innerHTML = "";
+        drawGraph();
+        return;
+      }
+
+      document.getElementById("insTitle").textContent = node.title;
+      const catBadge =
+        node.work_category === "methodological_general"
+          ? `<span class="badge badge-method">Methodological General</span>`
+          : `<span class="badge badge-topic">Topical S2ST/MT</span>`;
+      const clusterObj = (state.network?.clusters || []).find(
+        (c) => Number(c.community_id) === Number(node.community_id)
+      );
+      const clusterText = clusterObj ? `Cluster #${clusterObj.community_id}: ${clusterObj.theme_name}` : `Cluster #${node.community_id}`;
+      document.getElementById("insBadges").innerHTML =
+        `<span class="badge">${escapeHtml(node.year || "n.d.")}</span>${catBadge}<span class="badge" style="color:${clusterColor(node.community_id)}">${escapeHtml(clusterText)}</span>`;
+
+      document.getElementById("insBaseVal").textContent = fmtInt(node.base_degree);
+      document.getElementById("insWeightVal").textContent = fmtInt(node.weighted_degree);
+      document.getElementById("insBtwVal").textContent = Number(node.betweenness || 0).toFixed(4);
+
+      const doiLink = node.doi
+        ? ` • <a class="ext-link" href="https://doi.org/${encodeURIComponent(node.doi)}" target="_blank" rel="noopener">DOI:${escapeHtml(node.doi)}</a>`
+        : "";
+      document.getElementById("insMeta").innerHTML =
+        `Venue: ${escapeHtml(node.venue || "N/A")} • Role: ${escapeHtml(node.role || "paper")}${doiLink}`;
+
+      const neighbors = state.edgesSim
+        .filter((e) => e.source.id === node.id || e.target.id === node.id)
+        .map((e) => ({
+          other: e.source.id === node.id ? e.target : e.source,
+          weight: e.weight,
+        }))
+        .sort((a, b) => b.weight - a.weight)
+        .slice(0, 14);
+
+      const listEl = document.getElementById("insNeighbors");
+      listEl.innerHTML = neighbors.length
+        ? neighbors
+            .map(
+              (nb) => `<li class="neighbor-item" data-nid="${escapeHtml(nb.other.id)}">
+                <span>${escapeHtml((nb.other.title || "").slice(0, 46))} (${escapeHtml(nb.other.year)})</span>
+                <strong style="font-family:var(--font-mono); font-variant-numeric:tabular-nums;">w=${nb.weight}</strong>
+              </li>`
+            )
+            .join("")
+        : `<li class="neighbor-item" style="cursor:default; color:var(--ink-subtle);">No incident edges in current top-${state.nodesSim.length} slice</li>`;
+
+      listEl.querySelectorAll(".neighbor-item[data-nid]").forEach((li) => {
+        li.addEventListener("click", () => selectNode(li.dataset.nid));
+      });
+      drawGraph();
+    }
+
+    function isNodeVisible(n) {
+      if (state.activeClusterId && Number(n.community_id) !== state.activeClusterId) {
+        return false;
+      }
+      if (state.searchQuery) {
+        const hay = `${n.title} ${n.venue} ${n.year}`.toLowerCase();
+        return hay.includes(state.searchQuery);
+      }
+      return true;
+    }
+
+    function drawGraph() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.translate(state.transform.x, state.transform.y);
+      ctx.scale(state.transform.k, state.transform.k);
+
+      const focusId = state.hoveredNodeId || state.selectedNodeId;
+      const incident = new Set();
+      if (focusId) {
+        state.edgesSim.forEach((e) => {
+          if (e.source.id === focusId) incident.add(e.target.id);
+          if (e.target.id === focusId) incident.add(e.source.id);
+        });
+      }
+
+      for (const e of state.edgesSim) {
+        const aVis = isNodeVisible(e.source);
+        const bVis = isNodeVisible(e.target);
+        const isFocus = focusId && (e.source.id === focusId || e.target.id === focusId);
+        if (!aVis && !bVis && !isFocus) continue;
+        ctx.beginPath();
+        ctx.moveTo(e.source.x, e.source.y);
+        ctx.lineTo(e.target.x, e.target.y);
+        if (isFocus) {
+          ctx.strokeStyle = "rgba(29, 78, 216, 0.52)";
+          ctx.lineWidth = Math.max(1.2, Math.min(3.5, 0.7 + e.weight * 0.25)) / state.transform.k;
+        } else {
+          ctx.strokeStyle =
+            aVis && bVis ? "rgba(100, 116, 139, 0.14)" : "rgba(100, 116, 139, 0.04)";
+          ctx.lineWidth = Math.min(1.6, 0.4 + e.weight * 0.08) / state.transform.k;
+        }
+        ctx.stroke();
+      }
+
+      const nodesOrdered = [...state.nodesSim].sort((a, b) => a.r - b.r);
+      for (const n of nodesOrdered) {
+        const visible = isNodeVisible(n);
+        const isSelected = n.id === state.selectedNodeId;
+        const isHovered = n.id === state.hoveredNodeId;
+        const isConnected = focusId && (n.id === focusId || incident.has(n.id));
+        const dimmed = (!visible) || (focusId && !isConnected);
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = clusterColor(n.community_id);
+        ctx.globalAlpha = dimmed ? 0.16 : 0.92;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.lineWidth = (isSelected || isHovered ? 2.6 : 1) / state.transform.k;
+        ctx.strokeStyle = isSelected || isHovered ? "#18181b" : "#ffffff";
+        ctx.stroke();
+
+        if (!dimmed && (n.r >= 10.5 || isSelected || isHovered || state.transform.k > 1.35)) {
+          const shortTitle =
+            (n.title || "").length > 26 ? `${n.title.slice(0, 24)}…` : n.title;
+          const label = `${shortTitle} (${n.year || ""})`;
+          ctx.font = `600 ${Math.max(9.5, 11 / Math.sqrt(state.transform.k))}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#18181b";
+          ctx.fillText(label, n.x, n.y - n.r - 4);
+        }
+      }
+      ctx.restore();
+    }
+
+    function toWorld(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - state.transform.x) / state.transform.k,
+        y: (clientY - rect.top - state.transform.y) / state.transform.k,
+      };
+    }
+
+    function pickNode(clientX, clientY) {
+      const pt = toWorld(clientX, clientY);
+      for (let i = state.nodesSim.length - 1; i >= 0; i--) {
+        const n = state.nodesSim[i];
+        const dx = pt.x - n.x;
+        const dy = pt.y - n.y;
+        if (dx * dx + dy * dy <= (n.r + 4) * (n.r + 4)) return n;
+      }
+      return null;
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      const hit = pickNode(e.clientX, e.clientY);
+      if (hit) {
+        state.dragNode = hit;
+        selectNode(hit.id);
+      } else {
+        state.isPanning = true;
+        state.panStart = { x: e.clientX - state.transform.x, y: e.clientY - state.transform.y };
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const tooltip = document.getElementById("nodeTooltip");
+      if (state.dragNode) {
+        const pt = toWorld(e.clientX, e.clientY);
+        state.dragNode.x = pt.x;
+        state.dragNode.y = pt.y;
+        drawGraph();
+        return;
+      }
+      if (state.isPanning) {
+        state.transform.x = e.clientX - state.panStart.x;
+        state.transform.y = e.clientY - state.panStart.y;
+        drawGraph();
+        return;
+      }
+      if (e.target === canvas) {
+        const hit = pickNode(e.clientX, e.clientY);
+        const newHover = hit ? hit.id : null;
+        if (newHover !== state.hoveredNodeId) {
+          state.hoveredNodeId = newHover;
+          drawGraph();
+        }
+        if (hit) {
+          const rect = canvas.getBoundingClientRect();
+          tooltip.style.display = "block";
+          tooltip.style.left = `${Math.min(rect.width - 280, e.clientX - rect.left + 12)}px`;
+          tooltip.style.top = `${Math.max(10, e.clientY - rect.top - 10)}px`;
+          tooltip.innerHTML = `<strong>${escapeHtml(hit.title)}</strong><br/>Year: ${escapeHtml(hit.year)} • Degree: ${hit.base_degree} • Weighted: ${hit.weighted_degree}`;
+        } else {
+          tooltip.style.display = "none";
+        }
+      } else {
+        tooltip.style.display = "none";
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      state.dragNode = null;
+      state.isPanning = false;
+    });
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextK = Math.max(0.45, Math.min(4.5, state.transform.k * factor));
+      state.transform.x = mx - ((mx - state.transform.x) / state.transform.k) * nextK;
+      state.transform.y = my - ((my - state.transform.y) / state.transform.k) * nextK;
+      state.transform.k = nextK;
+      drawGraph();
+    }, { passive: false });
+
+    // Top-level navigation tabs
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`view-${btn.dataset.view}`).classList.add("active");
+        if (btn.dataset.view === "workbench") drawGraph();
+      });
+    });
+
+    // Graph mode switching & controls
+    document.querySelectorAll(".seg-btn[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        document.getElementById("wrapMinK").style.display = state.mode === "cocitation" ? "inline-flex" : "none";
+        document.getElementById("wrapMinW").style.display = state.mode === "cocitation" ? "inline-flex" : "none";
+        document.getElementById("wrapMinS").style.display = state.mode === "coupling" ? "inline-flex" : "none";
+        loadNetwork();
+      });
+    });
+
+    ["inputMinK", "inputMinW", "inputMinS", "selectMaxNodes"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => loadNetwork());
+    });
+    document.getElementById("searchNodeInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim().toLowerCase();
+      drawGraph();
+    });
+    document.getElementById("btnResetZoom").addEventListener("click", () => {
+      state.transform = { x: 0, y: 0, k: 1 };
+      state.activeClusterId = null;
+      state.searchQuery = "";
+      document.getElementById("searchNodeInput").value = "";
+      renderLegend(state.network?.clusters || []);
+      drawGraph();
+    });
+
+    // Live PDF Upload handler
+    document.getElementById("pdfUploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("pdfFileInput");
+      const btn = document.getElementById("pdfSubmitBtn");
+      const status = document.getElementById("pdfStatusText");
+      if (!input.files || !input.files[0]) return;
+
+      const formData = new FormData();
+      formData.append("file", input.files[0]);
+      btn.disabled = true;
+      btn.textContent = "Extracting...";
+      status.textContent = `Parsing ${input.files[0].name}...`;
+
+      try {
+        const resp = await fetch("/api/upload-pdf", { method: "POST", body: formData });
+        const payload = await resp.json();
+        if (!resp.ok) {
+          status.textContent = `Error: ${payload.detail || "Unable to process PDF."}`;
+          return;
+        }
+        status.innerHTML =
+          `Parsed <strong>${escapeHtml(payload.filename)}</strong>: <strong>${payload.extracted_count}</strong> references extracted, <strong>${payload.matched_known_count}</strong> matched known citation nodes (${payload.unique_matched_targets} unique targets).`;
+        document.getElementById("pdfResultsGrid").style.display = "grid";
+
+        document.getElementById("pdfCoupledBody").innerHTML = (payload.closest_corpus_papers || []).length
+          ? payload.closest_corpus_papers
+              .map(
+                (r) => `<tr>
+                  <td style="font-family:var(--font-mono);">${escapeHtml(r.paper_id)}</td>
+                  <td>${escapeHtml(r.title)}</td>
+                  <td class="num">${escapeHtml(r.year)}</td>
+                  <td class="num">${r.shared_refs_count}</td>
+                </tr>`
+              )
+              .join("")
+          : `<tr><td colspan="4" style="color:var(--ink-subtle);">No shared references matched corpus papers yet.</td></tr>`;
+
+        document.getElementById("pdfRefsBody").innerHTML = (payload.extracted_references || [])
+          .map(
+            (r) => `<tr>
+              <td class="num">${r.index}</td>
+              <td>${escapeHtml(r.matched_title || r.title_guess)}</td>
+              <td class="num">${escapeHtml(r.year || "—")}</td>
+              <td>${
+                r.match_status === "matched_known"
+                  ? `<span class="badge badge-topic">Known (in=${r.matched_in_degree})</span>`
+                  : `<span class="badge">External</span>`
+              }</td>
+            </tr>`
+          )
+          .join("");
+      } catch (err) {
+        status.textContent = `Request failed: ${err}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Extract & Match";
+      }
+    });
+
+    window.addEventListener("resize", () => drawGraph());
+    (async () => {
+      await loadOverview();
+      await loadNetwork();
+    })();
+  </script>
+</body>
+</html>

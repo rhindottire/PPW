@@ -257,14 +257,39 @@ Proses pengerjaan: [Book 7](book/book-7.ipynb)
   (**22**) dan **Translatotron (2019) ↔ Direct S2ST with Discrete Units (2022)** (**21**).
 - **Kositasi Kanal Publikasi**: Pertemuan terbanyak terjadi antara **Interspeech ↔ arXiv**
   (bobot **650**), **Interspeech ↔ NeurIPS** (**414**), dan **ACL ↔ arXiv** (**410**).
-- **Klaster Komunitas & Posisi Skripsi Madura ↔ Indonesia**: Deteksi komunitas
-  menemukan **10 klaster** dengan 4 klaster inti: Klaster 1 (*Direct/Discrete-Unit
-  S2ST*, 158 simpul), Klaster 2 (*Transformer/S2TT & BLEU*, 133 simpul), Klaster 3
-  (*Whisper & Back-Translation*, 53 simpul), dan Klaster 4 (*NLP/MT Regional Indonesia
-  & Madura*, 14 simpul), di mana *LSTM-Based Machine Translation for
+- **Tren Deskriptif, Sumber & Kategori Karya**: Distribusi tahun korpus menunjukkan
+  lonjakan riset pada **2025 (31 makalah)** dan **2026 (32 makalah)**, sementara
+  **2.428** dari 3.379 referensi bertahun terbit pada periode **2019–2026**. Kanal
+  terbanyak adalah **arXiv** (**41**), **Interspeech** (**4**), dan **ACL Meeting**
+  (**3**); penulis paling produktif adalah **Changhan Wang** (**8**), **Juan Pino**
+  (**7**), dan **Fika Hastarita Rachman** (**5**, jalur Bahasa Madura). Pemilahan peran
+  karya mencatat **1.869** simpul topikal S2ST/MT dan **94** karya metodologis/evaluasi
+  umum (*Attention Is All You Need*, *BLEU*, *Conformer*, *HiFi-GAN*).
+- **Klaster Louvain & Posisi Skripsi Madura ↔ Indonesia**: Deteksi komunitas
+  **Louvain** menemukan **9 klaster** (*modularity* $Q = \mathbf{0{,}2747}$) dengan
+  5 klaster inti bertema: Klaster 1 (*Direct & Discrete-Unit S2ST*, 133 simpul),
+  Klaster 2 (*Transformer & Evaluation Metrics*, 100 simpul), Klaster 3 (*Speech
+  Benchmarks & Large-Scale ASR*, 72 simpul), Klaster 4 (*Self-Supervised &
+  Multilingual Pre-Training*, 44 simpul), dan Klaster 5 (*Indonesian & Madurese
+  Low-Resource MT*, 14 simpul), di mana *LSTM-Based Machine Translation for
   Madurese-Indonesian* (2023) menjadi jembatan penting (*betweenness centrality*
-  **0,0453**, bobot kositasi **28**), sementara keterhubungan langsung ke klaster
-  *Direct/Textless S2ST* masih terbuka lebar sebagai ruang kebaruan skripsi.
+  **0,0450**, peringkat ke-7, bobot kositasi **28**), sementara keterhubungan langsung
+  ke klaster *Direct/Textless S2ST* masih terbuka sebagai ruang kebaruan skripsi.
+- **Kopling Bibliografis ($B = A A^T$)**: Dengan ambang minimal $s \ge 3$ rujukan
+  bersama, terbentuk **82 simpul korpus** dan **1.049 pasangan kopling**
+  (*modularity* Louvain $Q = \mathbf{0{,}1846}$), dipimpin *Back Translation for
+  Speech-to-text Translation Without Transcripts (2023) ↔ DUB: Discrete Unit
+  Back-translation for Speech Translation (2023)* (**30** referensi bersama,
+  *Salton cosine* **0,3976**), dengan tema *Direct & Discrete-Unit S2ST* (36
+  makalah), *Whisper, S2TT & Back-Translation* (23 makalah), *Multimodal LLM &
+  Speech-Text Transfer* (16 makalah), serta *Indonesian & Madurese Low-Resource MT*
+  (5 makalah).
+- **Uji Sensitivitas Ambang $(k, w)$, Keterbatasan & Layanan Web Docker**: Evaluasi
+  dari $(2, 2)$ (**373 simpul**, **5.619 sisi**, 9 komunitas, $Q = \mathbf{0{,}2747}$)
+  hingga $(5, 5)$ (**82 simpul**, **581 sisi**, 3 komunitas, $Q = \mathbf{0{,}2280}$)
+  menjaga pasangan inti tetap invarian pada bobot **25**. Analisis juga mencatat
+  batas cakupan OpenAlex/arXiv, **39** PDF berbayar (*paywall*), serta bias usia
+  sitasi; seluruh graf disajikan lewat aplikasi web FastAPI + Docker di port **9001**.
 
 Proses pengerjaan: [Book 8](book/book-8.ipynb)
 

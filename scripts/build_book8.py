@@ -338,11 +338,12 @@ def build_cells() -> list[dict[str, Any]]:
 
     cells.append(
         _md(
-            "Visualisasi 30 simpul teratas graf kositasi memisahkan tiga komunitas inti dengan "
-            "jelas: **Cluster 1 (biru)** yang berpusat pada *direct/discrete-unit S2ST*, "
-            "**Cluster 2 (oranye)** yang berisi arsitektur Transformer dasar, korpus S2TT, dan "
-            "metrik BLEU, serta **Cluster 3 (hijau)** yang diwakili model ASR berskala besar "
-            "(*Whisper*)."
+            "Visualisasi 30 simpul teratas graf kositasi memisahkan empat komunitas inti "
+            "berdasarkan algoritma **Louvain**: **Cluster 1 (biru)** bertema "
+            "*Direct & Discrete-Unit S2ST*, **Cluster 2 (oranye)** untuk fondasi "
+            "*Transformer & Evaluation Metrics*, **Cluster 3 (hijau)** untuk *Speech "
+            "Benchmarks & Large-Scale ASR* (*MuST-C*, *Common Voice*, *Whisper*), dan "
+            "**Cluster 4 (merah)** untuk *Self-Supervised & Multilingual Pre-Training*."
         )
     )
 
@@ -367,11 +368,13 @@ def build_cells() -> list[dict[str, Any]]:
 
     cells.append(
         _md(
-            "Deteksi komunitas *greedy modularity* mengidentifikasi **10 klaster** di seluruh "
-            "373 simpul kositasi, dengan 4 klaster besar utama: **Cluster 1** (158 simpul: "
-            "Direct/Discrete-Unit S2ST), **Cluster 2** (133 simpul: Fondasi Transformer & S2TT), "
-            "**Cluster 3** (53 simpul: Whisper & Back-Translation), dan **Cluster 4** (14 simpul: "
-            "Ekosistem NLP/MT Regional Indonesia & Bahasa Madura)."
+            "Deteksi komunitas **Louvain** (*Blondel dkk., 2008*) mengidentifikasi "
+            "**9 klaster** ($Q = 0{,}2747$) di seluruh 373 simpul kositasi, dengan 5 "
+            "klaster inti bertema: **Cluster 1** (133 simpul: Direct & Discrete-Unit S2ST), "
+            "**Cluster 2** (100 simpul: Transformer & Evaluation Metrics), **Cluster 3** "
+            "(72 simpul: Speech Benchmarks & Large-Scale ASR), **Cluster 4** (44 simpul: "
+            "Self-Supervised & Multilingual Pre-Training), dan **Cluster 5** (14 simpul: "
+            "Indonesian & Madurese Low-Resource MT)."
         )
     )
 
@@ -379,7 +382,7 @@ def build_cells() -> list[dict[str, Any]]:
 
     cells.append(
         _code(
-            "madurese_cluster = cocite_nodes_df[cocite_nodes_df['community_id'] == 4][\n"
+            "madurese_cluster = cocite_nodes_df[cocite_nodes_df['community_id'] == 5][\n"
             "    ['year', 'in_degree', 'weighted_cocitation', 'betweenness_centrality', 'title']\n"
             "]\n"
             "madurese_cluster"
@@ -388,14 +391,205 @@ def build_cells() -> list[dict[str, Any]]:
 
     cells.append(
         _md(
-            "Klaster 4 menyingkap posisi riset **Madura ↔ Indonesia** secara langsung: "
+            "Klaster 5 menyingkap posisi riset **Madura ↔ Indonesia** secara langsung: "
             "*LSTM-Based Machine Translation for Madurese-Indonesian* (2023) memiliki bobot "
             "kositasi tertinggi di klaster ini (**28**) dan menjadi simpul jembatan (*betweenness "
-            "centrality* **0,0453**, peringkat ke-7 tertinggi di seluruh jaringan) yang "
+            "centrality* **0,0450**, peringkat ke-7 tertinggi di seluruh jaringan) yang "
             "menghubungkan riset lokal (*NusaX*, *NusaWrites*, *MadureseSet*, *IndoNLU*, *mECS*) "
             "ke fondasi Transformer dan BLEU. Di sisi lain, belum ada jembatan kositasi langsung "
-            "yang kuat antara Klaster 4 dan Klaster 1 (*Direct/Textless S2ST*), yang menjadi "
+            "yang kuat antara Klaster 5 dan Klaster 1 (*Direct/Textless S2ST*), yang menjadi "
             "peluang kebaruan utama untuk skripsi S2ST Bahasa Madura ↔ Indonesia."
+        )
+    )
+
+    cells.append(
+        _md(
+            "## Descriptive Corpus Trends\n"
+            "\n"
+            "Bagian ini merangkum distribusi tahun publikasi korpus (2019–2026), sebaran "
+            "periode tahun rujukan yang disitasi, serta klasifikasi peran karya antara "
+            "riset topikal S2ST/MT dan karya metodologis/evaluasi umum."
+        )
+    )
+
+    cells.append(
+        _code(
+            "import json\n"
+            "\n"
+            "summary_json = json.loads(\n"
+            "    (S2ST_DIR / 'graphs' / 'citation_network.json').read_text(encoding='utf-8')\n"
+            ")\n"
+            "desc_rows = (\n"
+            "    [\n"
+            "        {'group': 'corpus_by_year', 'bucket': k, 'count': v}\n"
+            "        for k, v in summary_json['descriptive_stats']['corpus_by_year'].items()\n"
+            "    ]\n"
+            "    + [\n"
+            "        {'group': 'references_by_period', 'bucket': k, 'count': v}\n"
+            "        for k, v in summary_json['descriptive_stats']['references_by_period'].items()\n"
+            "    ]\n"
+            "    + [\n"
+            "        {'group': 'work_category', 'bucket': k, 'count': v}\n"
+            "        for k, v in summary_json['directed_citation_graph']['work_category_counts'].items()\n"
+            "    ]\n"
+            ")\n"
+            "pd.DataFrame(desc_rows)"
+        )
+    )
+
+    cells.append(
+        _md(
+            "Distribusi tahun terbit memperlihatkan percepatan publikasi pada **2025 (31 "
+            "makalah)** dan **2026 (32 makalah)**, sejalan dengan dominasi referensi "
+            "mutakhir periode **2019–2026** (2.428 dari 3.379 referensi bertahun). "
+            "Pemilahan kategori karya mencatat **1.869 simpul topikal S2ST/MT** versus "
+            "**94 simpul metodologis/evaluasi umum** (*Attention Is All You Need*, *BLEU*, "
+            "*Conformer*, *HiFi-GAN*, *wav2vec 2.0*, *R-Drop*)."
+        )
+    )
+
+    cells.append(_md("### Corpus Sources & Authors"))
+
+    cells.append(
+        _code(
+            "src_rows = (\n"
+            "    [\n"
+            "        {'dimension': 'top_venue', 'name': r['venue'], 'paper_count': r['count']}\n"
+            "        for r in summary_json['descriptive_stats']['top_corpus_venues'][:6]\n"
+            "    ]\n"
+            "    + [\n"
+            "        {'dimension': 'top_author', 'name': r['author'], 'paper_count': r['count']}\n"
+            "        for r in summary_json['descriptive_stats']['top_corpus_authors'][:6]\n"
+            "    ]\n"
+            ")\n"
+            "pd.DataFrame(src_rows)"
+        )
+    )
+
+    cells.append(
+        _md(
+            "Pada tingkat korpus, **arXiv** menjadi kanal terbanyak (**41** pracetak), "
+            "diikuti **Interspeech** (**4**), **ACL Meeting** (**3**), **LoResLM** (**2**), "
+            "dan **ICASSP** (**2**). Dari sisi produktivitas penulis, **Changhan Wang** "
+            "(**8** makalah) dan **Juan Pino** (**7** makalah) mendominasi jalur S2ST global, "
+            "sedangkan **Fika Hastarita Rachman** (**5** makalah) menjadi peneliti "
+            "paling produktif di jalur NLP/MT Bahasa Madura–Indonesia."
+        )
+    )
+
+    cells.append(
+        _md(
+            "## Bibliographic Coupling Analysis\n"
+            "\n"
+            "Berbeda dengan kositasi ($C = A^T A$) yang memetakan fondasi historis "
+            "bersama, *bibliographic coupling* ($B = A A^T$) menautkan pasangan "
+            "makalah korpus masa kini berdasarkan jumlah referensi yang sama-sama "
+            "mereka rujuk ($s \\ge 3$)."
+        )
+    )
+
+    cells.append(
+        _code(
+            "coupling_pairs_df = pd.read_csv(\n"
+            "    S2ST_DIR / 'graphs' / 'coupling_pairs.csv', encoding='utf-8-sig'\n"
+            ")\n"
+            "coupling_pairs_df[\n"
+            "    [\n"
+            "        'paper_a_title',\n"
+            "        'paper_a_year',\n"
+            "        'paper_b_title',\n"
+            "        'paper_b_year',\n"
+            "        'shared_refs_count',\n"
+            "        'salton_cosine',\n"
+            "    ]\n"
+            "].head(10)"
+        )
+    )
+
+    cells.append(
+        _md(
+            "Jaringan *bibliographic coupling* mencakup **82 simpul korpus** dan "
+            "**1.049 pasangan** dengan nilai *modularity* Louvain $Q = \\mathbf{0{,}1846}$. "
+            "Pasangan terkuat adalah *Back Translation for Speech-to-text Translation "
+            "Without Transcripts (2023) ↔ DUB: Discrete Unit Back-translation for Speech "
+            "Translation (2023)* (**30 referensi bersama**, *Salton cosine* 0,3976), "
+            "yang menegaskan eratnya riset *unsupervised back-translation* berbasis unit "
+            "diskrit pada garda depan penelitian saat ini."
+        )
+    )
+
+    cells.append(
+        _code("Image(filename=str(S2ST_DIR / 'graphs' / 'fig_coupling_network.png'))")
+    )
+
+    cells.append(
+        _md(
+            "Graf 30 makalah kopling bibliografis teratas membelah front riset aktif "
+            "menjadi **Cluster 1 (biru, 36 makalah)** bertema *Direct & Discrete-Unit "
+            "S2ST*, **Cluster 2 (oranye, 23 makalah)** bertema *Whisper, S2TT & "
+            "Back-Translation*, dan **Cluster 3 (hijau, 16 makalah)** bertema "
+            "*Multimodal LLM & Speech-Text Transfer*, sementara klaster MT "
+            "Indonesia–Madura menempati **Cluster 4** tersendiri (5 makalah)."
+        )
+    )
+
+    cells.append(_md("### Named Community Themes"))
+
+    cells.append(
+        _code(
+            "cluster_themes_df = pd.read_csv(\n"
+            "    S2ST_DIR / 'graphs' / 'cluster_themes.csv', encoding='utf-8-sig'\n"
+            ")\n"
+            "cluster_themes_df[cluster_themes_df['node_count'] >= 4]"
+        )
+    )
+
+    cells.append(
+        _md(
+            "Penamaan tema komunitas menyelaraskan graf kositasi Louvain ($Q = \\mathbf{0{,}2747}$, "
+            "9 komunitas) dan *bibliographic coupling* ($Q = \\mathbf{0{,}1846}$, 5 "
+            "komunitas). Baik pada kositasi (**Cluster 5**: **14 simpul**) maupun kopling "
+            "(**Cluster 4**: **5 simpul**), riset MT lokal Indonesia–Madura konsisten "
+            "membentuk komunitas terpisah dari arus utama *Direct/Discrete-Unit S2ST*."
+        )
+    )
+
+    cells.append(_md("### Threshold Sensitivity Sweep"))
+
+    cells.append(
+        _code(
+            "sensitivity_df = pd.read_csv(\n"
+            "    S2ST_DIR / 'graphs' / 'sensitivity_analysis.csv', encoding='utf-8-sig'\n"
+            ")\n"
+            "sensitivity_df"
+        )
+    )
+
+    cells.append(
+        _md(
+            "Uji sensitivitas ambang $(k, w)$ dari $(2, 2)$ (**373 simpul**, **5.619 sisi**, "
+            "9 komunitas, $Q = 0{,}2747$) hingga $(5, 5)$ (**82 simpul**, **581 sisi**, "
+            "3 komunitas, $Q = 0{,}2280$) menunjukkan kepadatan meningkat saat simpul ber-sitasi "
+            "rendah disaring, sedangkan pasangan inti terkuat (*Translatotron ↔ Translatotron 2*) "
+            "tetap invarian pada bobot **25** di seluruh skenario."
+        )
+    )
+
+    cells.append(
+        _md(
+            "## Study Limitations & Validity\n"
+            "\n"
+            "1. **Cakupan Basis Data & Pengambilan Data**: Korpus ditarik dari OpenAlex dan arXiv "
+            "(rentang 2019–2026) sehingga literatur berbayar di luar indeks terbuka tidak masuk.\n"
+            "2. **Kelengkapan PDF (*Open Access*)**: Hanya **72 dari 111** makalah (64,9%) yang "
+            "berhasil diunduh PDF penuhnya; **39 makalah** sisanya bergantung pada metadata referensi "
+            "OpenAlex sehingga berpotensi mengurangi kepadatan sitasi lokal.\n"
+            "3. **Bias Usia Sitasi**: Karya fondasional 2017–2022 (*Transformer*, *Translatotron*) "
+            "otomatis memperoleh derajat sitasi lebih tinggi dibanding pracetak 2025–2026.\n"
+            "4. **Modularity & Makna Keterkaitan**: Nilai $Q = 0{,}2747$ (kositasi) dan "
+            "$Q = 0{,}1846$ (kopling) di bawah patokan 0,30 mencerminkan tingginya referensi "
+            "fondasional bersama antar-subkomunitas; hasil klaster menandai kedekatan literatur, "
+            "bukan pengganti sintesis metodologi naskah penuh pada SLR."
         )
     )
 
@@ -405,15 +599,19 @@ def build_cells() -> list[dict[str, Any]]:
             "\n"
             "1. **Crawling & Pengunduhan PDF**: Kueri 2-jalur menjaring **111 makalah unik** "
             "(82 S2ST *low-resource*, 29 Bahasa Madura/Indonesia NLP-MT) dengan **72 PDF *Open "
-            "Access*** terunduh valid.\n"
+            "Access*** terunduh valid; tren publikasi melonjak pada 2025 (**31**) dan 2026 (**32**).\n"
             "2. **Ekstraksi Referensi Hybrid**: Sebanyak **2.540 referensi mentah PDF** berhasil "
             "diekstrak dan direkonsiliasikan dengan OpenAlex serta korpus menjadi **3.406 busur "
-            "sitasi unik** (`2.177 pdf+openalex`, `898 openalex`, `331 pdf`).\n"
-            "3. **Graf Sitasi & Analisis Kositasi**: Matriks $C = A^T A$ membentuk jaringan "
-            "kositasi **373 simpul dan 5.619 pasangan** dalam 10 komunitas, dipimpin pasangan "
-            "*Translatotron (2019) ↔ Translatotron 2 (2022)* (25 kositasi) serta menampakkan "
-            "celah riset yang jelas antara klaster MT Bahasa Madura–Indonesia dan klaster "
-            "*Direct/Textless S2ST*."
+            "sitasi unik** (`2.177 pdf+openalex`, `898 openalex`, `331 pdf`), meliputi **1.869** "
+            "karya topikal dan **94** karya metodologis umum.\n"
+            "3. **Graf Kositasi & Klaster Louvain**: Matriks $C = A^T A$ membentuk **373 simpul "
+            "dan 5.619 pasangan** dalam 9 komunitas bertema (*modularity* $Q = \\mathbf{0{,}2747}$), "
+            "dipimpin *Translatotron (2019) ↔ Translatotron 2 (2022)* (**25** kositasi) serta "
+            "tetap stabil di seluruh uji sensitivitas $(k, w)$.\n"
+            "4. **Kopling Bibliografis & Celah Skripsi**: Matriks $B = A A^T$ menautkan **82 "
+            "makalah korpus** dan **1.049 pasangan** ($Q = \\mathbf{0{,}1846}$), dipimpin *Back "
+            "Translation S2TT (2023) ↔ DUB (2023)* (**30** referensi bersama), serta mempertegas "
+            "peluang integrasi teknik *Discrete-Unit/Textless S2ST* untuk Bahasa Madura ↔ Indonesia."
         )
     )
 

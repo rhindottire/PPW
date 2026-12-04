@@ -29,6 +29,151 @@ def _short_label(title: str, year: str, max_len: int = 34) -> str:
     return f"{clean} ({year})" if year else clean
 
 
+_GENERAL_METHOD_PATTERNS = (
+    "bleu",
+    "attention is all you need",
+    "adam:",
+    "rdrop",
+    "r-drop",
+    "dropout",
+    "connectionist temporal classification",
+    "bert:",
+    "roberta",
+    "vicuna",
+    "alpaca",
+    "llama",
+    "long short-term memory",
+    "lstm",
+    "conformer",
+    "hifi-gan",
+    "wav2vec",
+    "understanding back-translation",
+    "neural machine translation by jointly learning",
+    "sequence to sequence learning",
+)
+
+
+_TOPICAL_OVERRIDE_PATTERNS = (
+    "madurese",
+    "indonesian",
+    "speech-to-speech",
+    "unwritten language",
+    "hokkien",
+    "punjabi",
+)
+
+
+def classify_work_category(title: str) -> str:
+    """Separate topical domain works from general methodological/evaluation works."""
+    lower = title.lower()
+    if any(pat in lower for pat in _TOPICAL_OVERRIDE_PATTERNS):
+        return "topical_domain"
+    for pat in _GENERAL_METHOD_PATTERNS:
+        if pat in lower:
+            return "methodological_general"
+    return "topical_domain"
+
+
+def summarize_cluster_theme(cluster_rows: list[dict[str, Any]]) -> str:
+    """Assign an interpretable research theme label from top cluster titles."""
+    blob = " ".join(str(r.get("title", "")).lower() for r in cluster_rows[:8])
+    themes: list[tuple[str, tuple[str, ...]]] = [
+        (
+            "Indonesian & Madurese Low-Resource MT",
+            ("madurese", "nusax", "indonlu", "indonesian", "nusawrites"),
+        ),
+        (
+            "Transformer & Evaluation Metrics",
+            (
+                "attention is all you need",
+                "bleu: a method",
+                "listen and translate",
+                "connectionist temporal classification",
+            ),
+        ),
+        (
+            "Speech Benchmarks & Large-Scale ASR",
+            (
+                "must-c",
+                "common voice",
+                "robust speech recognition",
+                "librispeech",
+                "a call for clarity",
+            ),
+        ),
+        (
+            "Direct & Discrete-Unit S2ST",
+            (
+                "translatotron",
+                "speech-to-speech",
+                "textless",
+                "unwritten language",
+                "direct speech to speech",
+            ),
+        ),
+        (
+            "Self-Supervised & Multilingual Pre-Training",
+            (
+                "wav2vec 2.0",
+                "w2v-bert",
+                "multilingual denoising",
+                "covost",
+                "xlmr",
+            ),
+        ),
+        (
+            "Multimodal LLM & Speech-Text Transfer",
+            (
+                "making llms",
+                "blsp",
+                "bootstrapping language-speech",
+                "direct punjabi",
+                "sign languages",
+            ),
+        ),
+        (
+            "Whisper, S2TT & Back-Translation",
+            (
+                "whisper",
+                "weak supervision",
+                "iwslt",
+                "back-translation",
+                "back translation",
+                "speech-to-text",
+            ),
+        ),
+        (
+            "Multilingual Speech & NMT",
+            (
+                "transfer learning",
+                "multilingual neural machine",
+                "multilinguality",
+                "pivot",
+            ),
+        ),
+    ]
+    best_theme = ""
+    best_score = 0
+    for theme_name, keywords in themes:
+        score = sum(blob.count(k) for k in keywords)
+        if score > best_score:
+            best_score = score
+            best_theme = theme_name
+    if best_theme:
+        return best_theme
+    words = [
+        w
+        for w in "".join(ch if ch.isalnum() else " " for ch in blob).split()
+        if len(w) >= 4
+    ]
+    top_words = [w for w, _ in Counter(words).most_common(3)]
+    return (
+        " / ".join(w.capitalize() for w in top_words)
+        if top_words
+        else "Auxiliary Cluster"
+    )
+
+
 def build_citation_graph(
     corpus_rows: list[dict[str, str]],
     edge_rows: list[dict[str, str]],
@@ -87,167 +232,269 @@ def build_citation_graph(
     return graph, corpus_key_by_pid
 
 
-def compute_cocitation_analysis(
+def _project_bipartite_graph(
     graph: nx.DiGraph,
+    node_ids: list[str],
+    neighbors_by_node: dict[str, set[str]],
     *,
-    min_in_degree: int = 2,
-    min_cocite: int = 2,
+    min_weight: int,
+    fallback_to_one: bool = True,
 ) -> dict[str, Any]:
-    """Compute sparse co-citation matrix C = A^T A, metrics, and community clusters."""
-    citing_nodes = sorted(str(n) for n, d in graph.out_degree() if d > 0)
-    cited_nodes = sorted(str(n) for n, d in graph.in_degree() if d >= min_in_degree)
-
-    if len(cited_nodes) < 2:
-        cited_nodes = sorted(str(n) for n, d in graph.in_degree() if d >= 1)
-
-    citing_idx = {n: i for i, n in enumerate(citing_nodes)}
-    cited_idx = {n: j for j, n in enumerate(cited_nodes)}
-
-    rows_i: list[int] = []
-    cols_j: list[int] = []
-    citers_by_target: dict[str, set[str]] = {n: set() for n in cited_nodes}
-
-    for u, v in graph.edges():
-        su, sv = str(u), str(v)
-        if su in citing_idx and sv in cited_idx:
-            rows_i.append(citing_idx[su])
-            cols_j.append(cited_idx[sv])
-            pid = str(graph.nodes[su].get("paper_id") or su)
-            citers_by_target[sv].add(pid)
-
-    n_citing = len(citing_nodes)
-    n_cited = len(cited_nodes)
-    if n_citing == 0 or n_cited < 2:
+    """Project bipartite node->neighbor sets into a weighted undirected graph and communities."""
+    n_nodes = len(node_ids)
+    all_neighbors = sorted(
+        {nb for n in node_ids for nb in neighbors_by_node.get(n, set())}
+    )
+    if n_nodes < 2 or not all_neighbors:
         return {
-            "cocite_graph": nx.Graph(),
+            "graph": nx.Graph(),
             "pairs": [],
             "nodes": [],
-            "venue_pairs": [],
-            "effective_min_cocite": min_cocite,
-            "matrix_shape": [n_citing, n_cited],
+            "clusters": [],
+            "effective_min_weight": min_weight,
+            "modularity": 0.0,
+            "matrix_shape": [n_nodes, len(all_neighbors)],
         }
 
-    adj = sparse.csr_matrix(
+    nb_idx = {nb: j for j, nb in enumerate(all_neighbors)}
+    rows_i: list[int] = []
+    cols_j: list[int] = []
+    for i, nid in enumerate(node_ids):
+        for nb in neighbors_by_node.get(nid, set()):
+            rows_i.append(i)
+            cols_j.append(nb_idx[nb])
+
+    mat = sparse.csr_matrix(
         (np.ones(len(rows_i), dtype=np.int32), (rows_i, cols_j)),
-        shape=(n_citing, n_cited),
+        shape=(n_nodes, len(all_neighbors)),
     )
-    cocite_mat = (adj.T @ adj).tocoo()
+    proj = (mat @ mat.T).tocoo()
 
     raw_pairs: list[tuple[str, str, int]] = []
-    for i, j, val in zip(cocite_mat.row, cocite_mat.col, cocite_mat.data, strict=True):
+    for i, j, val in zip(proj.row, proj.col, proj.data, strict=True):
         if int(i) < int(j) and int(val) > 0:
-            raw_pairs.append((cited_nodes[int(i)], cited_nodes[int(j)], int(val)))
+            raw_pairs.append((node_ids[int(i)], node_ids[int(j)], int(val)))
 
-    effective_min = min_cocite
+    effective_min = min_weight
     filtered_pairs = [p for p in raw_pairs if p[2] >= effective_min]
-    if len(filtered_pairs) < 5 and effective_min > 1:
+    if fallback_to_one and len(filtered_pairs) < 5 and effective_min > 1:
         effective_min = 1
         filtered_pairs = raw_pairs
 
-    cocite_graph = nx.Graph()
+    proj_graph = nx.Graph()
     pair_rows: list[dict[str, Any]] = []
-    venue_pair_counter: Counter[tuple[str, str]] = Counter()
-
     for node_a, node_b, weight in sorted(
         filtered_pairs, key=lambda x: (-x[2], x[0], x[1])
     ):
-        deg_a = len(citers_by_target[node_a])
-        deg_b = len(citers_by_target[node_b])
+        deg_a = len(neighbors_by_node[node_a])
+        deg_b = len(neighbors_by_node[node_b])
         salton = weight / math.sqrt(deg_a * deg_b) if deg_a and deg_b else 0.0
         union_sz = deg_a + deg_b - weight
         jaccard = weight / union_sz if union_sz > 0 else 0.0
-        shared = sorted(citers_by_target[node_a] & citers_by_target[node_b])
+        shared = sorted(neighbors_by_node[node_a] & neighbors_by_node[node_b])
 
-        meta_a = graph.nodes[node_a]
-        meta_b = graph.nodes[node_b]
-
+        meta_a = dict(graph.nodes[node_a])
+        meta_b = dict(graph.nodes[node_b])
         for nid, meta, deg in ((node_a, meta_a, deg_a), (node_b, meta_b, deg_b)):
-            if nid not in cocite_graph:
-                cocite_graph.add_node(
+            if nid not in proj_graph:
+                proj_graph.add_node(
                     nid,
-                    title=meta.get("title", ""),
-                    year=meta.get("year", ""),
-                    venue=meta.get("venue", ""),
-                    doi=meta.get("doi", ""),
-                    role=meta.get("role", "reference"),
-                    in_degree=deg,
+                    paper_id=str(meta.get("paper_id", "")),
+                    title=str(meta.get("title", "")),
+                    year=str(meta.get("year", "")),
+                    venue=str(meta.get("venue", "")),
+                    doi=str(meta.get("doi", "")),
+                    track=str(meta.get("track", "")),
+                    role=str(meta.get("role", "reference")),
+                    degree_base=deg,
                 )
-        cocite_graph.add_edge(
+        proj_graph.add_edge(
             node_a,
             node_b,
             weight=weight,
             salton_cosine=round(salton, 4),
             jaccard=round(jaccard, 4),
         )
-
-        va = str(meta_a.get("venue") or "").strip()
-        vb = str(meta_b.get("venue") or "").strip()
-        if va and vb:
-            v1, v2 = sorted([va, vb])
-            venue_pair_counter[(v1, v2)] += weight
-
         pair_rows.append(
             {
-                "paper_a_id": node_a,
-                "paper_a_title": meta_a.get("title", ""),
-                "paper_a_year": meta_a.get("year", ""),
-                "paper_a_venue": va,
-                "paper_a_in_degree": deg_a,
-                "paper_b_id": node_b,
-                "paper_b_title": meta_b.get("title", ""),
-                "paper_b_year": meta_b.get("year", ""),
-                "paper_b_venue": vb,
-                "paper_b_in_degree": deg_b,
-                "cocitation_count": weight,
+                "node_a_id": node_a,
+                "node_a_paper_id": str(meta_a.get("paper_id", "")),
+                "node_a_title": str(meta_a.get("title", "")),
+                "node_a_year": str(meta_a.get("year", "")),
+                "node_a_venue": str(meta_a.get("venue") or "").strip(),
+                "node_a_base_degree": deg_a,
+                "node_b_id": node_b,
+                "node_b_paper_id": str(meta_b.get("paper_id", "")),
+                "node_b_title": str(meta_b.get("title", "")),
+                "node_b_year": str(meta_b.get("year", "")),
+                "node_b_venue": str(meta_b.get("venue") or "").strip(),
+                "node_b_base_degree": deg_b,
+                "weight": weight,
                 "salton_cosine": round(salton, 4),
                 "jaccard_similarity": round(jaccard, 4),
-                "shared_citing_papers": ";".join(shared),
+                "shared_neighbors": ";".join(shared),
             }
         )
 
     node_rows: list[dict[str, Any]] = []
-    if cocite_graph.number_of_nodes() > 0:
+    cluster_rows: list[dict[str, Any]] = []
+    modularity_score = 0.0
+    if proj_graph.number_of_nodes() > 0:
         deg_cent = {
-            str(k): float(v) for k, v in nx.degree_centrality(cocite_graph).items()
+            str(k): float(v) for k, v in nx.degree_centrality(proj_graph).items()
         }
         btw_cent = {
             str(k): float(v)
-            for k, v in nx.betweenness_centrality(cocite_graph, weight=None).items()
+            for k, v in nx.betweenness_centrality(proj_graph, weight=None).items()
         }
-        communities = list(
-            nx.community.greedy_modularity_communities(cocite_graph, weight="weight")
+        communities = sorted(
+            nx.community.louvain_communities(proj_graph, weight="weight", seed=42),
+            key=len,
+            reverse=True,
         )
+        if proj_graph.number_of_edges() > 0 and communities:
+            modularity_score = float(
+                nx.community.modularity(proj_graph, communities, weight="weight")
+            )
         comm_map: dict[str, int] = {}
         for cid, comm in enumerate(communities, start=1):
             for node in comm:
                 comm_map[str(node)] = cid
 
-        for raw_nid in cocite_graph.nodes():
+        for raw_nid in proj_graph.nodes():
             nid = str(raw_nid)
-            data = dict(cocite_graph.nodes[raw_nid])
+            data = dict(proj_graph.nodes[raw_nid])
             w_deg = sum(
                 int(edge_d.get("weight", 1))
-                for _, _, edge_d in cocite_graph.edges(raw_nid, data=True)
+                for _, _, edge_d in proj_graph.edges(raw_nid, data=True)
             )
             node_rows.append(
                 {
                     "node_id": nid,
+                    "paper_id": str(data.get("paper_id", "")),
                     "title": str(data.get("title", "")),
                     "year": str(data.get("year", "")),
                     "venue": str(data.get("venue", "")),
                     "doi": str(data.get("doi", "")),
+                    "track": str(data.get("track", "")),
                     "role": str(data.get("role", "")),
-                    "in_degree": int(data.get("in_degree", 0)),
-                    "cocitation_degree": int(cocite_graph.degree(raw_nid)),
-                    "weighted_cocitation": w_deg,
+                    "base_degree": int(data.get("degree_base", 0)),
+                    "proj_degree": int(proj_graph.degree(raw_nid)),
+                    "weighted_degree": w_deg,
                     "degree_centrality": round(deg_cent.get(nid, 0.0), 4),
                     "betweenness_centrality": round(btw_cent.get(nid, 0.0), 4),
                     "community_id": comm_map.get(nid, 0),
                 }
             )
         node_rows.sort(
-            key=lambda r: (-int(r["weighted_cocitation"]), -int(r["in_degree"]))
+            key=lambda r: (-int(r["weighted_degree"]), -int(r["base_degree"]))
         )
+
+        by_comm: dict[int, list[dict[str, Any]]] = {}
+        for row in node_rows:
+            by_comm.setdefault(int(row["community_id"]), []).append(row)
+        for cid, members in sorted(by_comm.items()):
+            cluster_rows.append(
+                {
+                    "community_id": cid,
+                    "theme_name": summarize_cluster_theme(members),
+                    "node_count": len(members),
+                    "lead_paper": members[0]["title"],
+                    "lead_year": members[0]["year"],
+                    "top_members": " | ".join(
+                        f"{m['title'][:42]} ({m['year']})" for m in members[:5]
+                    ),
+                }
+            )
+
+    return {
+        "graph": proj_graph,
+        "pairs": pair_rows,
+        "nodes": node_rows,
+        "clusters": cluster_rows,
+        "effective_min_weight": effective_min,
+        "modularity": round(modularity_score, 4),
+        "matrix_shape": [n_nodes, len(all_neighbors)],
+    }
+
+
+def compute_cocitation_analysis(
+    graph: nx.DiGraph,
+    *,
+    min_in_degree: int = 2,
+    min_cocite: int = 2,
+    fallback_to_one: bool = True,
+) -> dict[str, Any]:
+    """Compute sparse co-citation matrix C = A^T A, metrics, and community clusters."""
+    citing_nodes = sorted(str(n) for n, d in graph.out_degree() if d > 0)
+    cited_nodes = sorted(str(n) for n, d in graph.in_degree() if d >= min_in_degree)
+    if fallback_to_one and len(cited_nodes) < 2:
+        cited_nodes = sorted(str(n) for n, d in graph.in_degree() if d >= 1)
+
+    citers_by_target: dict[str, set[str]] = {n: set() for n in cited_nodes}
+    cited_set = set(cited_nodes)
+    for u, v in graph.edges():
+        su, sv = str(u), str(v)
+        if sv in cited_set:
+            pid = str(graph.nodes[su].get("paper_id") or su)
+            citers_by_target[sv].add(pid)
+
+    proj = _project_bipartite_graph(
+        graph,
+        cited_nodes,
+        citers_by_target,
+        min_weight=min_cocite,
+        fallback_to_one=fallback_to_one,
+    )
+
+    venue_pair_counter: Counter[tuple[str, str]] = Counter()
+    cocite_pairs: list[dict[str, Any]] = []
+    for row in proj["pairs"]:
+        va, vb = row["node_a_venue"], row["node_b_venue"]
+        if va and vb:
+            v1, v2 = sorted([va, vb])
+            venue_pair_counter[(v1, v2)] += int(row["weight"])
+        cocite_pairs.append(
+            {
+                "paper_a_id": row["node_a_id"],
+                "paper_a_title": row["node_a_title"],
+                "paper_a_year": row["node_a_year"],
+                "paper_a_venue": va,
+                "paper_a_in_degree": row["node_a_base_degree"],
+                "paper_b_id": row["node_b_id"],
+                "paper_b_title": row["node_b_title"],
+                "paper_b_year": row["node_b_year"],
+                "paper_b_venue": vb,
+                "paper_b_in_degree": row["node_b_base_degree"],
+                "cocitation_count": row["weight"],
+                "salton_cosine": row["salton_cosine"],
+                "jaccard_similarity": row["jaccard_similarity"],
+                "shared_citing_papers": row["shared_neighbors"],
+            }
+        )
+
+    cocite_nodes = [
+        {
+            "node_id": r["node_id"],
+            "title": r["title"],
+            "year": r["year"],
+            "venue": r["venue"],
+            "doi": r["doi"],
+            "role": r["role"],
+            "work_category": classify_work_category(r["title"]),
+            "in_degree": r["base_degree"],
+            "cocitation_degree": r["proj_degree"],
+            "weighted_cocitation": r["weighted_degree"],
+            "degree_centrality": r["degree_centrality"],
+            "betweenness_centrality": r["betweenness_centrality"],
+            "community_id": r["community_id"],
+        }
+        for r in proj["nodes"]
+    ]
+    for r in cocite_nodes:
+        cocite_graph = proj["graph"]
+        if r["node_id"] in cocite_graph:
+            cocite_graph.nodes[r["node_id"]]["in_degree"] = r["in_degree"]
 
     venue_rows = [
         {"venue_a": va, "venue_b": vb, "cocitation_weight": cnt}
@@ -255,13 +502,263 @@ def compute_cocitation_analysis(
     ]
 
     return {
-        "cocite_graph": cocite_graph,
-        "pairs": pair_rows,
-        "nodes": node_rows,
+        "cocite_graph": proj["graph"],
+        "pairs": cocite_pairs,
+        "nodes": cocite_nodes,
+        "clusters": proj["clusters"],
         "venue_pairs": venue_rows,
-        "effective_min_cocite": effective_min,
-        "matrix_shape": [n_citing, n_cited],
+        "effective_min_cocite": proj["effective_min_weight"],
+        "modularity": proj["modularity"],
+        "matrix_shape": [len(citing_nodes), len(cited_nodes)],
     }
+
+
+def compute_bibliographic_coupling(
+    graph: nx.DiGraph,
+    *,
+    min_shared_refs: int = 3,
+    fallback_to_one: bool = True,
+) -> dict[str, Any]:
+    """Compute bibliographic coupling B = A A^T linking corpus papers by shared references."""
+    corpus_citing = sorted(
+        str(n)
+        for n, d in graph.nodes(data=True)
+        if "corpus" in str(dict(d).get("role", "")) and int(graph.out_degree(n)) > 0
+    )
+    refs_by_paper: dict[str, set[str]] = {
+        nid: {str(v) for _, v in graph.out_edges(nid)} for nid in corpus_citing
+    }
+    proj = _project_bipartite_graph(
+        graph,
+        corpus_citing,
+        refs_by_paper,
+        min_weight=min_shared_refs,
+        fallback_to_one=fallback_to_one,
+    )
+    coupling_pairs = [
+        {
+            "paper_a_id": r["node_a_paper_id"] or r["node_a_id"],
+            "paper_a_node": r["node_a_id"],
+            "paper_a_title": r["node_a_title"],
+            "paper_a_year": r["node_a_year"],
+            "paper_a_out_degree": r["node_a_base_degree"],
+            "paper_b_id": r["node_b_paper_id"] or r["node_b_id"],
+            "paper_b_node": r["node_b_id"],
+            "paper_b_title": r["node_b_title"],
+            "paper_b_year": r["node_b_year"],
+            "paper_b_out_degree": r["node_b_base_degree"],
+            "shared_refs_count": r["weight"],
+            "salton_cosine": r["salton_cosine"],
+            "jaccard_similarity": r["jaccard_similarity"],
+            "shared_ref_ids": r["shared_neighbors"],
+        }
+        for r in proj["pairs"]
+    ]
+    coupling_nodes = [
+        {
+            "node_id": r["node_id"],
+            "paper_id": r["paper_id"],
+            "title": r["title"],
+            "year": r["year"],
+            "venue": r["venue"],
+            "track": r["track"],
+            "work_category": classify_work_category(r["title"]),
+            "out_degree": r["base_degree"],
+            "coupling_degree": r["proj_degree"],
+            "weighted_coupling": r["weighted_degree"],
+            "degree_centrality": r["degree_centrality"],
+            "betweenness_centrality": r["betweenness_centrality"],
+            "community_id": r["community_id"],
+        }
+        for r in proj["nodes"]
+    ]
+    return {
+        "coupling_graph": proj["graph"],
+        "pairs": coupling_pairs,
+        "nodes": coupling_nodes,
+        "clusters": proj["clusters"],
+        "effective_min_shared": proj["effective_min_weight"],
+        "modularity": proj["modularity"],
+    }
+
+
+def run_sensitivity_sweep(
+    graph: nx.DiGraph,
+    thresholds: list[tuple[int, int]] | None = None,
+) -> list[dict[str, Any]]:
+    """Evaluate co-citation graph stability across (min_in_degree k, min_cocite w)."""
+    grid = thresholds or [(2, 2), (3, 2), (3, 3), (5, 3), (5, 5)]
+    results: list[dict[str, Any]] = []
+    for min_k, min_w in grid:
+        res = compute_cocitation_analysis(
+            graph, min_in_degree=min_k, min_cocite=min_w, fallback_to_one=False
+        )
+        g = res["cocite_graph"]
+        top_pair = res["pairs"][0] if res["pairs"] else None
+        results.append(
+            {
+                "min_citations_k": min_k,
+                "min_cocite_w": min_w,
+                "nodes": g.number_of_nodes(),
+                "edges": g.number_of_edges(),
+                "density": round(float(nx.density(g)), 4)
+                if g.number_of_nodes() > 1
+                else 0.0,
+                "communities": len(res["clusters"]),
+                "modularity": res["modularity"],
+                "top_pair_weight": int(top_pair["cocitation_count"]) if top_pair else 0,
+            }
+        )
+    return results
+
+
+def summarize_descriptive_stats(
+    corpus_rows: list[dict[str, str]],
+    edge_rows: list[dict[str, str]],
+) -> dict[str, Any]:
+    """Compute publication year trend and reference year distribution per PPTX Slide 15."""
+    pub_years = Counter(
+        str(r.get("year") or "").strip()
+        for r in corpus_rows
+        if str(r.get("year") or "").strip()
+    )
+    ref_years = Counter(
+        str(r.get("target_year") or "").strip()
+        for r in edge_rows
+        if str(r.get("target_year") or "").strip().isdigit()
+    )
+    ref_bins = {
+        "<=2010": sum(c for y, c in ref_years.items() if int(y) <= 2010),
+        "2011-2015": sum(c for y, c in ref_years.items() if 2011 <= int(y) <= 2015),
+        "2016-2018": sum(c for y, c in ref_years.items() if 2016 <= int(y) <= 2018),
+        "2019-2021": sum(c for y, c in ref_years.items() if 2019 <= int(y) <= 2021),
+        "2022-2026": sum(c for y, c in ref_years.items() if 2022 <= int(y) <= 2026),
+    }
+    venue_counts = Counter(
+        str(r.get("journal") or "").strip()
+        for r in corpus_rows
+        if str(r.get("journal") or "").strip()
+    )
+    author_counts = Counter(
+        a.strip()
+        for r in corpus_rows
+        for a in str(r.get("authors") or "").split(";")
+        if a.strip()
+    )
+    return {
+        "corpus_by_year": dict(sorted(pub_years.items())),
+        "references_by_period": ref_bins,
+        "top_corpus_venues": [
+            {"venue": v, "count": c} for v, c in venue_counts.most_common(10)
+        ],
+        "top_corpus_authors": [
+            {"author": a, "count": c} for a, c in author_counts.most_common(10)
+        ],
+    }
+
+
+def _draw_cluster_network(
+    graph: nx.Graph,
+    node_rows: list[dict[str, Any]],
+    out_path: Path,
+    title: str,
+    *,
+    size_key: str,
+    clusters: list[dict[str, Any]] | None = None,
+) -> None:
+    """Render a publication-quality cluster network PNG from a projected graph."""
+    if graph.number_of_nodes() == 0 or not node_rows:
+        return
+    top_ids = [r["node_id"] for r in node_rows[:30]]
+    sub = graph.subgraph(top_ids).copy()
+    if sub.number_of_nodes() < 2:
+        return
+
+    fig, ax = plt.subplots(figsize=(13, 8.5), dpi=160)
+    pos = nx.spring_layout(
+        sub,
+        seed=42,
+        weight="weight",
+        k=1.9 / math.sqrt(sub.number_of_nodes()),
+        iterations=80,
+    )
+    comm_by_id = {r["node_id"]: int(r["community_id"]) for r in node_rows}
+    size_by_id = {r["node_id"]: int(r.get(size_key, 1) or 1) for r in node_rows}
+    theme_by_id = {
+        int(c["community_id"]): str(c.get("theme_name", "")).strip()
+        for c in (clusters or [])
+    }
+    palette = [
+        "#1f77b4",
+        "#ff7f0e",
+        "#2ca02c",
+        "#d62728",
+        "#9467bd",
+        "#8c564b",
+        "#e377c2",
+        "#17becf",
+    ]
+    node_colors = [
+        palette[(comm_by_id.get(str(n), 1) - 1) % len(palette)] for n in sub.nodes()
+    ]
+    node_sizes = [160 + 55 * min(size_by_id.get(str(n), 1), 30) for n in sub.nodes()]
+    edge_widths = [
+        0.45 + 0.45 * float(d.get("weight", 1)) for _, _, d in sub.edges(data=True)
+    ]
+
+    nx.draw_networkx_edges(
+        sub, pos, ax=ax, width=edge_widths, alpha=0.20, edge_color="#64748b"
+    )
+    nx.draw_networkx_nodes(
+        sub,
+        pos,
+        ax=ax,
+        node_size=node_sizes,
+        node_color=node_colors,
+        edgecolors="#0f172a",
+        linewidths=0.9,
+        alpha=0.93,
+    )
+    label_ids = [nid for nid in top_ids[:18] if nid in sub]
+    labels = {
+        n: _short_label(
+            str(sub.nodes[n].get("title", n)), str(sub.nodes[n].get("year", "")), 24
+        )
+        for n in label_ids
+    }
+    nx.draw_networkx_labels(
+        sub,
+        pos,
+        labels=labels,
+        ax=ax,
+        font_size=7.5,
+        font_weight="bold",
+        bbox={
+            "boxstyle": "round,pad=0.18",
+            "fc": "white",
+            "ec": "none",
+            "alpha": 0.82,
+        },
+    )
+    seen_comms = sorted({comm_by_id.get(str(n), 1) for n in sub.nodes()})
+    for cid in seen_comms:
+        theme = theme_by_id.get(cid, "")
+        label = f"Cluster {cid}: {theme}" if theme else f"Cluster {cid}"
+        ax.scatter(
+            [],
+            [],
+            c=palette[(cid - 1) % len(palette)],
+            s=110,
+            label=label,
+            edgecolors="#0f172a",
+        )
+    ax.legend(loc="upper left", frameon=True, fontsize=8.5, title="Communities")
+    ax.margins(0.18)
+    ax.set_title(title, fontsize=13, fontweight="bold")
+    ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=160)
+    plt.close(fig)
 
 
 def render_cocitation_figures(
@@ -269,99 +766,20 @@ def render_cocitation_figures(
     node_rows: list[dict[str, Any]],
     pair_rows: list[dict[str, Any]],
     out_dir: Path,
+    clusters: list[dict[str, Any]] | None = None,
 ) -> None:
     """Render publication-quality co-citation cluster and heatmap PNG figures."""
     if cocite_graph.number_of_nodes() == 0 or not node_rows:
         return
 
-    top_ids = [r["node_id"] for r in node_rows[:30]]
-    sub = cocite_graph.subgraph(top_ids).copy()
-    if sub.number_of_nodes() >= 2:
-        fig, ax = plt.subplots(figsize=(13, 8.5), dpi=160)
-        pos = nx.spring_layout(
-            sub,
-            seed=42,
-            weight="weight",
-            k=1.9 / math.sqrt(sub.number_of_nodes()),
-            iterations=80,
-        )
-
-        comm_by_id = {r["node_id"]: int(r["community_id"]) for r in node_rows}
-        palette = [
-            "#1f77b4",
-            "#ff7f0e",
-            "#2ca02c",
-            "#d62728",
-            "#9467bd",
-            "#8c564b",
-            "#e377c2",
-            "#17becf",
-        ]
-        node_colors = [
-            palette[(comm_by_id.get(str(n), 1) - 1) % len(palette)] for n in sub.nodes()
-        ]
-        node_sizes = [
-            160 + 65 * int(sub.nodes[n].get("in_degree", 1)) for n in sub.nodes()
-        ]
-        edge_widths = [
-            0.45 + 0.45 * float(d.get("weight", 1)) for _, _, d in sub.edges(data=True)
-        ]
-
-        nx.draw_networkx_edges(
-            sub, pos, ax=ax, width=edge_widths, alpha=0.20, edge_color="#64748b"
-        )
-        nx.draw_networkx_nodes(
-            sub,
-            pos,
-            ax=ax,
-            node_size=node_sizes,
-            node_color=node_colors,
-            edgecolors="#0f172a",
-            linewidths=0.9,
-            alpha=0.93,
-        )
-        label_ids = [nid for nid in top_ids[:18] if nid in sub]
-        labels = {
-            n: _short_label(
-                str(sub.nodes[n].get("title", n)), str(sub.nodes[n].get("year", "")), 24
-            )
-            for n in label_ids
-        }
-        nx.draw_networkx_labels(
-            sub,
-            pos,
-            labels=labels,
-            ax=ax,
-            font_size=7.5,
-            font_weight="bold",
-            bbox={
-                "boxstyle": "round,pad=0.18",
-                "fc": "white",
-                "ec": "none",
-                "alpha": 0.82,
-            },
-        )
-        seen_comms = sorted({comm_by_id.get(str(n), 1) for n in sub.nodes()})
-        for cid in seen_comms:
-            ax.scatter(
-                [],
-                [],
-                c=palette[(cid - 1) % len(palette)],
-                s=110,
-                label=f"Cluster {cid}",
-                edgecolors="#0f172a",
-            )
-        ax.legend(loc="upper left", frameon=True, fontsize=9, title="Communities")
-        ax.margins(0.18)
-        ax.set_title(
-            "S2ST & Low-Resource MT Co-Citation Cluster Network (Top 30 Nodes)",
-            fontsize=13,
-            fontweight="bold",
-        )
-        ax.axis("off")
-        fig.tight_layout()
-        fig.savefig(out_dir / "fig_cocitation_network.png", dpi=160)
-        plt.close(fig)
+    _draw_cluster_network(
+        cocite_graph,
+        node_rows,
+        out_dir / "fig_cocitation_network.png",
+        "S2ST & Low-Resource MT Co-Citation Cluster Network (Top 30 Nodes)",
+        size_key="in_degree",
+        clusters=clusters,
+    )
 
     top_heat = node_rows[:15]
     if len(top_heat) >= 3 and pair_rows:
@@ -662,10 +1080,27 @@ def render_directed_citation_figures(
     plt.close(fig)
 
 
+def render_coupling_figure(
+    coupling_graph: nx.Graph,
+    node_rows: list[dict[str, Any]],
+    out_dir: Path,
+    clusters: list[dict[str, Any]] | None = None,
+) -> None:
+    """Render bibliographic coupling cluster network PNG for the corpus papers."""
+    _draw_cluster_network(
+        coupling_graph,
+        node_rows,
+        out_dir / "fig_coupling_network.png",
+        "S2ST & Low-Resource MT Bibliographic Coupling Network (Top 30 Corpus Papers)",
+        size_key="out_degree",
+        clusters=clusters,
+    )
+
+
 def main() -> None:
-    """CLI entrypoint for building citation & co-citation graphs."""
+    """CLI entrypoint for building citation, co-citation, and coupling graphs."""
     parser = argparse.ArgumentParser(
-        description="Compute citation and co-citation networks."
+        description="Compute citation, co-citation, and bibliographic coupling networks."
     )
     parser.add_argument(
         "--corpus",
@@ -684,6 +1119,7 @@ def main() -> None:
     )
     parser.add_argument("--min-in-degree", type=int, default=2)
     parser.add_argument("--min-cocite", type=int, default=2)
+    parser.add_argument("--min-shared-refs", type=int, default=3)
     args = parser.parse_args()
 
     corpus_path = Path(args.corpus)
@@ -706,14 +1142,16 @@ def main() -> None:
         in_deg = int(cite_graph.in_degree(nid))
         if in_deg <= 0:
             continue
+        title_str = str(data.get("title", ""))
         top_cited.append(
             {
                 "node_id": nid,
-                "title": data.get("title", ""),
+                "title": title_str,
                 "year": data.get("year", ""),
                 "venue": data.get("venue", ""),
                 "doi": data.get("doi", ""),
                 "role": data.get("role", ""),
+                "work_category": classify_work_category(title_str),
                 "in_degree": in_deg,
                 "out_degree": int(cite_graph.out_degree(nid)),
                 "pagerank": round(float(pagerank_scores.get(nid, 0.0)), 6),
@@ -726,6 +1164,18 @@ def main() -> None:
         min_in_degree=args.min_in_degree,
         min_cocite=args.min_cocite,
     )
+    coupling = compute_bibliographic_coupling(
+        cite_graph,
+        min_shared_refs=args.min_shared_refs,
+    )
+    sensitivity = run_sensitivity_sweep(cite_graph)
+    desc_stats = summarize_descriptive_stats(corpus_rows, edge_rows)
+
+    cluster_theme_rows = [
+        {"graph_type": "cocitation", **row} for row in cocite["clusters"]
+    ] + [
+        {"graph_type": "bibliographic_coupling", **row} for row in coupling["clusters"]
+    ]
 
     write_csv_rows(
         out_dir / "top_cited_papers.csv",
@@ -737,6 +1187,7 @@ def main() -> None:
             "venue",
             "doi",
             "role",
+            "work_category",
             "in_degree",
             "out_degree",
             "pagerank",
@@ -772,6 +1223,7 @@ def main() -> None:
             "venue",
             "doi",
             "role",
+            "work_category",
             "in_degree",
             "cocitation_degree",
             "weighted_cocitation",
@@ -785,12 +1237,89 @@ def main() -> None:
         cocite["venue_pairs"],
         ["venue_a", "venue_b", "cocitation_weight"],
     )
+    write_csv_rows(
+        out_dir / "coupling_pairs.csv",
+        coupling["pairs"],
+        [
+            "paper_a_id",
+            "paper_a_node",
+            "paper_a_title",
+            "paper_a_year",
+            "paper_a_out_degree",
+            "paper_b_id",
+            "paper_b_node",
+            "paper_b_title",
+            "paper_b_year",
+            "paper_b_out_degree",
+            "shared_refs_count",
+            "salton_cosine",
+            "jaccard_similarity",
+            "shared_ref_ids",
+        ],
+    )
+    write_csv_rows(
+        out_dir / "coupling_nodes.csv",
+        coupling["nodes"],
+        [
+            "node_id",
+            "paper_id",
+            "title",
+            "year",
+            "venue",
+            "track",
+            "work_category",
+            "out_degree",
+            "coupling_degree",
+            "weighted_coupling",
+            "degree_centrality",
+            "betweenness_centrality",
+            "community_id",
+        ],
+    )
+    write_csv_rows(
+        out_dir / "cluster_themes.csv",
+        cluster_theme_rows,
+        [
+            "graph_type",
+            "community_id",
+            "theme_name",
+            "node_count",
+            "lead_paper",
+            "lead_year",
+            "top_members",
+        ],
+    )
+    write_csv_rows(
+        out_dir / "sensitivity_analysis.csv",
+        sensitivity,
+        [
+            "min_citations_k",
+            "min_cocite_w",
+            "nodes",
+            "edges",
+            "density",
+            "communities",
+            "modularity",
+            "top_pair_weight",
+        ],
+    )
 
     render_cocitation_figures(
-        cocite["cocite_graph"], cocite["nodes"], cocite["pairs"], out_dir
+        cocite["cocite_graph"],
+        cocite["nodes"],
+        cocite["pairs"],
+        out_dir,
+        cocite["clusters"],
+    )
+    render_coupling_figure(
+        coupling["coupling_graph"],
+        coupling["nodes"],
+        out_dir,
+        coupling["clusters"],
     )
     render_directed_citation_figures(cite_graph, top_cited, out_dir)
 
+    work_cat_counts = Counter(str(r["work_category"]) for r in top_cited)
     summary = {
         "directed_citation_graph": {
             "nodes": cite_graph.number_of_nodes(),
@@ -802,6 +1331,7 @@ def main() -> None:
                 if "corpus" in str(d.get("role", ""))
             ),
             "cited_nodes_total": len(top_cited),
+            "work_category_counts": dict(work_cat_counts),
             "internal_corpus_edges": sum(
                 1
                 for u, v in cite_graph.edges()
@@ -815,8 +1345,21 @@ def main() -> None:
             "nodes": cocite["cocite_graph"].number_of_nodes(),
             "edges": cocite["cocite_graph"].number_of_edges(),
             "communities": len({r["community_id"] for r in cocite["nodes"]}),
+            "modularity": cocite["modularity"],
+            "clusters": cocite["clusters"],
             "top_pairs": cocite["pairs"][:15],
         },
+        "bibliographic_coupling": {
+            "effective_min_shared": coupling["effective_min_shared"],
+            "nodes": coupling["coupling_graph"].number_of_nodes(),
+            "edges": coupling["coupling_graph"].number_of_edges(),
+            "communities": len({r["community_id"] for r in coupling["nodes"]}),
+            "modularity": coupling["modularity"],
+            "clusters": coupling["clusters"],
+            "top_pairs": coupling["pairs"][:15],
+        },
+        "sensitivity_analysis": sensitivity,
+        "descriptive_stats": desc_stats,
     }
     (out_dir / "citation_network.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False),
@@ -825,8 +1368,9 @@ def main() -> None:
     print(
         f"Citation Graph: V={cite_graph.number_of_nodes()}, E={cite_graph.number_of_edges()} | "
         f"Co-Citation: V={cocite['cocite_graph'].number_of_nodes()}, "
-        f"E={cocite['cocite_graph'].number_of_edges()}, "
-        f"communities={summary['cocitation_graph']['communities']}",
+        f"E={cocite['cocite_graph'].number_of_edges()}, Q={cocite['modularity']} | "
+        f"Coupling: V={coupling['coupling_graph'].number_of_nodes()}, "
+        f"E={coupling['coupling_graph'].number_of_edges()}, Q={coupling['modularity']}",
         flush=True,
     )
 

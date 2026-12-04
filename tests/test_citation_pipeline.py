@@ -6,8 +6,13 @@ from pathlib import Path
 
 from scripts.citation_network import (
     build_citation_graph,
+    classify_work_category,
+    compute_bibliographic_coupling,
     compute_cocitation_analysis,
     render_directed_citation_figures,
+    run_sensitivity_sweep,
+    summarize_cluster_theme,
+    summarize_descriptive_stats,
 )
 from scripts.crawl_s2st_literature import deduplicate_records
 from scripts.extract_references import (
@@ -185,6 +190,7 @@ def test_citation_graph_and_cocitation_matrix() -> None:
             "title": "S2ST One",
             "year": "2023",
             "journal": "ACL",
+            "authors": "Alice Researcher; Bob Author",
         },
         {
             "paper_id": "P002",
@@ -338,3 +344,131 @@ def test_parse_reference_preserves_year_and_merges_corpus_citations(
     render_directed_citation_figures(graph, top_cited, tmp_path)
     out_png = tmp_path / "fig_directed_citation.png"
     assert out_png.exists() and out_png.stat().st_size > 10_000
+
+
+def test_bibliographic_coupling_sensitivity_and_taxonomy() -> None:
+    corpus = [
+        {
+            "paper_id": "P001",
+            "openalex_id": "W1",
+            "title": "Direct Speech-to-Speech Translation with Discrete Units",
+            "year": "2023",
+            "journal": "ACL",
+            "authors": "Alice Researcher; Bob Author",
+        },
+        {
+            "paper_id": "P002",
+            "openalex_id": "W2",
+            "title": "Translatotron Model for Unwritten Speech",
+            "year": "2024",
+            "journal": "Interspeech",
+        },
+        {
+            "paper_id": "P003",
+            "openalex_id": "W3",
+            "title": "Back Translation for Speech-to-text Translation",
+            "year": "2025",
+            "journal": "EMNLP",
+        },
+    ]
+    edges = [
+        {
+            "source_paper_id": "P001",
+            "source_openalex_id": "W1",
+            "target_id": "R1",
+            "target_title": "Attention Is All You Need",
+            "target_year": "2017",
+            "target_venue": "NeurIPS",
+            "target_doi": "",
+            "target_arxiv_id": "1706.03762",
+            "extraction_method": "openalex",
+        },
+        {
+            "source_paper_id": "P001",
+            "source_openalex_id": "W1",
+            "target_id": "R2",
+            "target_title": "Translatotron",
+            "target_year": "2019",
+            "target_venue": "Interspeech",
+            "target_doi": "",
+            "target_arxiv_id": "",
+            "extraction_method": "openalex",
+        },
+        {
+            "source_paper_id": "P002",
+            "source_openalex_id": "W2",
+            "target_id": "R1",
+            "target_title": "Attention Is All You Need",
+            "target_year": "2017",
+            "target_venue": "NeurIPS",
+            "target_doi": "",
+            "target_arxiv_id": "1706.03762",
+            "extraction_method": "openalex",
+        },
+        {
+            "source_paper_id": "P002",
+            "source_openalex_id": "W2",
+            "target_id": "R2",
+            "target_title": "Translatotron",
+            "target_year": "2019",
+            "target_venue": "Interspeech",
+            "target_doi": "",
+            "target_arxiv_id": "",
+            "extraction_method": "openalex",
+        },
+        {
+            "source_paper_id": "P003",
+            "source_openalex_id": "W3",
+            "target_id": "R1",
+            "target_title": "Attention Is All You Need",
+            "target_year": "2017",
+            "target_venue": "NeurIPS",
+            "target_doi": "",
+            "target_arxiv_id": "1706.03762",
+            "extraction_method": "openalex",
+        },
+    ]
+
+    graph, _ = build_citation_graph(corpus, edges)
+    coupling = compute_bibliographic_coupling(
+        graph, min_shared_refs=2, fallback_to_one=False
+    )
+    assert coupling["effective_min_shared"] == 2
+    assert len(coupling["pairs"]) == 1
+    assert coupling["pairs"][0]["shared_refs_count"] == 2
+    assert {coupling["pairs"][0]["paper_a_id"], coupling["pairs"][0]["paper_b_id"]} == {
+        "P001",
+        "P002",
+    }
+    fallback_coupling = compute_bibliographic_coupling(graph, min_shared_refs=2)
+    assert fallback_coupling["effective_min_shared"] == 1
+    assert len(fallback_coupling["pairs"]) == 3
+
+    sweep = run_sensitivity_sweep(graph, thresholds=[(1, 1), (2, 1)])
+    assert len(sweep) == 2
+    assert sweep[0]["nodes"] >= sweep[1]["nodes"]
+    assert "modularity" in sweep[0]
+
+    assert (
+        classify_work_category("Attention Is All You Need") == "methodological_general"
+    )
+    assert (
+        classify_work_category("Direct Speech-to-Speech Translation")
+        == "topical_domain"
+    )
+    assert (
+        classify_work_category("LSTM-Based Machine Translation for Madurese-Indonesian")
+        == "topical_domain"
+    )
+    assert (
+        summarize_cluster_theme([{"title": "Madurese-Indonesian MT using LSTM"}])
+        == "Indonesian & Madurese Low-Resource MT"
+    )
+    desc = summarize_descriptive_stats(corpus, edges)
+    assert desc["corpus_by_year"]["2023"] == 1
+    assert desc["references_by_period"]["2016-2018"] == 3
+    assert any(r["venue"] == "ACL" for r in desc["top_corpus_venues"])
+    assert desc["top_corpus_authors"][0]["author"] in {
+        "Alice Researcher",
+        "Bob Author",
+    }

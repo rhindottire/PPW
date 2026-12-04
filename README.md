@@ -62,7 +62,11 @@ contain **200 Indonesian news articles** crawled from detik.com: 100 `sport`
 ├── img/                   # Book logo shared by published pages
 ├── scripts/               # Standalone crawling script + Orange pipeline
 ├── .github/workflows/     # CI that builds and deploys the book
-├── requirements.txt       # Pinned Python dependencies
+├── deploy/                # Interactive FastAPI web workbenches (Note 7 & Note 8)
+├── Dockerfile             # Container build for Note 8 Bibliometric Workbench
+├── docker-compose.yml     # Runs bibliometric-app on host port 9001 -> container 8000
+├── requirements.txt       # Slim container runtime dependencies (FastAPI, NetworkX, pypdf)
+├── requirements-full.txt  # Complete Python environment for notebooks & Jupyter Book
 └── LICENSE
 ```
 
@@ -89,8 +93,8 @@ but cannot re-run the scraping stage.
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 2. Install pinned dependencies
-pip install -r requirements.txt
+# 2. Install full notebook/ML dependencies (root requirements.txt is slim for Docker)
+pip install -r requirements-full.txt
 
 # 2b. (Task 4 only) install gensim — no cp314 wheel on PyPI
 python scripts/install_gensim.py
@@ -124,11 +128,13 @@ wheel for Python 3.14. The Task 3 canvas re-run lives in its own environment
    validate the required columns, label balance, and data quality without
    re-crawling.
 
-To build the book locally:
+To run the **Note 8 Bibliometric Workbench** (S2ST & Low-Resource MT citation,
+co-citation, bibliographic coupling, and live PDF reference extractor) via
+Docker:
 
 ```bash
-source .venv/bin/activate
-jupyter-book build notebook/
+docker compose up -d --build
+# Open http://localhost:9001 (API docs: /health, /api/overview, /api/network)
 ```
 
 ## Re-crawling (optional)
@@ -144,6 +150,13 @@ python scripts/run_crawl.py
 Data is already available in `data/Web-Mining/crawling_detik.csv` — do **not**
 re-crawl unless asked.
 
+To build the Jupyter Book locally:
+
+```bash
+source .venv/bin/activate
+jupyter-book build notebook/
+```
+
 ## Crawling Ethics
 
 - detik.com allows crawling (`User-agent: * Allow: /`).
@@ -155,7 +168,8 @@ re-crawl unless asked.
 
 ## Code Conventions
 
-- **Python only** (no TypeScript / JavaScript).
+- **Python pipelines** for all crawling, NLP, citation analysis, and backend APIs
+  (the deployment web UIs under `deploy/` use plain vanilla HTML/CSS/JS).
 - Use `trafilatura` for main web content extraction (not `requests` + `bs4`
   alone).
 - DataFrame output format: columns `id`, `isi_berita`, `label`, `url`.

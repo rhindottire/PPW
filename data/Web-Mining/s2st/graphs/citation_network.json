@@ -5,6 +5,10 @@
     "density": 0.000829,
     "corpus_nodes": 111,
     "cited_nodes_total": 1963,
+    "work_category_counts": {
+      "topical_domain": 1869,
+      "methodological_general": 94
+    },
     "internal_corpus_edges": 144
   },
   "cocitation_graph": {
@@ -15,7 +19,82 @@
     "effective_min_cocite": 2,
     "nodes": 373,
     "edges": 5619,
-    "communities": 10,
+    "communities": 9,
+    "modularity": 0.2747,
+    "clusters": [
+      {
+        "community_id": 1,
+        "theme_name": "Direct & Discrete-Unit S2ST",
+        "node_count": 133,
+        "lead_paper": "Direct Speech-to-Speech Translation with a Sequence-to-Sequence Model",
+        "lead_year": "2019",
+        "top_members": "Direct Speech-to-Speech Translation with a (2019) | HuBERT: Self-Supervised Speech Representat (2021) | Translatotron 2: High-quality direct speec (2022) | Direct Speech-to-Speech Translation With D (2022) | Textless Speech-to-Speech Translation on R (2022)"
+      },
+      {
+        "community_id": 2,
+        "theme_name": "Transformer & Evaluation Metrics",
+        "node_count": 100,
+        "lead_paper": "Attention Is All You Need",
+        "lead_year": "2017",
+        "top_members": "Attention Is All You Need (2017) | BLEU: a method for automatic evaluation of (2001) | Listen and Translate: A Proof of Concept f (2016) | Connectionist temporal classification: lab (2006) | Pre-training on high-resource speech recog (2019)"
+      },
+      {
+        "community_id": 3,
+        "theme_name": "Speech Benchmarks & Large-Scale ASR",
+        "node_count": 72,
+        "lead_paper": "A Call for Clarity in Reporting BLEU Scores",
+        "lead_year": "2018",
+        "top_members": "A Call for Clarity in Reporting BLEU Score (2018) | MuST-C: a Multilingual Speech Translation  (2019) | Common Voice: A Massively-Multilingual Spe (2019) | Robust Speech Recognition via Large-Scale  (2023) | Librispeech: An ASR corpus based on public (2015)"
+      },
+      {
+        "community_id": 4,
+        "theme_name": "Self-Supervised & Multilingual Pre-Training",
+        "node_count": 44,
+        "lead_paper": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+        "lead_year": "2020",
+        "top_members": "wav2vec 2.0: A Framework for Self-Supervis (2020) | Multilingual Denoising Pre-training for Ne (2020) | Multilingual Speech Translation from Effic (2021) | CoVoST 2 and Massively Multilingual Speech (2021) | w2v-BERT: Combining Contrastive Learning a (2021)"
+      },
+      {
+        "community_id": 5,
+        "theme_name": "Indonesian & Madurese Low-Resource MT",
+        "node_count": 14,
+        "lead_paper": "LSTM-Based Machine Translation for Madurese-Indonesian",
+        "lead_year": "2023",
+        "top_members": "LSTM-Based Machine Translation for Madures (2023) | NusaX: Multilingual Parallel Sentiment Dat (2023) | One Country, 700+ Languages: NLP Challenge (2022) | Comparison of Adam Optimization and RMS pr (2024) | NusaWrites: Constructing High-Quality Corp (2023)"
+      },
+      {
+        "community_id": 6,
+        "theme_name": "Multilingual Speech & NMT",
+        "node_count": 4,
+        "lead_paper": "Transfer Learning for Low-Resource Neural Machine Translation",
+        "lead_year": "2016",
+        "top_members": "Transfer Learning for Low-Resource Neural  (2016) | When and Why Are Pre-Trained Word Embeddin (2018) | Google’s Multilingual Neural Machine Trans (2017) | Massively Multilingual Neural Machine Tran (2019)"
+      },
+      {
+        "community_id": 7,
+        "theme_name": "Whisper, S2TT & Back-Translation",
+        "node_count": 2,
+        "lead_paper": "Improving Speech Translation by Understanding and Learning from the Auxiliary Text Translation Task",
+        "lead_year": "2021",
+        "top_members": "Improving Speech Translation by Understand (2021) | DUB: Discrete Unit Back-translation for Sp (2023)"
+      },
+      {
+        "community_id": 8,
+        "theme_name": "Direct & Discrete-Unit S2ST",
+        "node_count": 2,
+        "lead_paper": "Automatic discovery of a phonetic inventory for unwritten languages for statistical speech synthesis",
+        "lead_year": "2014",
+        "top_members": "Automatic discovery of a phonetic inventor (2014) | Deriving Phonetic Transcriptions and Disco (2016)"
+      },
+      {
+        "community_id": 9,
+        "theme_name": "Direct & Discrete-Unit S2ST",
+        "node_count": 2,
+        "lead_paper": "Benchmarking Hindi-to-English direct speech-to-speech translation with synthetic data",
+        "lead_year": "2025",
+        "top_members": "Benchmarking Hindi-to-English direct speec (2025) | Tibetan–Chinese speech-to-speech translati (2025)"
+      }
+    ],
     "top_pairs": [
       {
         "paper_a_id": "W2972495969",
@@ -256,6 +335,452 @@
         "salton_cosine": 0.6623,
         "jaccard_similarity": 0.4839,
         "shared_citing_papers": "P004;P010;P020;P076;P078;P086;P087;P091;P092;P093;P094;P098;P106;P110;P111"
+      }
+    ]
+  },
+  "bibliographic_coupling": {
+    "effective_min_shared": 3,
+    "nodes": 82,
+    "edges": 1049,
+    "communities": 5,
+    "modularity": 0.1846,
+    "clusters": [
+      {
+        "community_id": 1,
+        "theme_name": "Direct & Discrete-Unit S2ST",
+        "node_count": 36,
+        "lead_paper": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "lead_year": "2022",
+        "top_members": "Speech-to-Speech Translation For A Real-wo (2022) | Direct Speech to Speech Translation: A Rev (2025) | Benchmarking Hindi-to-English direct speec (2025) | Leveraging unsupervised and weakly-supervi (2022) | Joint Pre-Training with Speech and Bilingu (2023)"
+      },
+      {
+        "community_id": 2,
+        "theme_name": "Whisper, S2TT & Back-Translation",
+        "node_count": 23,
+        "lead_paper": "End-to-End Speech-to-Text Translation: A Survey",
+        "lead_year": "2024",
+        "top_members": "End-to-End Speech-to-Text Translation: A S (2024) | Back Translation for Speech-to-text Transl (2023) | DUB: Discrete Unit Back-translation for Sp (2023) | Simple and Effective Unsupervised Speech T (2022) | Improving Cross-Lingual Transfer Learning  (2020)"
+      },
+      {
+        "community_id": 3,
+        "theme_name": "Multimodal LLM & Speech-Text Transfer",
+        "node_count": 16,
+        "lead_paper": "Direct Punjabi to English speech translation using discrete units",
+        "lead_year": "2024",
+        "top_members": "Direct Punjabi to English speech translati (2024) | Making LLMs Better Many-to-Many Speech-to- (2024) | End-to-End Speech Translation for Low-Reso (2025) | Direct Translation between Sign Languages (2026) | BLSP: Bootstrapping Language-Speech Pre-tr (2023)"
+      },
+      {
+        "community_id": 4,
+        "theme_name": "Indonesian & Madurese Low-Resource MT",
+        "node_count": 5,
+        "lead_paper": "A SYSTEMATIC LITERATURE REVIEW OF NATURAL LANGUAGE PROCESSING FOR INDONESIAN REGIONAL LANGUAGES",
+        "lead_year": "2026",
+        "top_members": "A SYSTEMATIC LITERATURE REVIEW OF NATURAL  (2026) | Exploring the Effect of Data Augmentation  (2025) | Data augmentation English-Indonesia-Madure (2025) | The Effect of Bahdanau Attention Mechanism (2026) | Hybrid Transformer-RNN Model for Classific (2025)"
+      },
+      {
+        "community_id": 5,
+        "theme_name": "Multilingual Speech & NMT",
+        "node_count": 2,
+        "lead_paper": "An enhanced pivot-based neural machine translation for low-resource languages",
+        "lead_year": "2025",
+        "top_members": "An enhanced pivot-based neural machine tra (2025) | Pivoted Low Resource Multilingual Translat (2025)"
+      }
+    ],
+    "top_pairs": [
+      {
+        "paper_a_id": "P087",
+        "paper_a_node": "W4385569716",
+        "paper_a_title": "Back Translation for Speech-to-text Translation Without Transcripts",
+        "paper_a_year": "2023",
+        "paper_a_out_degree": 78,
+        "paper_b_id": "P111",
+        "paper_b_node": "W4385570101",
+        "paper_b_title": "DUB: Discrete Unit Back-translation for Speech Translation",
+        "paper_b_year": "2023",
+        "paper_b_out_degree": 73,
+        "shared_refs_count": 30,
+        "salton_cosine": 0.3976,
+        "jaccard_similarity": 0.2479,
+        "shared_ref_ids": "W2284660317;W2582956876;W2626778328;W2798362442;W2886095922;W2889326796;W2945700568;W2950169745;W3033411150;W3098403858;W3099782249;W3113676066;W3113908264;W3120929527;W3129009457;W3162471442;W3169320628;W3173767661;W3176455679;W3176711365;W3196833881;W3198217962;W3205644108;W4221163209;W4287854499;W4287890956;W4372260139;W4385570550;W4385573012;W6910785497"
+      },
+      {
+        "paper_a_id": "P087",
+        "paper_a_node": "W4385569716",
+        "paper_a_title": "Back Translation for Speech-to-text Translation Without Transcripts",
+        "paper_a_year": "2023",
+        "paper_a_out_degree": 78,
+        "paper_b_id": "P040",
+        "paper_b_node": "W4404387900",
+        "paper_b_title": "End-to-End Speech-to-Text Translation: A Survey",
+        "paper_b_year": "2024",
+        "paper_b_out_degree": 252,
+        "shared_refs_count": 29,
+        "salton_cosine": 0.2068,
+        "jaccard_similarity": 0.0963,
+        "shared_ref_ids": "W2101105183;W2466918907;W2582956876;W2626778328;W2889326796;W2891066653;W2933138175;W2964161387;W3034571331;W3036601975;W3099782249;W3102811925;W3113676066;W3113908264;W3169320628;W3172698324;W3173767661;W3176455679;W3176711365;W3196833881;W3207222250;W4221161311;W4221163209;W4223622550;W4287890956;W4296070387;W4311000453;W4385570154;W6910785497"
+      },
+      {
+        "paper_a_id": "P111",
+        "paper_a_node": "W4385570101",
+        "paper_a_title": "DUB: Discrete Unit Back-translation for Speech Translation",
+        "paper_a_year": "2023",
+        "paper_a_out_degree": 73,
+        "paper_b_id": "P040",
+        "paper_b_node": "W4404387900",
+        "paper_b_title": "End-to-End Speech-to-Text Translation: A Survey",
+        "paper_b_year": "2024",
+        "paper_b_out_degree": 252,
+        "shared_refs_count": 29,
+        "salton_cosine": 0.2138,
+        "jaccard_similarity": 0.098,
+        "shared_ref_ids": "W2582956876;W2626778328;W2889326796;W2952509486;W2963799213;W2972448360;W3001434439;W3037217258;W3099782249;W3113676066;W3113908264;W3119308075;W3126261584;W3169320628;W3173767661;W3175809709;W3176455679;W3176711365;W3196509775;W3196833881;W3198694222;W3198959024;W3209984917;W4221163209;W4226033575;W4287890956;W4372265871;W4372270126;W6910785497"
+      },
+      {
+        "paper_a_id": "P040",
+        "paper_a_node": "W4404387900",
+        "paper_a_title": "End-to-End Speech-to-Text Translation: A Survey",
+        "paper_a_year": "2024",
+        "paper_a_out_degree": 252,
+        "paper_b_id": "P089",
+        "paper_b_node": "W6910785497",
+        "paper_b_title": "Revisiting End-to-End Speech-to-Text Translation From Scratch",
+        "paper_b_year": "2022",
+        "paper_b_out_degree": 53,
+        "shared_refs_count": 23,
+        "salton_cosine": 0.199,
+        "jaccard_similarity": 0.0816,
+        "shared_ref_ids": "W2101105183;W2127141656;W2466918907;W2626778328;W2788575190;W2891066653;W2936774411;W2939710050;W2962775040;W2972448360;W2990025607;W3008549139;W3037217258;W3054645415;W3093933225;W3113908264;W3118578889;W3126261584;W3172698324;W3175809709;W3181014475;W3183859557;W4235902765"
+      },
+      {
+        "paper_a_id": "P090",
+        "paper_a_node": "W3113676066",
+        "paper_a_title": "Consecutive Decoding for Speech-to-text Translation",
+        "paper_a_year": "2020",
+        "paper_a_out_degree": 59,
+        "paper_b_id": "P040",
+        "paper_b_node": "W4404387900",
+        "paper_b_title": "End-to-End Speech-to-Text Translation: A Survey",
+        "paper_b_year": "2024",
+        "paper_b_out_degree": 252,
+        "shared_refs_count": 21,
+        "salton_cosine": 0.1722,
+        "jaccard_similarity": 0.0724,
+        "shared_ref_ids": "W2127141656;W2466918907;W2582956876;W2605131327;W2626778328;W2786891429;W2788575190;W2891066653;W2936774411;W2936969148;W2962775040;W2964161387;W2970049541;W2972448360;W2989819126;W2990025607;W3008549139;W3034571331;W3037217258;W3095950464;W3113908264"
+      },
+      {
+        "paper_a_id": "P004",
+        "paper_a_node": "W4309129001",
+        "paper_a_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 54,
+        "paper_b_id": "P023",
+        "paper_b_node": "W4372191700",
+        "paper_b_title": "Joint Pre-Training with Speech and Bilingual Text for Direct Speech to Speech Translation",
+        "paper_b_year": "2023",
+        "paper_b_out_degree": 34,
+        "shared_refs_count": 21,
+        "salton_cosine": 0.4901,
+        "jaccard_similarity": 0.3134,
+        "shared_ref_ids": "PDFREF_708192cf7c;W2136545725;W2582956876;W2798362442;W2972495969;W3001434439;W3007068036;W3015698636;W3099782249;W3119308075;W3142316150;W3169320628;W3175871055;W3180374548;W4221153524;W4226444650;W4280601369;W4287072252;W4287854499;W4296070387;W4385572318"
+      },
+      {
+        "paper_a_id": "P004",
+        "paper_a_node": "W4309129001",
+        "paper_a_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 54,
+        "paper_b_id": "P020",
+        "paper_b_node": "W4409647763",
+        "paper_b_title": "Benchmarking Hindi-to-English direct speech-to-speech translation with synthetic data",
+        "paper_b_year": "2025",
+        "paper_b_out_degree": 60,
+        "shared_refs_count": 21,
+        "salton_cosine": 0.3689,
+        "jaccard_similarity": 0.2258,
+        "shared_ref_ids": "W1494198834;W2136545725;W2798362442;W2905749056;W2945700568;W2972495969;W3001434439;W3007068036;W3097777922;W3099782249;W3119308075;W3142316150;W3169320628;W3180374548;W3213018012;W4226444650;W4281789500;W4287072252;W4287854499;W4296070387;W4385572318"
+      },
+      {
+        "paper_a_id": "P014",
+        "paper_a_node": "W4221153524",
+        "paper_a_title": "Leveraging unsupervised and weakly-supervised data to improve direct speech-to-speech translation",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 53,
+        "paper_b_id": "P040",
+        "paper_b_node": "W4404387900",
+        "paper_b_title": "End-to-End Speech-to-Text Translation: A Survey",
+        "paper_b_year": "2024",
+        "paper_b_out_degree": 252,
+        "shared_refs_count": 19,
+        "salton_cosine": 0.1644,
+        "jaccard_similarity": 0.0664,
+        "shared_ref_ids": "W2127141656;W2605131327;W2626778328;W2786891429;W2788575190;W2891066653;W2964161387;W2970049541;W2972448360;W3097777922;W3099782249;W3119308075;W3126261584;W3169320628;W3173767661;W3196509775;W3198299542;W3207222250;W4226033575"
+      },
+      {
+        "paper_a_id": "P014",
+        "paper_a_node": "W4221153524",
+        "paper_a_title": "Leveraging unsupervised and weakly-supervised data to improve direct speech-to-speech translation",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 53,
+        "paper_b_id": "P004",
+        "paper_b_node": "W4309129001",
+        "paper_b_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_b_year": "2022",
+        "paper_b_out_degree": 54,
+        "shared_refs_count": 18,
+        "salton_cosine": 0.3365,
+        "jaccard_similarity": 0.2022,
+        "shared_ref_ids": "W2127141656;W2970049541;W2972495969;W2995929068;W3007068036;W3097777922;W3099782249;W3119308075;W3120929527;W3142316150;W3169320628;W3175871055;W3180374548;W3196509775;W3213018012;W4226444650;W4287072252;W4287854499"
+      },
+      {
+        "paper_a_id": "P094",
+        "paper_a_node": "W4392884616",
+        "paper_a_title": "Direct Punjabi to English speech translation using discrete units",
+        "paper_a_year": "2024",
+        "paper_a_out_degree": 49,
+        "paper_b_id": "P020",
+        "paper_b_node": "W4409647763",
+        "paper_b_title": "Benchmarking Hindi-to-English direct speech-to-speech translation with synthetic data",
+        "paper_b_year": "2025",
+        "paper_b_out_degree": 60,
+        "shared_refs_count": 18,
+        "salton_cosine": 0.332,
+        "jaccard_similarity": 0.1978,
+        "shared_ref_ids": "W1494198834;W2626778328;W2798362442;W2945700568;W2966095117;W2972495969;W3097777922;W3142316150;W3169320628;W3174758275;W4226444650;W4287072252;W4287854499;W4296070387;W4319862635;W4378505287;W4385572318;W4386566860"
+      },
+      {
+        "paper_a_id": "P090",
+        "paper_a_node": "W3113676066",
+        "paper_a_title": "Consecutive Decoding for Speech-to-text Translation",
+        "paper_a_year": "2020",
+        "paper_a_out_degree": 59,
+        "paper_b_id": "P089",
+        "paper_b_node": "W6910785497",
+        "paper_b_title": "Revisiting End-to-End Speech-to-Text Translation From Scratch",
+        "paper_b_year": "2022",
+        "paper_b_out_degree": 53,
+        "shared_refs_count": 17,
+        "salton_cosine": 0.304,
+        "jaccard_similarity": 0.1789,
+        "shared_ref_ids": "W1816313093;W2127141656;W2466918907;W2626778328;W2788575190;W2891066653;W2936774411;W2938973646;W2948845926;W2962775040;W2972448360;W2973048981;W2990025607;W2997436923;W3008549139;W3037217258;W3113908264"
+      },
+      {
+        "paper_a_id": "P002",
+        "paper_a_node": "W3180374548",
+        "paper_a_title": "Direct Speech-to-Speech Translation With Discrete Units",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 40,
+        "paper_b_id": "P004",
+        "paper_b_node": "W4309129001",
+        "paper_b_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_b_year": "2022",
+        "paper_b_out_degree": 54,
+        "shared_refs_count": 17,
+        "salton_cosine": 0.3658,
+        "jaccard_similarity": 0.2208,
+        "shared_ref_ids": "PDFREF_708192cf7c;W1494198834;W2127141656;W2136545725;W2582956876;W2798362442;W2933138175;W2972495969;W2995181338;W3007068036;W3099782249;W3129009457;W3140429000;W3142316150;W3169320628;W3175871055;W4287072252"
+      },
+      {
+        "paper_a_id": "P004",
+        "paper_a_node": "W4309129001",
+        "paper_a_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 54,
+        "paper_b_id": "P013",
+        "paper_b_node": "W4372260139",
+        "paper_b_title": "Improving Speech-to-Speech Translation Through Unlabeled Text",
+        "paper_b_year": "2023",
+        "paper_b_out_degree": 39,
+        "shared_refs_count": 17,
+        "salton_cosine": 0.3704,
+        "jaccard_similarity": 0.2237,
+        "shared_ref_ids": "PDFREF_708192cf7c;W2136545725;W2799473636;W2970049541;W2972495969;W2995181338;W2995929068;W3001434439;W3015698636;W3097777922;W3119308075;W3129009457;W3140429000;W3169320628;W3180374548;W4287854499;W4296070387"
+      },
+      {
+        "paper_a_id": "P004",
+        "paper_a_node": "W4309129001",
+        "paper_a_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 54,
+        "paper_b_id": "P018",
+        "paper_b_node": "W4412888920",
+        "paper_b_title": "Leveraging Unit Language Guidance to Advance Speech Modeling in Textless Speech-to-Speech Translation",
+        "paper_b_year": "2025",
+        "paper_b_out_degree": 32,
+        "shared_refs_count": 17,
+        "salton_cosine": 0.409,
+        "jaccard_similarity": 0.2464,
+        "shared_ref_ids": "W2127141656;W2798362442;W2885185669;W2972495969;W3007068036;W3119308075;W3140429000;W3169320628;W3175871055;W3180374548;W4221153524;W4280601369;W4281789500;W4287072252;W4287854499;W4296070387;W4385570550"
+      },
+      {
+        "paper_a_id": "P004",
+        "paper_a_node": "W4309129001",
+        "paper_a_title": "Speech-to-Speech Translation For A Real-world Unwritten Language",
+        "paper_a_year": "2022",
+        "paper_a_out_degree": 54,
+        "paper_b_id": "P076",
+        "paper_b_node": "W6929519280",
+        "paper_b_title": "Direct Speech to Speech Translation: A Review",
+        "paper_b_year": "2025",
+        "paper_b_out_degree": 125,
+        "shared_refs_count": 17,
+        "salton_cosine": 0.2069,
+        "jaccard_similarity": 0.1049,
+        "shared_ref_ids": "W1494198834;W2798362442;W2799473636;W2945700568;W2972495969;W3007068036;W3015698636;W3097777922;W3169320628;W3175871055;W3180374548;W4221153524;W4226444650;W4280601369;W4287072252;W4296070387;W4367841185"
+      }
+    ]
+  },
+  "sensitivity_analysis": [
+    {
+      "min_citations_k": 2,
+      "min_cocite_w": 2,
+      "nodes": 373,
+      "edges": 5619,
+      "density": 0.081,
+      "communities": 9,
+      "modularity": 0.2747,
+      "top_pair_weight": 25
+    },
+    {
+      "min_citations_k": 3,
+      "min_cocite_w": 2,
+      "nodes": 223,
+      "edges": 4544,
+      "density": 0.1836,
+      "communities": 6,
+      "modularity": 0.2351,
+      "top_pair_weight": 25
+    },
+    {
+      "min_citations_k": 3,
+      "min_cocite_w": 3,
+      "nodes": 194,
+      "edges": 1985,
+      "density": 0.106,
+      "communities": 5,
+      "modularity": 0.254,
+      "top_pair_weight": 25
+    },
+    {
+      "min_citations_k": 5,
+      "min_cocite_w": 3,
+      "nodes": 109,
+      "edges": 1556,
+      "density": 0.2644,
+      "communities": 4,
+      "modularity": 0.2117,
+      "top_pair_weight": 25
+    },
+    {
+      "min_citations_k": 5,
+      "min_cocite_w": 5,
+      "nodes": 82,
+      "edges": 581,
+      "density": 0.1749,
+      "communities": 3,
+      "modularity": 0.228,
+      "top_pair_weight": 25
+    }
+  ],
+  "descriptive_stats": {
+    "corpus_by_year": {
+      "2019": 7,
+      "2020": 9,
+      "2021": 4,
+      "2022": 6,
+      "2023": 11,
+      "2024": 11,
+      "2025": 31,
+      "2026": 32
+    },
+    "references_by_period": {
+      "<=2010": 302,
+      "2011-2015": 186,
+      "2016-2018": 463,
+      "2019-2021": 1153,
+      "2022-2026": 1275
+    },
+    "top_corpus_venues": [
+      {
+        "venue": "arXiv",
+        "count": 41
+      },
+      {
+        "venue": "Interspeech (USB)",
+        "count": 4
+      },
+      {
+        "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "count": 3
+      },
+      {
+        "venue": "Lecture notes in networks and systems",
+        "count": 2
+      },
+      {
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "count": 2
+      },
+      {
+        "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+        "count": 2
+      },
+      {
+        "venue": "Workshop on Language Models for Low-Resource Languages (LoResLM)",
+        "count": 2
+      },
+      {
+        "venue": "Data in Brief",
+        "count": 2
+      },
+      {
+        "venue": "Journal of Physics Conference Series",
+        "count": 2
+      },
+      {
+        "venue": "International Conference on ICT for Smart Society (ICISS)",
+        "count": 2
+      }
+    ],
+    "top_corpus_authors": [
+      {
+        "author": "Changhan Wang",
+        "count": 8
+      },
+      {
+        "author": "Juan Pino",
+        "count": 7
+      },
+      {
+        "author": "Fika Hastarita Rachman",
+        "count": 5
+      },
+      {
+        "author": "Jiatao Gu",
+        "count": 4
+      },
+      {
+        "author": "Fairuz Iqbal Maulana",
+        "count": 4
+      },
+      {
+        "author": "Danang Arbian Sulistyo",
+        "count": 4
+      },
+      {
+        "author": "Aji Prasetya Wibawa",
+        "count": 4
+      },
+      {
+        "author": "Yi Ren",
+        "count": 3
+      },
+      {
+        "author": "Sravya Popuri",
+        "count": 3
+      },
+      {
+        "author": "Yun Tang",
+        "count": 3
       }
     ]
   }

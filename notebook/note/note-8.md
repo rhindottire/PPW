@@ -74,5 +74,24 @@ membaca struktur intelektual topik riset:
 - **Sentralitas Keperantaraan (*Betweenness*)** — Mengidentifikasi makalah
   jembatan yang menghubungkan dua sub-bidang atau pendekatan metodologi yang
   berbeda.
-- **Deteksi Komunitas (*Clustering*)** — Mengelompokkan makalah yang memiliki
-  kepadatan kositasi tinggi untuk memetakan kluster tema riset utama.
+- **Deteksi Komunitas (*Louvain*)** — Mengelompokkan makalah yang memiliki
+  kepadatan kositasi atau kopling tinggi ke dalam komunitas tema riset memakai
+  algoritma optimasi *modularity* **Louvain** (*Blondel dkk., 2008*).
+
+## Modularity & Threshold Sensitivity
+
+Sesuai pedoman analisis bibliometrik berbasis graf untuk SLR, evaluasi struktur
+jaringan dilengkapi oleh metrik kuantitatif tambahan:
+
+- **Modularity ($Q$)** — Mengukur kekuatan pemisahan komunitas dengan membandingkan
+  proporsi sisi intra-klaster terhadap probabilitas acak.
+- **Klasifikasi Peran Karya** — Memilah karya *topical domain* (kontribusi substantif
+  pada ranah target) dari karya *methodological general* (arsitektur umum seperti
+  Transformer, BLEU, Adam, atau model ASR umum) agar interpretasi klaster akurat.
+- **Penamaan Tema Klaster** — Memberi label tematik yang ringkas pada setiap klaster
+  berdasarkan judul-judul paling sentral di dalamnya.
+- **Uji Sensitivitas Ambang ($k, w, s$)** — Mengevaluasi stabilitas jumlah simpul,
+  kepadatan, jumlah komunitas, *modularity*, dan pasangan inti teratas pada berbagai
+  kombinasi ambang minimal sitasi ($k$), kositasi ($w$), dan kopling ($s$).
+- **Statistik Deskriptif Korpus** — Mengamati tren tahun publikasi makalah korpus serta
+  sebaran periode tahun referensi untuk membaca pergeseran ke riset mutakhir.
