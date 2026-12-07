@@ -64,7 +64,7 @@ contain **200 Indonesian news articles** crawled from detik.com: 100 `sport`
 ├── .github/workflows/     # CI that builds and deploys the book
 ├── deploy/                # Interactive FastAPI web workbenches (Note 7 & Note 8)
 ├── Dockerfile             # Container build for Note 8 Bibliometric Workbench
-├── docker-compose.yml     # Runs bibliometric-app on host port 9001 -> container 8000
+├── docker-compose.yml     # Runs bibliometric-app on host port 9015 -> container 8000
 ├── requirements.txt       # Slim container runtime dependencies (FastAPI, NetworkX, pypdf)
 ├── requirements-full.txt  # Complete Python environment for notebooks & Jupyter Book
 └── LICENSE
@@ -134,7 +134,7 @@ Docker:
 
 ```bash
 docker compose up -d --build
-# Open http://localhost:9001 (API docs: /health, /api/overview, /api/network)
+# Open http://localhost:9015 (API docs: /health, /api/overview, /api/network)
 ```
 
 ## Re-crawling (optional)

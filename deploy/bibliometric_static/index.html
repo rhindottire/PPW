@@ -794,6 +794,16 @@
       <div class="analysis-grid">
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-header">
+            <span class="card-title">Kueri Pencarian Topik Tugas Akhir &amp; Sumber Korpus</span>
+            <span class="badge" id="queryYearsBadge">2019–2026 • OpenAlex &amp; arXiv</span>
+          </div>
+          <div class="card-body">
+            <div id="queryContextBody" class="analysis-grid" style="font-size:12.5px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
             <span class="card-title">Heatmap Matriks Kositasi Interaktif (15 Referensi Teratas)</span>
             <span class="badge" id="heatmapRangeBadge">Skala YlGnBu • Arahkan kursor ke sel</span>
           </div>
@@ -1020,8 +1030,9 @@
       const dc = data.directed_citation_graph || {};
       const cc = data.cocitation_graph || {};
       const cp = data.bibliographic_coupling || {};
+      const portTag = window.location.port ? ` • :${window.location.port}` : "";
       document.getElementById("topStatsBadge").textContent =
-        `${dc.corpus_nodes || 0} Makalah • ${fmtInt(dc.edges)} Sitasi • Co-Cite Q=${Number(cc.modularity || 0).toFixed(3)} • Coupling Q=${Number(cp.modularity || 0).toFixed(3)} • :9001`;
+        `${dc.corpus_nodes || 0} Makalah • ${fmtInt(dc.edges)} Sitasi • Co-Cite Q=${Number(cc.modularity || 0).toFixed(3)} • Coupling Q=${Number(cp.modularity || 0).toFixed(3)}${portTag}`;
 
       renderAnalysisViews(data);
     }
@@ -1104,6 +1115,35 @@
     }
 
     function renderAnalysisViews(data) {
+      const qc = data.query_context || {};
+      const tracks = qc.tracks || {};
+      const logs = qc.search_log || [];
+      document.getElementById("queryYearsBadge").textContent =
+        `${qc.year_start || 2019}–${qc.year_end || 2026} • OpenAlex & arXiv (${logs.length} jalur crawl)`;
+      document.getElementById("queryContextBody").innerHTML = [
+        {
+          label: "Jalur 1 — S2ST & Low-Resource MT",
+          query: tracks.track1_s2st_low_resource || "",
+          stats: logs.filter((r) => r.track === "track1_s2st_low_resource"),
+        },
+        {
+          label: "Jalur 2 — Bahasa Madura NLP / MT / Speech",
+          query: tracks.track2_madurese_mt_speech || "",
+          stats: logs.filter((r) => r.track === "track2_madurese_mt_speech"),
+        },
+      ]
+        .map((item) => {
+          const statText = item.stats
+            .map((s) => `${s.database}: ${s.fetched}/${s.total_matched} (${s.date})`)
+            .join(" • ");
+          return `<div style="border:1px solid var(--border); border-radius:6px; padding:10px 12px; background:var(--surface-alt);">
+            <div style="font-weight:600; margin-bottom:4px;">${escapeHtml(item.label)}</div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); word-break:break-word; margin-bottom:6px;">${escapeHtml(item.query || "—")}</div>
+            <div style="font-size:11.5px; color:var(--ink-subtle);">${escapeHtml(statText || "Log crawl tersedia di data/Web-Mining/s2st/slr/")}</div>
+          </div>`;
+        })
+        .join("");
+
       renderHeatmap(data.cocitation_heatmap);
 
       document.getElementById("themesTableBody").innerHTML = (data.cluster_themes || [])

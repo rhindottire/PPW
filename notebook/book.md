@@ -289,7 +289,7 @@ Proses pengerjaan: [Book 7](book/book-7.ipynb)
   hingga $(5, 5)$ (**82 simpul**, **581 sisi**, 3 komunitas, $Q = \mathbf{0{,}2280}$)
   menjaga pasangan inti tetap invarian pada bobot **25**. Analisis juga mencatat
   batas cakupan OpenAlex/arXiv, **39** PDF berbayar (*paywall*), serta bias usia
-  sitasi; seluruh graf disajikan lewat aplikasi web FastAPI + Docker di port **9001**.
+  sitasi; seluruh graf disajikan lewat aplikasi web FastAPI + Docker di port **9015**.
 
 Proses pengerjaan: [Book 8](book/book-8.ipynb)
 

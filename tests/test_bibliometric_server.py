@@ -76,6 +76,10 @@ def test_bibliometric_api_endpoints_and_pdf_upload() -> None:
     hm = ov_json["cocitation_heatmap"]
     assert len(hm["nodes"]) == 15
     assert len(hm["matrix"]) == 15
+    qc = ov_json["query_context"]
+    assert "track1_s2st_low_resource" in qc["tracks"]
+    assert "track2_madurese_mt_speech" in qc["tracks"]
+    assert len(qc["search_log"]) >= 2
 
     for mode in ("cocitation", "coupling", "directed"):
         net = client.get(f"/api/network?mode={mode}&max_nodes=36&sampling=stratified")

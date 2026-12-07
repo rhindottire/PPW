@@ -318,6 +318,16 @@ class BibliometricRepository:
     def get_overview(self) -> dict[str, Any]:
         venues_path = self.s2st_dir / "graphs" / "cocitation_venues.csv"
         venue_rows = read_csv_rows(venues_path)[:15] if venues_path.exists() else []
+        queries_path = self.s2st_dir / "slr" / "queries_used.json"
+        search_log_path = self.s2st_dir / "slr" / "search_log.csv"
+        queries_meta = (
+            json.loads(queries_path.read_text(encoding="utf-8"))
+            if queries_path.exists()
+            else {}
+        )
+        search_log_rows = (
+            read_csv_rows(search_log_path) if search_log_path.exists() else []
+        )
         cocite_themes = self.summary.get("cocitation_graph", {}).get("clusters", [])
         coupling_themes = self.summary.get("bibliographic_coupling", {}).get(
             "clusters", []
@@ -327,6 +337,12 @@ class BibliometricRepository:
             "top_cited": self.top_cited[:25],
             "cocitation_venues": venue_rows,
             "cocitation_heatmap": self._build_cocitation_heatmap(),
+            "query_context": {
+                "year_start": queries_meta.get("year_start", 2019),
+                "year_end": queries_meta.get("year_end", 2026),
+                "tracks": queries_meta.get("tracks", {}),
+                "search_log": search_log_rows,
+            },
             "cluster_themes": [{"graph_type": "cocitation", **c} for c in cocite_themes]
             + [{"graph_type": "bibliographic_coupling", **c} for c in coupling_themes],
         }
