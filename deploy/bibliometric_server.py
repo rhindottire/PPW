@@ -37,6 +37,110 @@ STATIC_DIR = Path(__file__).resolve().parent / "bibliometric_static"
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 
 
+def _select_stratified_nodes(
+    node_rows: list[dict[str, Any]],
+    clusters: list[dict[str, Any]],
+    max_nodes: int,
+    *,
+    weighted_key: str,
+) -> list[dict[str, Any]]:
+    """Select balanced representative nodes across core Louvain clusters plus bridges."""
+    if len(node_rows) <= max_nodes:
+        return node_rows
+
+    by_comm: dict[int, list[dict[str, Any]]] = {}
+    for row in node_rows:
+        by_comm.setdefault(int(row.get("community_id", 1)), []).append(row)
+
+    ordered_cids = [
+        int(c["community_id"])
+        for c in clusters
+        if int(c.get("node_count", 0)) >= 4 or int(c["community_id"]) <= 5
+    ][:6]
+    if not ordered_cids:
+        ordered_cids = sorted(by_comm)[:6]
+
+    chosen: list[dict[str, Any]] = []
+    chosen_ids: set[str] = set()
+
+    def _add(row: dict[str, Any]) -> None:
+        nid = str(row["node_id"])
+        if nid not in chosen_ids and len(chosen) < max_nodes:
+            chosen_ids.add(nid)
+            chosen.append(row)
+
+    # Guarantee top-betweenness bridge node per cluster first
+    for cid in ordered_cids:
+        members = by_comm.get(cid, [])
+        if not members:
+            continue
+        _add(members[0])
+        bridge = max(
+            members,
+            key=lambda r: (
+                float(r.get("betweenness_centrality", 0.0)),
+                int(r.get(weighted_key, 0)),
+            ),
+        )
+        _add(bridge)
+
+    # Round-robin quota across core clusters so minority clusters (e.g. Madurese #5) remain visible
+    idx_by_cid = {cid: 0 for cid in ordered_cids}
+    progressed = True
+    while len(chosen) < max_nodes and progressed:
+        progressed = False
+        for cid in ordered_cids:
+            members = by_comm.get(cid, [])
+            while idx_by_cid[cid] < len(members):
+                cand = members[idx_by_cid[cid]]
+                idx_by_cid[cid] += 1
+                if str(cand["node_id"]) not in chosen_ids:
+                    _add(cand)
+                    progressed = True
+                    break
+
+    for row in node_rows:
+        if len(chosen) >= max_nodes:
+            break
+        _add(row)
+
+    chosen.sort(key=lambda r: -int(r.get(weighted_key, 0)))
+    return chosen
+
+
+def _mark_backbone_links(
+    nodes_out: list[dict[str, Any]],
+    raw_links: list[dict[str, Any]],
+    *,
+    per_node: int = 3,
+) -> list[dict[str, Any]]:
+    """Annotate strongest local + inter-cluster bridge edges for crisp VOSviewer rendering."""
+    comm_by_id = {n["id"]: int(n["community_id"]) for n in nodes_out}
+    inc_by_node: dict[str, list[tuple[int, int]]] = {}
+    best_bridge: dict[tuple[int, int], tuple[int, int]] = {}
+
+    for idx, link in enumerate(raw_links):
+        u, v, w = link["source"], link["target"], int(link.get("weight", 1))
+        inc_by_node.setdefault(u, []).append((w, idx))
+        inc_by_node.setdefault(v, []).append((w, idx))
+        c1, c2 = comm_by_id.get(u, 0), comm_by_id.get(v, 0)
+        if c1 and c2 and c1 != c2:
+            pair = (min(c1, c2), max(c1, c2))
+            prev = best_bridge.get(pair)
+            if prev is None or w > prev[0]:
+                best_bridge[pair] = (w, idx)
+
+    keep_indices: set[int] = {idx for _, idx in best_bridge.values()}
+    for edges in inc_by_node.values():
+        edges.sort(key=lambda item: -item[0])
+        for _, idx in edges[:per_node]:
+            keep_indices.add(idx)
+
+    return [
+        {**link, "backbone": idx in keep_indices} for idx, link in enumerate(raw_links)
+    ]
+
+
 class BibliometricRepository:
     """In-memory data holder and query engine for the citation workbench."""
 
@@ -73,7 +177,9 @@ class BibliometricRepository:
             for n, d in self.cite_graph.nodes(data=True)
             if "corpus" in str(dict(d).get("role", ""))
         }
-        self._network_cache: dict[tuple[str, int, int, int, int], dict[str, Any]] = {}
+        self._network_cache: dict[
+            tuple[str, int, int, int, int, str], dict[str, Any]
+        ] = {}
 
     def _build_top_cited(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
@@ -174,6 +280,41 @@ class BibliometricRepository:
             "descriptive_stats": desc_stats,
         }
 
+    def _build_cocitation_heatmap(self) -> dict[str, Any]:
+        """Build 15x15 co-citation matrix payload for interactive heatmap rendering."""
+        top_net = self.get_network("cocitation", 2, 2, 3, 15, "top")
+        nodes = top_net["nodes"]
+        if not nodes:
+            return {"labels": [], "nodes": [], "matrix": []}
+        idx_map = {n["id"]: i for i, n in enumerate(nodes)}
+        sz = len(nodes)
+        counts = [[0] * sz for _ in range(sz)]
+        for link in top_net["links"]:
+            ia = idx_map.get(link["source"])
+            ib = idx_map.get(link["target"])
+            if ia is not None and ib is not None:
+                w = int(link["weight"])
+                counts[ia][ib] = w
+                counts[ib][ia] = w
+        return {
+            "nodes": [
+                {
+                    "id": n["id"],
+                    "short_label": (
+                        f"{n['title'][:26]}… ({n['year']})"
+                        if len(n["title"]) > 28
+                        else f"{n['title']} ({n['year']})"
+                    ),
+                    "title": n["title"],
+                    "year": n["year"],
+                    "community_id": n["community_id"],
+                    "in_degree": n["base_degree"],
+                }
+                for n in nodes
+            ],
+            "matrix": counts,
+        }
+
     def get_overview(self) -> dict[str, Any]:
         venues_path = self.s2st_dir / "graphs" / "cocitation_venues.csv"
         venue_rows = read_csv_rows(venues_path)[:15] if venues_path.exists() else []
@@ -185,6 +326,7 @@ class BibliometricRepository:
             **self.summary,
             "top_cited": self.top_cited[:25],
             "cocitation_venues": venue_rows,
+            "cocitation_heatmap": self._build_cocitation_heatmap(),
             "cluster_themes": [{"graph_type": "cocitation", **c} for c in cocite_themes]
             + [{"graph_type": "bibliographic_coupling", **c} for c in coupling_themes],
         }
@@ -196,9 +338,10 @@ class BibliometricRepository:
         min_w: int,
         min_s: int,
         max_nodes: int,
+        sampling: Literal["stratified", "top"] = "stratified",
     ) -> dict[str, Any]:
         """Return interactive nodes, links, clusters, and pair tables for a graph view."""
-        cache_key = (mode, min_k, min_w, min_s, max_nodes)
+        cache_key = (mode, min_k, min_w, min_s, max_nodes, sampling)
         cached = self._network_cache.get(cache_key)
         if cached is not None:
             return cached
@@ -222,19 +365,22 @@ class BibliometricRepository:
                 }
                 for r in selected_rows
             ]
-            links_out = [
+            raw_links = [
                 {"source": str(u), "target": str(v), "weight": 1}
                 for u, v in self.cite_graph.edges()
                 if str(u) in keep_ids and str(v) in keep_ids
             ]
+            links_out = _mark_backbone_links(nodes_out, raw_links, per_node=3)
             payload = {
                 "mode": mode,
+                "sampling": sampling,
                 "params": {"min_k": min_k, "min_w": min_w, "min_s": min_s},
                 "stats": {
                     "nodes": self.cite_graph.number_of_nodes(),
                     "edges": self.cite_graph.number_of_edges(),
                     "rendered_nodes": len(nodes_out),
                     "rendered_edges": len(links_out),
+                    "backbone_edges": sum(1 for ln in links_out if ln["backbone"]),
                     "density": self.summary["directed_citation_graph"]["density"],
                     "communities": 2,
                     "modularity": 0.0,
@@ -284,7 +430,13 @@ class BibliometricRepository:
             weighted_key = "weighted_cocitation"
             effective = res["effective_min_cocite"]
 
-        rendered = node_rows[:max_nodes]
+        rendered = (
+            _select_stratified_nodes(
+                node_rows, res["clusters"], max_nodes, weighted_key=weighted_key
+            )
+            if sampling == "stratified"
+            else node_rows[:max_nodes]
+        )
         keep_ids = {str(r["node_id"]) for r in rendered}
         nodes_out = [
             {
@@ -302,7 +454,7 @@ class BibliometricRepository:
             }
             for r in rendered
         ]
-        links_out = [
+        raw_links = [
             {
                 "source": str(u),
                 "target": str(v),
@@ -311,6 +463,7 @@ class BibliometricRepository:
             for u, v, d in proj_graph.edges(data=True)
             if str(u) in keep_ids and str(v) in keep_ids
         ]
+        links_out = _mark_backbone_links(nodes_out, raw_links, per_node=3)
         density = (
             round(float(nx.density(proj_graph)), 4)
             if proj_graph.number_of_nodes() > 1
@@ -330,12 +483,14 @@ class BibliometricRepository:
         ]
         payload = {
             "mode": mode,
+            "sampling": sampling,
             "params": {"min_k": min_k, "min_w": min_w, "min_s": min_s},
             "stats": {
                 "nodes": proj_graph.number_of_nodes(),
                 "edges": proj_graph.number_of_edges(),
                 "rendered_nodes": len(nodes_out),
                 "rendered_edges": len(links_out),
+                "backbone_edges": sum(1 for ln in links_out if ln["backbone"]),
                 "density": density,
                 "communities": len(res["clusters"]),
                 "modularity": res["modularity"],
@@ -471,9 +626,10 @@ def create_app(s2st_dir: Path | None = None) -> FastAPI:
         min_k: int = Query(default=2, ge=1, le=20),
         min_w: int = Query(default=2, ge=1, le=20),
         min_s: int = Query(default=3, ge=1, le=25),
-        max_nodes: int = Query(default=80, ge=10, le=200),
+        max_nodes: int = Query(default=36, ge=10, le=200),
+        sampling: Literal["stratified", "top"] = "stratified",
     ) -> dict[str, Any]:
-        return repo.get_network(mode, min_k, min_w, min_s, max_nodes)
+        return repo.get_network(mode, min_k, min_w, min_s, max_nodes, sampling)
 
     @application.post("/api/upload-pdf")
     async def upload_pdf(file: Annotated[UploadFile, File()]) -> dict[str, Any]:

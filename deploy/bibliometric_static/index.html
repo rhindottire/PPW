@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>S2ST &amp; Low-Resource MT — Bibliometric Workbench</title>
+  <title>Studio Bibliometrik — S2ST &amp; Low-Resource MT</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #faf9f6;
       --surface: #ffffff;
-      --surface-alt: #f3f2ee;
-      --border: #e2e0d8;
+      --surface-alt: #f4f2ec;
+      --stage: #fcfbf8;
+      --border: #e2dfd7;
       --ink: #18181b;
       --ink-muted: #52525b;
       --ink-subtle: #71717a;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-border: #bfdbfe;
+      --madura: #b91c1c;
+      --madura-soft: #fef2f2;
       --radius: 8px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       --font-serif: Georgia, "Times New Roman", serif;
@@ -28,64 +31,67 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* COMPACT ARCHIVAL TOP HEADER */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 10px 24px;
-      min-height: 58px;
+      padding: 8px 20px;
+      min-height: 50px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 16px;
+      gap: 8px 16px;
     }
     .brand {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 12px;
+      align-items: center;
+      gap: 8px 12px;
       min-width: 0;
     }
     .brand h1 {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
-    .brand-tag {
-      font-size: 12px;
+    .brand-stats {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--ink-muted);
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
-
     .nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      flex-shrink: 0;
     }
     .nav-tab {
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-muted);
       font: inherit;
+      font-size: 13px;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -97,128 +103,113 @@
       font-weight: 600;
     }
 
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 20px 24px 36px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .kpi-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-subtle);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
+    /* WORKSPACE VIEWS */
     .view-section { display: none; }
     .view-section.active { display: block; }
 
-    .workbench-grid {
+    .studio-shell {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px 20px 24px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 410px;
-      gap: 16px;
-      align-items: start;
-    }
-    .analysis-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 270px minmax(0, 1fr) 360px;
+      gap: 14px;
+      align-items: stretch;
     }
 
-    .card {
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
-    .card-header {
-      padding: 12px 16px;
+    .panel-header {
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface);
     }
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
     }
-    .card-body { padding: 16px; }
+    .panel-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+    }
 
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    /* LEFT FILTER RAIL */
+    .rail-group {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
+    .rail-group:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .rail-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+
     .segmented {
-      display: inline-flex;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface-alt);
       padding: 2px;
+      gap: 2px;
     }
     .seg-btn {
-      border: 0;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--ink-muted);
       font: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 5px 6px;
       border-radius: 4px;
       cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
     }
     .seg-btn.active {
       background: var(--surface);
       color: var(--ink);
       font-weight: 600;
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
-    .ctrl-field {
-      display: inline-flex;
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ctrl-box {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      background: var(--surface);
+      justify-content: space-between;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 8px;
+      background: var(--surface);
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
     }
-    .ctrl-field input, .ctrl-field select {
+    .ctrl-box input, .ctrl-box select {
       border: 0;
       background: transparent;
       color: var(--ink);
@@ -226,17 +217,34 @@
       font-size: 12px;
       font-weight: 600;
       outline: none;
+      text-align: right;
+      width: 52px;
     }
-    .ctrl-field input[type="number"] { width: 42px; text-align: right; }
-    .ctrl-field input[type="search"] { font-family: var(--font-sans); font-weight: 400; width: 170px; }
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font: inherit;
       font-size: 12px;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -248,72 +256,54 @@
       font-weight: 600;
     }
     .btn-primary:hover { background: #1e40af; }
-
-    .canvas-wrap {
-      position: relative;
-      height: 540px;
-      background: #fcfcfa;
-    }
-    canvas#graphCanvas {
-      display: block;
+    .btn-madura {
       width: 100%;
-      height: 100%;
-      cursor: grab;
+      background: var(--madura-soft);
+      color: var(--madura);
+      border-color: #fecaca;
+      font-weight: 600;
     }
-    canvas#graphCanvas:active { cursor: grabbing; }
+    .btn-madura:hover { background: #fee2e2; }
 
-    .canvas-status {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-    .tooltip {
-      position: absolute;
-      display: none;
-      max-width: 300px;
-      background: rgba(24, 24, 27, 0.94);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 12px;
-      line-height: 1.4;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .legend-bar {
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
+    .cluster-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--surface);
+      flex-direction: column;
+      gap: 5px;
+      max-height: 235px;
+      overflow-y: auto;
     }
-    .cluster-pill {
-      display: inline-flex;
+    .cluster-item {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      border-radius: 999px;
-      padding: 3px 10px;
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 6px 8px;
       font-size: 12px;
-      cursor: pointer;
       color: var(--ink);
+      cursor: pointer;
     }
-    .cluster-pill.selected {
+    .cluster-item:hover { background: var(--surface-alt); }
+    .cluster-item.selected {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
+    }
+    .cluster-item-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .cluster-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .dot {
       width: 9px;
@@ -321,12 +311,97 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
-
-    .inspector-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .cluster-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
+
+    /* CENTER GRAPH STAGE */
+    .stage-panel {
+      position: relative;
+      min-height: 640px;
+      background: var(--stage);
+    }
+    canvas#graphCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 640px;
+      cursor: grab;
+    }
+    canvas#graphCanvas:active { cursor: grabbing; }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-controls {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .stage-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .stage-btn:hover { background: var(--surface-alt); }
+    .stage-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      background: rgba(252, 251, 248, 0.88);
+      padding: 2px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .tooltip {
+      position: absolute;
+      display: none;
+      max-width: 310px;
+      background: rgba(24, 24, 27, 0.95);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* RIGHT INSPECTOR DRAWER */
     .inspector-title {
       font-family: var(--font-serif);
       font-size: 16px;
@@ -365,11 +440,7 @@
       padding: 7px 9px;
       background: var(--surface-alt);
     }
-    .metric-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--ink-subtle);
-    }
+    .metric-box span { display: block; font-size: 11px; color: var(--ink-subtle); }
     .metric-box strong {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -377,24 +448,54 @@
     }
     .neighbor-list {
       list-style: none;
-      max-height: 165px;
+      max-height: 320px;
       overflow-y: auto;
       border-top: 1px solid var(--border);
     }
     .neighbor-item {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      padding: 6px 0;
+      padding: 7px 4px;
       border-bottom: 1px solid var(--border);
       font-size: 12px;
       cursor: pointer;
     }
-    .neighbor-item:hover { color: var(--accent); }
+    .neighbor-item:hover { background: var(--surface-alt); color: var(--accent); }
+
+    /* ANALYSIS & PDF CONTAINER */
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .card-body { padding: 14px 16px; }
 
     .table-scroll {
       overflow-x: auto;
-      max-height: 330px;
+      max-height: 360px;
       overflow-y: auto;
     }
     table {
@@ -417,6 +518,7 @@
       font-weight: 600;
       position: sticky;
       top: 0;
+      z-index: 2;
     }
     th.num, td.num {
       text-align: right;
@@ -425,63 +527,109 @@
       white-space: nowrap;
     }
 
+    /* INTERACTIVE HEATMAP MATRIX */
+    .heatmap-wrap {
+      overflow-x: auto;
+    }
+    .heatmap-table {
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      width: 100%;
+    }
+    .heatmap-table th {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      text-transform: none;
+      letter-spacing: 0;
+      padding: 4px 5px;
+      position: static;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .heatmap-table td.hm-cell {
+      text-align: center;
+      padding: 5px 4px;
+      border: 1px solid #e5e7eb;
+      font-variant-numeric: tabular-nums;
+      min-width: 28px;
+      cursor: crosshair;
+    }
+    .heatmap-table td.hm-row-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .hm-status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      min-height: 20px;
+    }
+
     .bar-row {
       display: grid;
-      grid-template-columns: 78px 1fr 48px;
+      grid-template-columns: 78px 1fr 42px;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-size: 12px;
     }
     .bar-track {
-      height: 10px;
+      height: 9px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-    }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
+    .gap-note {
+      background: var(--madura-soft);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-top: 12px;
+    }
     .upload-box {
       border: 1px dashed #a1a1aa;
       border-radius: var(--radius);
       background: var(--surface-alt);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .gap-note {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #7f1d1d;
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-top: 12px;
+    a.ext-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
     }
-    a.ext-link { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-size: 11.5px; }
     a.ext-link:hover { text-decoration: underline; }
 
-    @media (max-width: 1200px) {
-      .brand-tag { display: none; }
+    @media (max-width: 1240px) {
+      .brand-stats { display: none; }
+      .studio-shell { grid-template-columns: 240px minmax(0, 1fr) 320px; }
     }
-    @media (max-width: 1120px) {
-      .workbench-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1040px) {
+      .studio-shell { grid-template-columns: 1fr; }
+      .stage-panel, canvas#graphCanvas { min-height: 500px; }
       .analysis-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .topbar-inner { padding: 10px 14px; flex-direction: column; align-items: flex-start; }
-      .nav-tabs { flex-wrap: wrap; width: 100%; }
+      .topbar-inner { padding: 8px 14px; flex-direction: column; align-items: flex-start; }
+      .nav-tabs { width: 100%; }
+      .studio-shell { padding: 10px 12px; }
+      .stage-panel, canvas#graphCanvas { min-height: 420px; }
     }
   </style>
 </head>
@@ -489,147 +637,185 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>S2ST &amp; Low-Resource MT — Bibliometric Workbench</h1>
-        <span class="brand-tag" id="corpusBadge">Loading dataset...</span>
+        <h1>Studio Bibliometrik — S2ST &amp; Low-Resource MT</h1>
+        <span class="brand-stats" id="topStatsBadge">Memuat dataset...</span>
       </div>
-      <nav class="nav-tabs" aria-label="Workspace Sections">
-        <button class="nav-tab active" data-view="workbench">Network Workbench</button>
-        <button class="nav-tab" data-view="clusters">Clusters &amp; Sensitivity</button>
-        <button class="nav-tab" data-view="extractor">PDF Reference Extractor</button>
+      <nav class="nav-tabs" aria-label="Navigasi Halaman">
+        <button class="nav-tab active" data-view="studio">Studio Jaringan</button>
+        <button class="nav-tab" data-view="analysis">Klaster, Heatmap &amp; Sensitivitas</button>
+        <button class="nav-tab" data-view="extractor">Ekstraktor PDF</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="kpi-grid" aria-label="Key Bibliometric Metrics">
-      <article class="kpi-card">
-        <div class="kpi-label">Directed Citation Graph</div>
-        <div class="kpi-value" id="kpiDirected">—</div>
-        <div class="kpi-sub" id="kpiDirectedSub">Loading corpus &amp; edges...</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Co-Citation Network (C = A^T A)</div>
-        <div class="kpi-value" id="kpiCocite">—</div>
-        <div class="kpi-sub" id="kpiCociteSub">—</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Bibliographic Coupling (B = A A^T)</div>
-        <div class="kpi-value" id="kpiCoupling">—</div>
-        <div class="kpi-sub" id="kpiCouplingSub">—</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Topical vs Methodological Works</div>
-        <div class="kpi-value" id="kpiCategories">—</div>
-        <div class="kpi-sub" id="kpiCategoriesSub">Work role taxonomy across cited works</div>
-      </article>
-    </section>
+  <!-- VIEW 1: RESEARCH STUDIO -->
+  <section id="view-studio" class="view-section active">
+    <div class="studio-shell">
+      <!-- LEFT CONTROL RAIL -->
+      <aside class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Kontrol &amp; Klaster</span>
+        </div>
+        <div class="panel-body">
+          <div class="rail-group">
+            <span class="rail-label">Mode Jaringan</span>
+            <div class="segmented" role="group" aria-label="Mode Jaringan">
+              <button class="seg-btn active" data-mode="cocitation">Co-Citation</button>
+              <button class="seg-btn" data-mode="coupling">Coupling</button>
+              <button class="seg-btn" data-mode="directed">Sitasi</button>
+            </div>
+          </div>
 
-    <!-- VIEW 1: NETWORK WORKBENCH -->
-    <section id="view-workbench" class="view-section active">
-      <div class="workbench-grid">
-        <div class="card">
-          <div class="card-header">
-            <div class="controls-row">
-              <div class="segmented" role="group" aria-label="Graph Mode">
-                <button class="seg-btn active" data-mode="cocitation">Co-Citation</button>
-                <button class="seg-btn" data-mode="coupling">Coupling</button>
-                <button class="seg-btn" data-mode="directed">Directed</button>
-              </div>
-              <label class="ctrl-field" id="wrapMinK">
+          <div class="rail-group" id="thresholdGroup">
+            <span class="rail-label">Ambang Saringan</span>
+            <div class="field-grid">
+              <label class="ctrl-box" id="wrapMinK">
                 <span>min k</span>
                 <input id="inputMinK" type="number" min="1" max="15" value="2" />
               </label>
-              <label class="ctrl-field" id="wrapMinW">
+              <label class="ctrl-box" id="wrapMinW">
                 <span>min w</span>
                 <input id="inputMinW" type="number" min="1" max="15" value="2" />
               </label>
-              <label class="ctrl-field" id="wrapMinS" style="display:none;">
-                <span>min s</span>
+              <label class="ctrl-box" id="wrapMinS" style="display:none; grid-column: span 2;">
+                <span>min referensi bersama (s)</span>
                 <input id="inputMinS" type="number" min="1" max="20" value="3" />
               </label>
-              <label class="ctrl-field">
-                <span>Nodes</span>
-                <select id="selectMaxNodes">
-                  <option value="40">40</option>
-                  <option value="60">60</option>
-                  <option value="80" selected>80</option>
-                  <option value="120">120</option>
-                </select>
-              </label>
-            </div>
-            <div class="controls-row">
-              <label class="ctrl-field">
-                <input id="searchNodeInput" type="search" placeholder="Filter paper title / venue..." />
-              </label>
-              <button class="btn" id="btnResetZoom" type="button">Reset View</button>
             </div>
           </div>
-          <div class="canvas-wrap">
-            <div class="canvas-status" id="canvasStatus">Initializing graph...</div>
-            <div class="tooltip" id="nodeTooltip"></div>
-            <canvas id="graphCanvas"></canvas>
+
+          <div class="rail-group">
+            <span class="rail-label">Seleksi Simpul</span>
+            <div class="segmented" role="group" aria-label="Seleksi Simpul" style="margin-bottom:8px;">
+              <button class="seg-btn active" data-sampling="stratified">Stratified Core</button>
+              <button class="seg-btn" data-sampling="top">Top Global</button>
+            </div>
+            <label class="ctrl-box">
+              <span>Jumlah Simpul</span>
+              <select id="selectMaxNodes">
+                <option value="24">24</option>
+                <option value="36" selected>36</option>
+                <option value="50">50</option>
+                <option value="80">80</option>
+              </select>
+            </label>
           </div>
-          <div class="legend-bar" id="clusterLegend"></div>
+
+          <div class="rail-group">
+            <span class="rail-label">Kerapatan Tautan</span>
+            <div class="segmented" role="group" aria-label="Kerapatan Tautan" style="margin-bottom:8px;">
+              <button class="seg-btn active" data-edge-mode="backbone">Backbone (Rapi)</button>
+              <button class="seg-btn" data-edge-mode="all">Semua Tautan</button>
+            </div>
+            <button class="btn btn-madura" id="btnFocusMadura" type="button">
+              Sorot Jembatan Madura
+            </button>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Cari Makalah / Jurnal</span>
+            <input class="search-input" id="searchNodeInput" type="search" placeholder="Contoh: Translatotron, Madurese..." />
+          </div>
+
+          <div class="rail-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="rail-label" style="margin-bottom:0;">Klaster Louvain</span>
+              <button class="btn" id="btnClearCluster" type="button" style="padding:2px 7px; font-size:11px;">Semua</button>
+            </div>
+            <div class="cluster-list" id="clusterList"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER VOSVIEWER CANVAS STAGE -->
+      <section class="panel stage-panel">
+        <div class="stage-hud-top">
+          <div class="hud-pill" id="canvasStatus">Menghitung tata letak jaringan...</div>
+        </div>
+        <div class="tooltip" id="nodeTooltip"></div>
+        <canvas id="graphCanvas"></canvas>
+        <div class="stage-hint">Klik simpul untuk mengunci relasi • Scroll untuk zoom • Tarik kanvas untuk geser</div>
+        <div class="stage-controls">
+          <button class="stage-btn" id="btnZoomIn" type="button" title="Perbesar">+</button>
+          <button class="stage-btn" id="btnZoomOut" type="button" title="Perkecil">−</button>
+          <button class="stage-btn" id="btnResetZoom" type="button">Reset</button>
+          <button class="stage-btn" id="btnExportPng" type="button">Ekspor PNG</button>
+        </div>
+      </section>
+
+      <!-- RIGHT TABBED INSPECTOR DRAWER -->
+      <aside class="panel">
+        <div class="panel-header">
+          <div class="segmented" style="width:100%;" role="tablist">
+            <button class="seg-btn active" data-drawer-tab="detail">Detail Makalah</button>
+            <button class="seg-btn" data-drawer-tab="pairs">Pasangan Terkuat</button>
+          </div>
         </div>
 
-        <aside class="inspector-stack">
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">Node Inspector</span>
-              <span class="badge" id="inspectorModeTag">Co-Citation</span>
-            </div>
-            <div class="card-body" id="inspectorBody">
-              <div class="inspector-title" id="insTitle">Select a node on the canvas</div>
-              <div class="badge-row" id="insBadges"></div>
-              <div class="metrics-mini">
-                <div class="metric-box"><span id="insBaseLabel">In-Degree</span><strong id="insBaseVal">—</strong></div>
-                <div class="metric-box"><span>Weighted Deg</span><strong id="insWeightVal">—</strong></div>
-                <div class="metric-box"><span>Betweenness</span><strong id="insBtwVal">—</strong></div>
-              </div>
-              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:8px;" id="insMeta">—</div>
-              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-subtle); font-weight:600; margin-bottom:4px;">Connected Partners</div>
-              <ul class="neighbor-list" id="insNeighbors"></ul>
-            </div>
+        <div class="panel-body" id="drawerDetailPane">
+          <div class="inspector-title" id="insTitle">Memuat makalah...</div>
+          <div class="badge-row" id="insBadges"></div>
+          <div class="metrics-mini">
+            <div class="metric-box"><span id="insBaseLabel">Sitasi Masuk</span><strong id="insBaseVal">—</strong></div>
+            <div class="metric-box"><span>Bobot Koneksi</span><strong id="insWeightVal">—</strong></div>
+            <div class="metric-box"><span>Betweenness</span><strong id="insBtwVal">—</strong></div>
           </div>
+          <div style="font-size:12px; color:var(--ink-muted); margin-bottom:10px;" id="insMeta">—</div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-subtle); font-weight:700; margin-bottom:5px;">
+            Mitra Terhubung di Jaringan
+          </div>
+          <ul class="neighbor-list" id="insNeighbors"></ul>
+        </div>
 
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title" id="pairsCardTitle">Top Co-Cited Pairs</span>
-              <span class="badge" id="pairsCountBadge">—</span>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Paper Pair</th>
-                    <th class="num">Wt</th>
-                    <th class="num">Salton</th>
-                  </tr>
-                </thead>
-                <tbody id="topPairsBody"></tbody>
-              </table>
-            </div>
+        <div class="panel-body" id="drawerPairsPane" style="display:none;">
+          <div style="font-size:12px; color:var(--ink-muted); margin-bottom:8px;" id="pairsSubtitle">
+            Pasangan dengan kekuatan keterhubungan tertinggi
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- VIEW 2: CLUSTERS & SENSITIVITY -->
-    <section id="view-clusters" class="view-section">
-      <div class="analysis-grid">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Named Community Themes (Co-Citation &amp; Coupling)</span>
-          </div>
-          <div class="table-scroll" style="max-height:420px;">
+          <div class="table-scroll" style="max-height:540px;">
             <table>
               <thead>
                 <tr>
-                  <th>Graph</th>
+                  <th>Pasangan Makalah</th>
+                  <th class="num">Bobot</th>
+                  <th class="num">Salton</th>
+                </tr>
+              </thead>
+              <tbody id="topPairsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 2: CLUSTERS, HEATMAP & SENSITIVITY -->
+  <section id="view-analysis" class="view-section">
+    <div class="container">
+      <div class="analysis-grid">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <span class="card-title">Heatmap Matriks Kositasi Interaktif (15 Referensi Teratas)</span>
+            <span class="badge" id="heatmapRangeBadge">Skala YlGnBu • Arahkan kursor ke sel</span>
+          </div>
+          <div class="card-body">
+            <div class="heatmap-wrap" id="heatmapContainer"></div>
+            <div class="hm-status" id="heatmapHoverInfo">Arahkan kursor ke sel matriks untuk membaca jumlah kositasi bersama antar-pasangan referensi.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Tema Komunitas Louvain (Co-Citation &amp; Coupling)</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Graf</th>
                   <th class="num">ID</th>
-                  <th>Theme Label</th>
-                  <th class="num">Nodes</th>
-                  <th>Lead Paper</th>
+                  <th>Label Tema</th>
+                  <th class="num">Simpul</th>
+                  <th>Karya Utama</th>
                 </tr>
               </thead>
               <tbody id="themesTableBody"></tbody>
@@ -639,7 +825,7 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Threshold Sensitivity Sweep (k, w)</span>
+            <span class="card-title">Uji Sensitivitas Ambang (k, w)</span>
           </div>
           <div class="card-body">
             <div class="table-scroll">
@@ -648,46 +834,56 @@
                   <tr>
                     <th class="num">k</th>
                     <th class="num">w</th>
-                    <th class="num">Nodes</th>
-                    <th class="num">Edges</th>
+                    <th class="num">Simpul</th>
+                    <th class="num">Sisi</th>
                     <th class="num">Density</th>
-                    <th class="num">Comm</th>
+                    <th class="num">Kom</th>
                     <th class="num">Q</th>
-                    <th class="num">Max Wt</th>
+                    <th class="num">Maks</th>
                   </tr>
                 </thead>
                 <tbody id="sensitivityTableBody"></tbody>
               </table>
             </div>
             <div class="gap-note" id="madureseGapNote">
-              <strong>Madurese ↔ Indonesian Thesis Positioning:</strong> Co-citation community #5 (<em>Indonesian &amp; Madurese Low-Resource MT</em>, 14 nodes) is bridged primarily by <em>LSTM-Based Machine Translation for Madurese-Indonesian</em> (2023; betweenness 0.0450), while direct edges linking Madurese MT to Cluster #1 (<em>Direct &amp; Discrete-Unit S2ST</em>) remain sparse — highlighting a concrete thesis research gap.
+              <strong>Posisi Skripsi Madura ↔ Indonesia:</strong> Komunitas kositasi #5 (<em>Indonesian &amp; Madurese Low-Resource MT</em>, 14 simpul) dijembatani oleh <em>LSTM-Based Machine Translation for Madurese-Indonesian</em> (2023; betweenness 0,0450), sementara tautan langsung ke klaster #1 (<em>Direct &amp; Discrete-Unit S2ST</em>) masih jarang.
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Descriptive Corpus &amp; Reference Year Distribution</span>
+            <span class="card-title">Statistik Deskriptif: Tahun Terbit, Rujukan &amp; Penulis Korpus</span>
           </div>
           <div class="card-body">
-            <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px;">Corpus Publication Years (2019–2026)</div>
-            <div id="pubYearBars" style="margin-bottom:16px;"></div>
-            <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px;">Cited Reference Periods</div>
-            <div id="refPeriodBars"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div>
+                <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:7px;">Tahun Publikasi Korpus (111)</div>
+                <div id="pubYearBars" style="margin-bottom:14px;"></div>
+                <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:7px;">Periode Tahun Rujukan</div>
+                <div id="refPeriodBars"></div>
+              </div>
+              <div>
+                <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:7px;">Penulis Korpus Terproduktif</div>
+                <div id="authorBars" style="margin-bottom:14px;"></div>
+                <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:7px;">Kanal Publikasi Utama</div>
+                <div id="venueBars"></div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Most Cited Foundational &amp; Corpus Works</span>
+            <span class="card-title">Karya Paling Banyak Dikutip (Top 15 Sitasi Langsung)</span>
           </div>
-          <div class="table-scroll" style="max-height:380px;">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Cited Reference / Venue</th>
-                  <th class="num">Year / Cat</th>
-                  <th class="num">Citations</th>
+                  <th>Judul Referensi &amp; Kanal</th>
+                  <th class="num">Tahun / Peran</th>
+                  <th class="num">Sitasi</th>
                 </tr>
               </thead>
               <tbody id="topCitedBody"></tbody>
@@ -695,44 +891,46 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- VIEW 3: LIVE PDF EXTRACTOR -->
-    <section id="view-extractor" class="view-section">
+  <!-- VIEW 3: LIVE PDF EXTRACTOR -->
+  <section id="view-extractor" class="view-section">
+    <div class="container">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Live PDF Reference Extraction &amp; Corpus Matching</span>
-          <span class="badge">Hybrid parser: pypdf + normalized target reconciliation</span>
+          <span class="card-title">Ekstraktor Referensi PDF &amp; Pencocokan Korpus Langsung</span>
+          <span class="badge">Parser Hybrid: pypdf + Rekonsiliasi Target Terkanonisasi</span>
         </div>
         <div class="card-body">
           <form id="pdfUploadForm" class="upload-box">
             <div>
-              <div style="font-weight:600; margin-bottom:3px;">Upload an academic paper (.pdf)</div>
-              <div style="font-size:12.5px; color:var(--ink-muted);">Extracts bibliography entries live, matches DOIs/arXiv IDs/titles against the 1,963+ known targets, and ranks bibliographically coupled corpus papers.</div>
+              <div style="font-weight:600; margin-bottom:3px;">Unggah makalah ilmiah (.pdf)</div>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Mengekstrak daftar pustaka secara langsung, mencocokkan DOI/arXiv/judul ke target graf sitasi, dan mengurutkan makalah korpus yang paling mirip secara kopling bibliografis.</div>
             </div>
-            <div class="controls-row">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" required />
-              <button class="btn btn-primary" id="pdfSubmitBtn" type="submit">Extract &amp; Match</button>
+              <button class="btn btn-primary" id="pdfSubmitBtn" type="submit">Ekstrak &amp; Cocokkan</button>
             </div>
           </form>
 
           <div id="pdfStatusText" style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">
-            No PDF uploaded yet. Select a research paper above to inspect live reference matching.
+            Belum ada berkas PDF yang diunggah. Pilih berkas makalah di atas untuk menguji ekstraksi referensi langsung.
           </div>
 
           <div class="analysis-grid" id="pdfResultsGrid" style="display:none;">
             <div class="card">
               <div class="card-header">
-                <span class="card-title">Closest Bibliographically Coupled Corpus Papers</span>
+                <span class="card-title">Makalah Korpus dengan Referensi Bersama Terbanyak</span>
               </div>
               <div class="table-scroll">
                 <table>
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Corpus Paper</th>
-                      <th class="num">Year</th>
-                      <th class="num">Shared</th>
+                      <th>Makalah Korpus</th>
+                      <th class="num">Tahun</th>
+                      <th class="num">Berbagi</th>
                     </tr>
                   </thead>
                   <tbody id="pdfCoupledBody"></tbody>
@@ -742,16 +940,16 @@
 
             <div class="card">
               <div class="card-header">
-                <span class="card-title">Extracted &amp; Reconciled References</span>
+                <span class="card-title">Daftar Referensi Hasil Ekstraksi &amp; Rekonsiliasi</span>
               </div>
               <div class="table-scroll">
                 <table>
                   <thead>
                     <tr>
                       <th class="num">#</th>
-                      <th>Parsed Reference</th>
-                      <th class="num">Yr</th>
-                      <th>Match Status</th>
+                      <th>Referensi Terbaca</th>
+                      <th class="num">Thn</th>
+                      <th>Status</th>
                     </tr>
                   </thead>
                   <tbody id="pdfRefsBody"></tbody>
@@ -761,24 +959,26 @@
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <script>
     const CLUSTER_PALETTE = [
-      "#1d4ed8",
-      "#d97706",
-      "#047857",
-      "#b91c1c",
-      "#6d28d9",
-      "#0e7490",
-      "#64748b",
+      "#1d4ed8", // 1 Blue
+      "#d97706", // 2 Amber
+      "#047857", // 3 Emerald
+      "#7c3aed", // 4 Violet
+      "#b91c1c", // 5 Crimson (Madurese highlight in co-citation #5)
+      "#0e7490", // 6 Teal
+      "#64748b", // 7 Slate
     ];
 
     const state = {
       overview: null,
       network: null,
       mode: "cocitation",
+      sampling: "stratified",
+      edgeMode: "backbone",
       selectedNodeId: null,
       hoveredNodeId: null,
       activeClusterId: null,
@@ -809,7 +1009,7 @@
     }
 
     function fmtInt(n) {
-      return Number(n || 0).toLocaleString("en-US");
+      return Number(n || 0).toLocaleString("id-ID");
     }
 
     async function loadOverview() {
@@ -820,41 +1020,19 @@
       const dc = data.directed_citation_graph || {};
       const cc = data.cocitation_graph || {};
       const cp = data.bibliographic_coupling || {};
-      const wc = dc.work_category_counts || {};
-
-      document.getElementById("corpusBadge").textContent =
-        `${dc.corpus_nodes || 0} Corpus Papers • ${fmtInt(dc.edges)} Citations • Host :9001`;
-      document.getElementById("kpiDirected").textContent =
-        `${fmtInt(dc.nodes)} nodes / ${fmtInt(dc.edges)} edges`;
-      document.getElementById("kpiDirectedSub").textContent =
-        `Density ${dc.density ?? 0} • ${dc.internal_corpus_edges || 0} internal corpus links`;
-
-      document.getElementById("kpiCocite").textContent =
-        `${fmtInt(cc.nodes)} nodes / ${fmtInt(cc.edges)} pairs`;
-      document.getElementById("kpiCociteSub").textContent =
-        `${cc.communities || 0} clusters • Modularity Q = ${cc.modularity ?? 0}`;
-
-      document.getElementById("kpiCoupling").textContent =
-        `${fmtInt(cp.nodes)} corpus / ${fmtInt(cp.edges)} pairs`;
-      document.getElementById("kpiCouplingSub").textContent =
-        `${cp.communities || 0} clusters • Modularity Q = ${cp.modularity ?? 0}`;
-
-      document.getElementById("kpiCategories").textContent =
-        `${fmtInt(wc.topical_domain)} / ${fmtInt(wc.methodological_general)}`;
-      document.getElementById("kpiCategoriesSub").textContent =
-        "Topical S2ST/MT works vs general evaluation/architecture works";
+      document.getElementById("topStatsBadge").textContent =
+        `${dc.corpus_nodes || 0} Makalah • ${fmtInt(dc.edges)} Sitasi • Co-Cite Q=${Number(cc.modularity || 0).toFixed(3)} • Coupling Q=${Number(cp.modularity || 0).toFixed(3)} • :9001`;
 
       renderAnalysisViews(data);
     }
 
-    function renderBarList(el, countsObj) {
-      const entries = Object.entries(countsObj || {});
+    function renderBarList(el, entries) {
       const maxVal = Math.max(1, ...entries.map(([, v]) => Number(v)));
       el.innerHTML = entries
         .map(([label, val]) => {
           const pct = Math.round((Number(val) / maxVal) * 100);
           return `<div class="bar-row">
-            <span style="font-family:var(--font-mono); color:var(--ink-muted);">${escapeHtml(label)}</span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-muted);" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
             <span style="font-family:var(--font-mono); text-align:right; font-variant-numeric:tabular-nums;">${fmtInt(val)}</span>
           </div>`;
@@ -862,22 +1040,85 @@
         .join("");
     }
 
+    function renderHeatmap(hm) {
+      const container = document.getElementById("heatmapContainer");
+      const hoverInfo = document.getElementById("heatmapHoverInfo");
+      const nodes = hm?.nodes || [];
+      const mat = hm?.matrix || [];
+      if (!nodes.length) {
+        container.innerHTML = "Data heatmap belum tersedia.";
+        return;
+      }
+
+      let maxVal = 1;
+      for (const row of mat) {
+        for (const v of row) {
+          if (v > maxVal) maxVal = v;
+        }
+      }
+      document.getElementById("heatmapRangeBadge").textContent =
+        `Top ${nodes.length} • Bobot 0–${maxVal} • Arahkan kursor ke sel`;
+
+      const headerCols = nodes
+        .map((n, i) => `<th title="${escapeHtml(n.title)}">#${i + 1}</th>`)
+        .join("");
+      const bodyRows = nodes
+        .map((rowNode, rIdx) => {
+          const cells = nodes
+            .map((colNode, cIdx) => {
+              const val = mat[rIdx][cIdx] || 0;
+              const ratio = val / maxVal;
+              let bg = "#f8fafc";
+              let fg = "#94a3b8";
+              if (rIdx === cIdx) {
+                bg = "#e2e8f0";
+                fg = "#64748b";
+              } else if (val > 0) {
+                const alpha = (0.14 + ratio * 0.82).toFixed(2);
+                bg = `rgba(29, 78, 216, ${alpha})`;
+                fg = ratio > 0.5 ? "#ffffff" : "#0f172a";
+              }
+              return `<td class="hm-cell" data-r="${rIdx}" data-c="${cIdx}" data-val="${val}" style="background:${bg}; color:${fg};">${rIdx === cIdx ? "—" : val || ""}</td>`;
+            })
+            .join("");
+          return `<tr><td class="hm-row-label" title="${escapeHtml(rowNode.title)}"><strong>#${rIdx + 1}</strong> ${escapeHtml(rowNode.short_label)}</td>${cells}</tr>`;
+        })
+        .join("");
+
+      container.innerHTML = `<table class="heatmap-table"><thead><tr><th>Referensi Fondasional</th>${headerCols}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+
+      container.querySelectorAll("td.hm-cell").forEach((td) => {
+        td.addEventListener("mouseenter", () => {
+          const r = Number(td.dataset.r);
+          const c = Number(td.dataset.c);
+          const val = Number(td.dataset.val);
+          const a = nodes[r];
+          const b = nodes[c];
+          if (r === c) {
+            hoverInfo.innerHTML = `<strong>#${r + 1} ${escapeHtml(a.title)} (${escapeHtml(a.year)})</strong> — Sitasi masuk korpus: ${a.in_degree}`;
+          } else {
+            hoverInfo.innerHTML = `<strong>${escapeHtml(a.short_label)}</strong> ↔ <strong>${escapeHtml(b.short_label)}</strong>: <strong>${val}</strong> makalah korpus merujuk keduanya bersamaan.`;
+          }
+        });
+      });
+    }
+
     function renderAnalysisViews(data) {
-      const themesBody = document.getElementById("themesTableBody");
-      themesBody.innerHTML = (data.cluster_themes || [])
+      renderHeatmap(data.cocitation_heatmap);
+
+      document.getElementById("themesTableBody").innerHTML = (data.cluster_themes || [])
         .map(
           (row) => `<tr>
             <td><span class="badge">${row.graph_type === "cocitation" ? "Co-Cite" : "Coupling"}</span></td>
             <td class="num">#${row.community_id}</td>
             <td><strong>${escapeHtml(row.theme_name)}</strong></td>
             <td class="num">${fmtInt(row.node_count)}</td>
-            <td>${escapeHtml((row.lead_paper || "").slice(0, 56))} (${escapeHtml(row.lead_year)})</td>
+            <td>${escapeHtml((row.lead_paper || "").slice(0, 54))} (${escapeHtml(row.lead_year)})</td>
           </tr>`
         )
         .join("");
 
-      const sensBody = document.getElementById("sensitivityTableBody");
-      sensBody.innerHTML = (data.sensitivity_analysis || [])
+      document.getElementById("sensitivityTableBody").innerHTML = (data.sensitivity_analysis || [])
         .map(
           (row) => `<tr>
             <td class="num">${row.min_citations_k}</td>
@@ -892,25 +1133,32 @@
         )
         .join("");
 
-      const desc = data.descriptive_stats || {};
-      renderBarList(document.getElementById("pubYearBars"), desc.corpus_by_year);
-      renderBarList(document.getElementById("refPeriodBars"), desc.references_by_period);
-
       const madTheme = (data.cluster_themes || []).find(
         (r) => r.graph_type === "cocitation" && String(r.theme_name || "").includes("Madurese")
       );
       if (madTheme) {
         document.getElementById("madureseGapNote").innerHTML =
-          `<strong>Madurese ↔ Indonesian Thesis Positioning:</strong> Co-citation community #${madTheme.community_id} (<em>${escapeHtml(madTheme.theme_name)}</em>, ${fmtInt(madTheme.node_count)} nodes) is bridged primarily by <em>${escapeHtml(madTheme.lead_paper)}</em> (${escapeHtml(madTheme.lead_year)}), while direct edges linking Madurese MT to Cluster #1 remain sparse — highlighting a concrete thesis research gap.`;
+          `<strong>Posisi Skripsi Madura ↔ Indonesia:</strong> Komunitas kositasi #${madTheme.community_id} (<em>${escapeHtml(madTheme.theme_name)}</em>, ${fmtInt(madTheme.node_count)} simpul) dijembatani oleh <em>${escapeHtml(madTheme.lead_paper)}</em> (${escapeHtml(madTheme.lead_year)}), sementara jembatan langsung ke Klaster #1 masih terbuka lebar sebagai celah kebaruan.`;
       }
 
-      const topCitedBody = document.getElementById("topCitedBody");
-      topCitedBody.innerHTML = (data.top_cited || [])
+      const desc = data.descriptive_stats || {};
+      renderBarList(document.getElementById("pubYearBars"), Object.entries(desc.corpus_by_year || {}));
+      renderBarList(document.getElementById("refPeriodBars"), Object.entries(desc.references_by_period || {}));
+      renderBarList(
+        document.getElementById("authorBars"),
+        (desc.top_corpus_authors || []).slice(0, 6).map((r) => [r.author, r.count])
+      );
+      renderBarList(
+        document.getElementById("venueBars"),
+        (desc.top_corpus_venues || []).slice(0, 6).map((r) => [r.venue, r.count])
+      );
+
+      document.getElementById("topCitedBody").innerHTML = (data.top_cited || [])
         .slice(0, 15)
         .map(
           (r) => `<tr>
             <td><strong>${escapeHtml((r.title || "").slice(0, 65))}</strong><div style="font-size:11px; color:var(--ink-subtle);">${escapeHtml(r.venue)}</div></td>
-            <td class="num">${escapeHtml(r.year)}<div style="font-size:10px; color:var(--ink-subtle);">${r.work_category === "methodological_general" ? "Method" : "Topical"}</div></td>
+            <td class="num">${escapeHtml(r.year)}<div style="font-size:10px; color:var(--ink-subtle);">${r.work_category === "methodological_general" ? "Metodologis" : "Topikal"}</div></td>
             <td class="num">${r.in_degree}</td>
           </tr>`
         )
@@ -921,39 +1169,58 @@
       const k = document.getElementById("inputMinK").value || 2;
       const w = document.getElementById("inputMinW").value || 2;
       const s = document.getElementById("inputMinS").value || 3;
-      const maxNodes = document.getElementById("selectMaxNodes").value || 80;
-      const url = `/api/network?mode=${state.mode}&min_k=${k}&min_w=${w}&min_s=${s}&max_nodes=${maxNodes}`;
+      const maxNodes = document.getElementById("selectMaxNodes").value || 36;
+      const url = `/api/network?mode=${state.mode}&min_k=${k}&min_w=${w}&min_s=${s}&max_nodes=${maxNodes}&sampling=${state.sampling}`;
 
-      document.getElementById("canvasStatus").textContent = "Computing network...";
+      document.getElementById("canvasStatus").textContent = "Menghitung tata letak klaster...";
       const resp = await fetch(url);
       const data = await resp.json();
       state.network = data;
       state.activeClusterId = null;
 
-      initSimulation(data);
-      renderLegend(data.clusters || []);
+      initClusterIslandLayout(data);
+      renderClusterList(data.clusters || []);
       renderTopPairs(data);
 
       const firstNode = state.nodesSim[0] || null;
       selectNode(firstNode ? firstNode.id : null);
     }
 
-    function initSimulation(data) {
+    function initClusterIslandLayout(data) {
       const rect = canvas.getBoundingClientRect();
-      const width = rect.width || 800;
-      const height = rect.height || 540;
-      const nodes = (data.nodes || []).map((n, idx) => {
-        const comm = Number(n.community_id || 1);
-        const angle = (idx / Math.max(1, data.nodes.length)) * Math.PI * 2 + comm * 0.7;
-        const radius = Math.min(width, height) * (0.18 + (comm % 4) * 0.08);
+      const width = rect.width || 860;
+      const height = rect.height || 640;
+
+      // Distinct angular cluster islands matching Louvain partitioning
+      const rawNodes = data.nodes || [];
+      const presentCids = [...new Set(rawNodes.map((n) => Number(n.community_id || 1)))].sort((a, b) => a - b);
+      const clusterCenters = new Map();
+      const rx = Math.max(180, width * 0.30);
+      const ry = Math.max(150, height * 0.28);
+      presentCids.forEach((cid, i) => {
+        const angle = (i / Math.max(1, presentCids.length)) * Math.PI * 2 - Math.PI / 2;
+        clusterCenters.set(cid, {
+          x: width / 2 + Math.cos(angle) * rx,
+          y: height / 2 + Math.sin(angle) * ry,
+        });
+      });
+
+      const cidCounters = new Map();
+      const nodes = rawNodes.map((n, idx) => {
+        const cid = Number(n.community_id || 1);
+        const localIdx = cidCounters.get(cid) || 0;
+        cidCounters.set(cid, localIdx + 1);
+        const center = clusterCenters.get(cid) || { x: width / 2, y: height / 2 };
+        const goldenAngle = localIdx * 2.39996;
+        const spread = 24 + Math.sqrt(localIdx + 1) * 28;
         return {
           ...n,
           rankIdx: idx,
-          x: width / 2 + Math.cos(angle) * radius,
-          y: height / 2 + Math.sin(angle) * radius,
+          x: center.x + Math.cos(goldenAngle) * spread,
+          y: center.y + Math.sin(goldenAngle) * spread,
           vx: 0,
           vy: 0,
-          r: Math.max(5.5, Math.min(18, 4.5 + Math.sqrt(Number(n.base_degree || 1)) * 1.9)),
+          r: Math.max(7, Math.min(20, 5.5 + Math.sqrt(Number(n.base_degree || 1)) * 2.0)),
         };
       });
 
@@ -963,38 +1230,28 @@
           source: nodeMap.get(l.source),
           target: nodeMap.get(l.target),
           weight: Number(l.weight || 1),
+          backbone: Boolean(l.backbone),
         }))
         .filter((l) => l.source && l.target);
 
-      // Deterministic fast spring layout pass so graph opens clean immediately
-      const cx = width / 2;
-      const cy = height / 2;
-      const clusterCenters = new Map();
-      const cids = [...new Set(nodes.map((n) => n.community_id))];
-      cids.forEach((cid, i) => {
-        const a = (i / Math.max(1, cids.length)) * Math.PI * 2;
-        clusterCenters.set(cid, {
-          x: cx + Math.cos(a) * Math.min(width, height) * 0.28,
-          y: cy + Math.sin(a) * Math.min(width, height) * 0.28,
-        });
-      });
-
-      for (let iter = 0; iter < 150; iter++) {
-        const alpha = 1 - iter / 155;
+      // Intra-cluster tight springs + weak inter-cluster springs -> clean cluster islands
+      for (let iter = 0; iter < 130; iter++) {
+        const alpha = 1 - iter / 135;
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
-          const cc = clusterCenters.get(a.community_id) || { x: cx, y: cy };
-          a.vx += (cc.x - a.x) * 0.022 * alpha;
-          a.vy += (cc.y - a.y) * 0.022 * alpha;
+          const cc = clusterCenters.get(a.community_id) || { x: width / 2, y: height / 2 };
+          a.vx += (cc.x - a.x) * 0.055 * alpha;
+          a.vy += (cc.y - a.y) * 0.055 * alpha;
           for (let j = i + 1; j < nodes.length; j++) {
             const b = nodes[j];
-            let dx = a.x - b.x;
-            let dy = a.y - b.y;
-            let dist2 = dx * dx + dy * dy + 24;
-            const rep = (2400 * alpha) / dist2;
-            const inv = 1 / Math.sqrt(dist2);
-            const fx = dx * inv * rep * 14;
-            const fy = dy * inv * rep * 14;
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist2 = dx * dx + dy * dy + 32;
+            const minSep = a.r + b.r + (a.community_id === b.community_id ? 26 : 44);
+            const dist = Math.sqrt(dist2);
+            const rep = (dist < minSep ? 4600 : 1900) * alpha / dist2;
+            const fx = (dx / dist) * rep * 14;
+            const fy = (dy / dist) * rep * 14;
             a.vx += fx;
             a.vy += fy;
             b.vx -= fx;
@@ -1002,12 +1259,14 @@
           }
         }
         for (const l of links) {
+          if (!l.backbone) continue;
+          const sameCluster = l.source.community_id === l.target.community_id;
           const dx = l.target.x - l.source.x;
           const dy = l.target.y - l.source.y;
           const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          const strength = Math.min(0.06, 0.01 + l.weight * 0.002) * alpha;
-          const desired = 122;
-          const pull = (dist - desired) * strength;
+          const desired = sameCluster ? 58 : 210;
+          const factor = sameCluster ? 0.025 : 0.004;
+          const pull = (dist - desired) * factor * alpha;
           const px = (dx / dist) * pull;
           const py = (dy / dist) * pull;
           l.source.vx += px;
@@ -1016,10 +1275,54 @@
           l.target.vy -= py;
         }
         for (const n of nodes) {
-          n.vx *= 0.72;
-          n.vy *= 0.72;
-          n.x = Math.max(36, Math.min(width - 36, n.x + n.vx));
-          n.y = Math.max(36, Math.min(height - 36, n.y + n.vy));
+          n.vx *= 0.7;
+          n.vy *= 0.7;
+          n.x = Math.max(58, Math.min(width - 58, n.x + n.vx));
+          n.y = Math.max(58, Math.min(height - 58, n.y + n.vy));
+        }
+      }
+
+      // Hard circle-overlap relaxation pass so nodes never sit on top of each other
+      for (let pass = 0; pass < 10; pass++) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            let d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+            const minDist = a.r + b.r + 18;
+            if (d < minDist) {
+              const push = (minDist - d) * 0.52;
+              const ux = dx / d;
+              const uy = dy / d;
+              a.x -= ux * push;
+              a.y -= uy * push;
+              b.x += ux * push;
+              b.y += uy * push;
+            }
+          }
+        }
+      }
+
+      // Normalize bounding box cleanly into viewport center
+      if (nodes.length > 0) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const n of nodes) {
+          minX = Math.min(minX, n.x - n.r);
+          maxX = Math.max(maxX, n.x + n.r);
+          minY = Math.min(minY, n.y - n.r);
+          maxY = Math.max(maxY, n.y + n.r);
+        }
+        const spanW = Math.max(100, maxX - minX);
+        const spanH = Math.max(100, maxY - minY);
+        const fitScale = Math.min((width - 240) / spanW, (height - 175) / spanH, 1.05);
+        const cxGraph = (minX + maxX) / 2;
+        const cyGraph = (minY + maxY) / 2;
+        for (const n of nodes) {
+          n.x = width / 2 + (n.x - cxGraph) * fitScale;
+          n.y = height / 2 + 12 + (n.y - cyGraph) * fitScale;
         }
       }
 
@@ -1035,76 +1338,74 @@
       const st = state.network?.stats || {};
       const label =
         state.mode === "coupling"
-          ? "Bibliographic Coupling"
+          ? "Coupling"
           : state.mode === "directed"
-            ? "Directed Citations"
+            ? "Sitasi Langsung"
             : "Co-Citation";
+      const shownEdges =
+        state.edgeMode === "backbone" ? (st.backbone_edges || 0) : (st.rendered_edges || 0);
       document.getElementById("canvasStatus").textContent =
-        `${label}: showing ${st.rendered_nodes || 0}/${fmtInt(st.nodes)} nodes • ${fmtInt(st.rendered_edges)}/${fmtInt(st.edges)} edges • Q=${Number(st.modularity || 0).toFixed(4)}`;
+        `${label} • ${st.rendered_nodes || 0}/${fmtInt(st.nodes)} simpul • ${fmtInt(shownEdges)} tautan (${state.edgeMode}) • Q=${Number(st.modularity || 0).toFixed(4)}`;
     }
 
-    function renderLegend(clusters) {
-      const box = document.getElementById("clusterLegend");
+    function renderClusterList(clusters) {
+      const box = document.getElementById("clusterList");
       box.innerHTML = clusters
         .slice(0, 7)
         .map((c) => {
           const isActive = state.activeClusterId === c.community_id;
-          return `<button type="button" class="cluster-pill ${isActive ? "selected" : ""}" data-cid="${c.community_id}">
-            <span class="dot" style="background:${clusterColor(c.community_id)}"></span>
-            <span>#${c.community_id} ${escapeHtml(c.theme_name)} (${c.node_count})</span>
+          return `<button type="button" class="cluster-item ${isActive ? "selected" : ""}" data-cid="${c.community_id}" title="${escapeHtml(c.theme_name)}">
+            <span class="cluster-item-left">
+              <span class="dot" style="background:${clusterColor(c.community_id)}"></span>
+              <span class="cluster-item-name">#${c.community_id} ${escapeHtml(c.theme_name)}</span>
+            </span>
+            <span class="cluster-count">${c.node_count}</span>
           </button>`;
         })
         .join("");
 
-      box.querySelectorAll(".cluster-pill").forEach((btn) => {
+      box.querySelectorAll(".cluster-item").forEach((btn) => {
         btn.addEventListener("click", () => {
           const cid = Number(btn.dataset.cid);
           state.activeClusterId = state.activeClusterId === cid ? null : cid;
-          renderLegend(state.network?.clusters || []);
+          renderClusterList(state.network?.clusters || []);
           drawGraph();
         });
       });
     }
 
     function renderTopPairs(data) {
-      const titleEl = document.getElementById("pairsCardTitle");
-      const badgeEl = document.getElementById("pairsCountBadge");
+      const sub = document.getElementById("pairsSubtitle");
       const body = document.getElementById("topPairsBody");
-      titleEl.textContent =
-        data.mode === "coupling"
-          ? "Top Coupled Corpus Pairs"
-          : data.mode === "directed"
-            ? "Most Cited Works"
-            : "Top Co-Cited Pairs";
-
       if (data.mode === "directed") {
-        const nodes = data.nodes || [];
-        badgeEl.textContent = `${nodes.length} shown`;
-        body.innerHTML = nodes
-          .slice(0, 15)
+        sub.textContent = "Makalah dengan sitasi masuk tertinggi";
+        body.innerHTML = (data.nodes || [])
+          .slice(0, 20)
           .map(
             (n) => `<tr style="cursor:pointer" data-nid="${escapeHtml(n.id)}">
-              <td><strong>${escapeHtml((n.title || "").slice(0, 48))}</strong> (${escapeHtml(n.year)})</td>
+              <td><strong>${escapeHtml((n.title || "").slice(0, 44))}</strong> (${escapeHtml(n.year)})</td>
               <td class="num">${n.base_degree}</td>
               <td class="num">${Number(n.betweenness || 0).toFixed(4)}</td>
             </tr>`
           )
           .join("");
-        body.querySelectorAll("tr").forEach((tr) => {
+        body.querySelectorAll("tr[data-nid]").forEach((tr) => {
           tr.addEventListener("click", () => selectNode(tr.dataset.nid));
         });
         return;
       }
 
-      const pairs = data.top_pairs || [];
-      badgeEl.textContent = `${fmtInt(data.stats?.edges)} total`;
-      body.innerHTML = pairs
-        .slice(0, 15)
+      sub.textContent =
+        data.mode === "coupling"
+          ? `Kopling bibliografis terkuat (${fmtInt(data.stats?.edges)} total)`
+          : `Pasangan co-citation terkuat (${fmtInt(data.stats?.edges)} total)`;
+      body.innerHTML = (data.top_pairs || [])
+        .slice(0, 20)
         .map(
           (p) => `<tr>
             <td>
-              <div>${escapeHtml((p.paper_a_title || "").slice(0, 42))} (${escapeHtml(p.paper_a_year)})</div>
-              <div style="color:var(--ink-subtle);">↔ ${escapeHtml((p.paper_b_title || "").slice(0, 42))} (${escapeHtml(p.paper_b_year)})</div>
+              <div>${escapeHtml((p.paper_a_title || "").slice(0, 40))} (${escapeHtml(p.paper_a_year)})</div>
+              <div style="color:var(--ink-subtle);">↔ ${escapeHtml((p.paper_b_title || "").slice(0, 40))} (${escapeHtml(p.paper_b_year)})</div>
             </td>
             <td class="num">${p.weight}</td>
             <td class="num">${Number(p.salton_cosine).toFixed(3)}</td>
@@ -1116,23 +1417,16 @@
     function selectNode(nodeId) {
       state.selectedNodeId = nodeId;
       const node = state.nodeById.get(nodeId);
-      const modeTag = document.getElementById("inspectorModeTag");
-      modeTag.textContent =
-        state.mode === "coupling"
-          ? "Coupling"
-          : state.mode === "directed"
-            ? "Directed"
-            : "Co-Citation";
       document.getElementById("insBaseLabel").textContent =
-        state.mode === "coupling" ? "Out-Degree" : "In-Degree";
+        state.mode === "coupling" ? "Sitasi Keluar" : "Sitasi Masuk";
 
       if (!node) {
-        document.getElementById("insTitle").textContent = "No node matches current filter";
+        document.getElementById("insTitle").textContent = "Pilih simpul di kanvas";
         document.getElementById("insBadges").innerHTML = "";
         document.getElementById("insBaseVal").textContent = "—";
         document.getElementById("insWeightVal").textContent = "—";
         document.getElementById("insBtwVal").textContent = "—";
-        document.getElementById("insMeta").textContent = "Adjust thresholds above.";
+        document.getElementById("insMeta").textContent = "Ubah filter di panel kiri untuk memperluas hasil.";
         document.getElementById("insNeighbors").innerHTML = "";
         drawGraph();
         return;
@@ -1141,12 +1435,14 @@
       document.getElementById("insTitle").textContent = node.title;
       const catBadge =
         node.work_category === "methodological_general"
-          ? `<span class="badge badge-method">Methodological General</span>`
-          : `<span class="badge badge-topic">Topical S2ST/MT</span>`;
+          ? `<span class="badge badge-method">Metodologis Umum</span>`
+          : `<span class="badge badge-topic">Topikal S2ST/MT</span>`;
       const clusterObj = (state.network?.clusters || []).find(
         (c) => Number(c.community_id) === Number(node.community_id)
       );
-      const clusterText = clusterObj ? `Cluster #${clusterObj.community_id}: ${clusterObj.theme_name}` : `Cluster #${node.community_id}`;
+      const clusterText = clusterObj
+        ? `Klaster #${clusterObj.community_id}: ${clusterObj.theme_name}`
+        : `Klaster #${node.community_id}`;
       document.getElementById("insBadges").innerHTML =
         `<span class="badge">${escapeHtml(node.year || "n.d.")}</span>${catBadge}<span class="badge" style="color:${clusterColor(node.community_id)}">${escapeHtml(clusterText)}</span>`;
 
@@ -1158,7 +1454,7 @@
         ? ` • <a class="ext-link" href="https://doi.org/${encodeURI(node.doi)}" target="_blank" rel="noopener">DOI:${escapeHtml(node.doi)}</a>`
         : "";
       document.getElementById("insMeta").innerHTML =
-        `Venue: ${escapeHtml(node.venue || "N/A")} • Role: ${escapeHtml(node.role || "paper")}${doiLink}`;
+        `Kanal: ${escapeHtml(node.venue || "N/A")} • Peran: ${escapeHtml(node.role || "makalah")}${doiLink}`;
 
       const neighbors = state.edgesSim
         .filter((e) => e.source.id === node.id || e.target.id === node.id)
@@ -1167,19 +1463,19 @@
           weight: e.weight,
         }))
         .sort((a, b) => b.weight - a.weight)
-        .slice(0, 14);
+        .slice(0, 16);
 
       const listEl = document.getElementById("insNeighbors");
       listEl.innerHTML = neighbors.length
         ? neighbors
             .map(
               (nb) => `<li class="neighbor-item" data-nid="${escapeHtml(nb.other.id)}">
-                <span>${escapeHtml((nb.other.title || "").slice(0, 46))} (${escapeHtml(nb.other.year)})</span>
+                <span><span class="dot" style="display:inline-block; margin-right:5px; background:${clusterColor(nb.other.community_id)}"></span>${escapeHtml((nb.other.title || "").slice(0, 44))} (${escapeHtml(nb.other.year)})</span>
                 <strong style="font-family:var(--font-mono); font-variant-numeric:tabular-nums;">w=${nb.weight}</strong>
               </li>`
             )
             .join("")
-        : `<li class="neighbor-item" style="cursor:default; color:var(--ink-subtle);">No incident edges in current top-${state.nodesSim.length} slice</li>`;
+        : `<li class="neighbor-item" style="cursor:default; color:var(--ink-subtle);">Tidak ada mitra langsung pada irisan ${state.nodesSim.length} simpul ini</li>`;
 
       listEl.querySelectorAll(".neighbor-item[data-nid]").forEach((li) => {
         li.addEventListener("click", () => selectNode(li.dataset.nid));
@@ -1198,6 +1494,10 @@
       return true;
     }
 
+    function rectsOverlap(a, b) {
+      return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
+    }
+
     function drawGraph() {
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
@@ -1206,9 +1506,13 @@
         canvas.width = Math.round(rect.width * dpr);
         canvas.height = Math.round(rect.height * dpr);
       }
+
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.fillStyle = "#fcfbf8";
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
       ctx.translate(state.transform.x, state.transform.y);
       ctx.scale(state.transform.k, state.transform.k);
 
@@ -1221,25 +1525,63 @@
         });
       }
 
+      // Subtle territory hulls for each Louvain cluster
+      if (!state.searchQuery && !focusId) {
+        const byCid = new Map();
+        for (const n of state.nodesSim) {
+          if (!isNodeVisible(n)) continue;
+          if (!byCid.has(n.community_id)) byCid.set(n.community_id, []);
+          byCid.get(n.community_id).push(n);
+        }
+        for (const [cid, members] of byCid.entries()) {
+          if (members.length < 2) continue;
+          const cx = members.reduce((s, n) => s + n.x, 0) / members.length;
+          const cy = members.reduce((s, n) => s + n.y, 0) / members.length;
+          const rad = Math.max(42, ...members.map((n) => Math.hypot(n.x - cx, n.y - cy) + n.r + 18));
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = clusterColor(cid);
+          ctx.globalAlpha = 0.045;
+          ctx.fill();
+          ctx.globalAlpha = 0.18;
+          ctx.lineWidth = 1 / state.transform.k;
+          ctx.strokeStyle = clusterColor(cid);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // Draw curved Bezier edges (backbone by default; incident edges always highlight)
       for (const e of state.edgesSim) {
         const aVis = isNodeVisible(e.source);
         const bVis = isNodeVisible(e.target);
         const isFocus = focusId && (e.source.id === focusId || e.target.id === focusId);
+        if (!isFocus && state.edgeMode === "backbone" && !e.backbone) continue;
         if (!aVis && !bVis && !isFocus) continue;
+
+        const mx = (e.source.x + e.target.x) / 2;
+        const my = (e.source.y + e.target.y) / 2;
+        const dx = e.target.x - e.source.x;
+        const dy = e.target.y - e.source.y;
+        const bend = 0.10;
+        const cpx = mx - dy * bend;
+        const cpy = my + dx * bend;
+
         ctx.beginPath();
         ctx.moveTo(e.source.x, e.source.y);
-        ctx.lineTo(e.target.x, e.target.y);
+        ctx.quadraticCurveTo(cpx, cpy, e.target.x, e.target.y);
         if (isFocus) {
-          ctx.strokeStyle = "rgba(29, 78, 216, 0.52)";
-          ctx.lineWidth = Math.max(1.2, Math.min(3.5, 0.7 + e.weight * 0.25)) / state.transform.k;
+          ctx.strokeStyle = "rgba(29, 78, 216, 0.62)";
+          ctx.lineWidth = Math.max(1.4, Math.min(3.6, 0.9 + e.weight * 0.25)) / state.transform.k;
         } else {
           ctx.strokeStyle =
-            aVis && bVis ? "rgba(100, 116, 139, 0.14)" : "rgba(100, 116, 139, 0.04)";
-          ctx.lineWidth = Math.min(1.6, 0.4 + e.weight * 0.08) / state.transform.k;
+            aVis && bVis ? "rgba(100, 116, 139, 0.24)" : "rgba(100, 116, 139, 0.05)";
+          ctx.lineWidth = Math.min(2.2, 0.65 + e.weight * 0.1) / state.transform.k;
         }
         ctx.stroke();
       }
 
+      // Draw nodes cleanly
       const nodesOrdered = [...state.nodesSim].sort((a, b) => a.r - b.r);
       for (const n of nodesOrdered) {
         const visible = isNodeVisible(n);
@@ -1251,36 +1593,75 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = clusterColor(n.community_id);
-        ctx.globalAlpha = dimmed ? 0.16 : 0.92;
+        ctx.globalAlpha = dimmed ? 0.14 : 0.94;
         ctx.fill();
         ctx.globalAlpha = 1;
 
-        ctx.lineWidth = (isSelected || isHovered ? 2.6 : 1) / state.transform.k;
+        ctx.lineWidth = (isSelected || isHovered ? 2.8 : 1.4) / state.transform.k;
         ctx.strokeStyle = isSelected || isHovered ? "#18181b" : "#ffffff";
         ctx.stroke();
+      }
 
-        if (!dimmed && (n.rankIdx < 9 || isSelected || isHovered || state.transform.k > 1.35)) {
-          const shortTitle =
-            (n.title || "").length > 26 ? `${n.title.slice(0, 24)}…` : n.title;
-          const label = `${shortTitle} (${n.year || ""})`;
-          const fontPx = Math.max(9.5, 11 / Math.sqrt(state.transform.k));
-          ctx.font = `600 ${fontPx}px -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.textAlign = "center";
-          const metrics = ctx.measureText(label);
-          const padX = 4 / state.transform.k;
-          const boxH = (fontPx + 4) / state.transform.k;
-          const ly = n.y - n.r - 5 / state.transform.k;
-          ctx.fillStyle = "rgba(250, 249, 246, 0.88)";
-          ctx.fillRect(
-            n.x - metrics.width / 2 - padX,
-            ly - fontPx,
-            metrics.width + padX * 2,
-            boxH
-          );
-          ctx.fillStyle = "#18181b";
-          ctx.fillText(label, n.x, ly);
+      // Priority + collision-free pill labels
+      const clusterTopIds = new Set();
+      const seenClusterTop = new Set();
+      for (const n of state.nodesSim) {
+        if (!seenClusterTop.has(n.community_id)) {
+          seenClusterTop.add(n.community_id);
+          clusterTopIds.add(n.id);
         }
       }
+
+      const candidates = [...state.nodesSim]
+        .filter((n) => {
+          const visible = isNodeVisible(n);
+          const isFocus = n.id === state.selectedNodeId || n.id === state.hoveredNodeId;
+          const isBridgeNeighbor = focusId && incident.has(n.id);
+          const isMadura = String(n.title || "").toLowerCase().includes("madurese");
+          return visible && (isFocus || isBridgeNeighbor || isMadura || clusterTopIds.has(n.id) || n.rankIdx < 12 || state.transform.k > 1.3);
+        })
+        .sort((a, b) => {
+          const score = (x) =>
+            (x.id === state.hoveredNodeId ? 10000 : 0) +
+            (x.id === state.selectedNodeId ? 5000 : 0) +
+            (String(x.title || "").toLowerCase().includes("madurese") ? 2000 : 0) +
+            (clusterTopIds.has(x.id) ? 1000 : 0) -
+            x.rankIdx;
+          return score(b) - score(a);
+        });
+
+      const placedBoxes = [];
+      const fontPx = Math.max(9.5, 11 / Math.sqrt(state.transform.k));
+      ctx.font = `600 ${fontPx}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = "center";
+
+      for (const n of candidates) {
+        const isMustDraw = n.id === state.hoveredNodeId || n.id === state.selectedNodeId;
+        const shortTitle = (n.title || "").length > 26 ? `${n.title.slice(0, 24)}…` : n.title;
+        const label = `${shortTitle} (${n.year || ""})`;
+        const m = ctx.measureText(label);
+        const padX = 5 / state.transform.k;
+        const boxW = m.width + padX * 2;
+        const boxH = (fontPx + 5) / state.transform.k;
+        const bx = n.x - boxW / 2;
+        const by = n.y - n.r - boxH - 4 / state.transform.k;
+        const candidateBox = { x: bx, y: by, w: boxW, h: boxH };
+
+        if (!isMustDraw && placedBoxes.some((b) => rectsOverlap(candidateBox, b))) {
+          continue;
+        }
+        placedBoxes.push(candidateBox);
+
+        ctx.fillStyle = isMustDraw ? "rgba(255, 255, 255, 0.96)" : "rgba(252, 251, 248, 0.90)";
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.strokeStyle = isMustDraw ? "#18181b" : "rgba(226, 223, 215, 0.9)";
+        ctx.lineWidth = 0.8 / state.transform.k;
+        ctx.strokeRect(bx, by, boxW, boxH);
+
+        ctx.fillStyle = "#18181b";
+        ctx.fillText(label, n.x, by + boxH - 3.5 / state.transform.k);
+      }
+
       ctx.restore();
     }
 
@@ -1298,9 +1679,20 @@
         const n = state.nodesSim[i];
         const dx = pt.x - n.x;
         const dy = pt.y - n.y;
-        if (dx * dx + dy * dy <= (n.r + 4) * (n.r + 4)) return n;
+        if (dx * dx + dy * dy <= (n.r + 5) * (n.r + 5)) return n;
       }
       return null;
+    }
+
+    function applyZoomFactor(factor, centerX, centerY) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = centerX ?? rect.width / 2;
+      const my = centerY ?? rect.height / 2;
+      const nextK = Math.max(0.45, Math.min(4.5, state.transform.k * factor));
+      state.transform.x = mx - ((mx - state.transform.x) / state.transform.k) * nextK;
+      state.transform.y = my - ((my - state.transform.y) / state.transform.k) * nextK;
+      state.transform.k = nextK;
+      drawGraph();
     }
 
     canvas.addEventListener("mousedown", (e) => {
@@ -1341,7 +1733,7 @@
           tooltip.style.display = "block";
           tooltip.style.left = `${Math.min(rect.width - 280, e.clientX - rect.left + 12)}px`;
           tooltip.style.top = `${Math.max(10, e.clientY - rect.top - 10)}px`;
-          tooltip.innerHTML = `<strong>${escapeHtml(hit.title)}</strong><br/>Year: ${escapeHtml(hit.year)} • Degree: ${hit.base_degree} • Weighted: ${hit.weighted_degree}`;
+          tooltip.innerHTML = `<strong>${escapeHtml(hit.title)}</strong><br/>Tahun: ${escapeHtml(hit.year)} • Derajat: ${hit.base_degree} • Bobot: ${hit.weighted_degree}`;
         } else {
           tooltip.style.display = "none";
         }
@@ -1358,14 +1750,7 @@
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
       const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      const factor = e.deltaY < 0 ? 1.12 : 0.89;
-      const nextK = Math.max(0.45, Math.min(4.5, state.transform.k * factor));
-      state.transform.x = mx - ((mx - state.transform.x) / state.transform.k) * nextK;
-      state.transform.y = my - ((my - state.transform.y) / state.transform.k) * nextK;
-      state.transform.k = nextK;
-      drawGraph();
+      applyZoomFactor(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
     }, { passive: false });
 
     // Top-level navigation tabs
@@ -1375,20 +1760,51 @@
         document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(`view-${btn.dataset.view}`).classList.add("active");
-        if (btn.dataset.view === "workbench") drawGraph();
+        if (btn.dataset.view === "studio") drawGraph();
       });
     });
 
-    // Graph mode switching & controls
+    // Right inspector drawer sub-tabs
+    document.querySelectorAll("[data-drawer-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-drawer-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.drawerTab;
+        document.getElementById("drawerDetailPane").style.display = tab === "detail" ? "block" : "none";
+        document.getElementById("drawerPairsPane").style.display = tab === "pairs" ? "block" : "none";
+      });
+    });
+
+    // Left rail controls
     document.querySelectorAll(".seg-btn[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".seg-btn[data-mode]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.mode = btn.dataset.mode;
-        document.getElementById("wrapMinK").style.display = state.mode === "cocitation" ? "inline-flex" : "none";
-        document.getElementById("wrapMinW").style.display = state.mode === "cocitation" ? "inline-flex" : "none";
-        document.getElementById("wrapMinS").style.display = state.mode === "coupling" ? "inline-flex" : "none";
+        document.getElementById("thresholdGroup").style.display = state.mode === "directed" ? "none" : "block";
+        document.getElementById("wrapMinK").style.display = state.mode === "cocitation" ? "flex" : "none";
+        document.getElementById("wrapMinW").style.display = state.mode === "cocitation" ? "flex" : "none";
+        document.getElementById("wrapMinS").style.display = state.mode === "coupling" ? "flex" : "none";
         loadNetwork();
+      });
+    });
+
+    document.querySelectorAll(".seg-btn[data-sampling]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn[data-sampling]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.sampling = btn.dataset.sampling;
+        loadNetwork();
+      });
+    });
+
+    document.querySelectorAll(".seg-btn[data-edge-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn[data-edge-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.edgeMode = btn.dataset.edgeMode;
+        updateCanvasStatus();
+        drawGraph();
       });
     });
 
@@ -1399,13 +1815,41 @@
       state.searchQuery = e.target.value.trim().toLowerCase();
       drawGraph();
     });
+
+    document.getElementById("btnClearCluster").addEventListener("click", () => {
+      state.activeClusterId = null;
+      renderClusterList(state.network?.clusters || []);
+      drawGraph();
+    });
+
+    document.getElementById("btnFocusMadura").addEventListener("click", () => {
+      state.activeClusterId = null;
+      renderClusterList(state.network?.clusters || []);
+      const maduraNode =
+        state.nodesSim.find((n) => String(n.title || "").toLowerCase().includes("lstm-based machine translation for madurese")) ||
+        state.nodesSim.find((n) => String(n.title || "").toLowerCase().includes("madurese")) ||
+        state.nodesSim.find((n) => String(n.title || "").toLowerCase().includes("indonesian regional"));
+      if (maduraNode) {
+        selectNode(maduraNode.id);
+        document.querySelector("[data-drawer-tab='detail']").click();
+      }
+    });
+
+    document.getElementById("btnZoomIn").addEventListener("click", () => applyZoomFactor(1.2));
+    document.getElementById("btnZoomOut").addEventListener("click", () => applyZoomFactor(0.84));
     document.getElementById("btnResetZoom").addEventListener("click", () => {
       state.transform = { x: 0, y: 0, k: 1 };
       state.activeClusterId = null;
       state.searchQuery = "";
       document.getElementById("searchNodeInput").value = "";
-      renderLegend(state.network?.clusters || []);
+      renderClusterList(state.network?.clusters || []);
       drawGraph();
+    });
+    document.getElementById("btnExportPng").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `graf_${state.mode}_${state.sampling}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
     });
 
     // Live PDF Upload handler
@@ -1419,18 +1863,18 @@
       const formData = new FormData();
       formData.append("file", input.files[0]);
       btn.disabled = true;
-      btn.textContent = "Extracting...";
-      status.textContent = `Parsing ${input.files[0].name}...`;
+      btn.textContent = "Mengekstrak...";
+      status.textContent = `Memproses ${input.files[0].name}...`;
 
       try {
         const resp = await fetch("/api/upload-pdf", { method: "POST", body: formData });
         const payload = await resp.json();
         if (!resp.ok) {
-          status.textContent = `Error: ${payload.detail || "Unable to process PDF."}`;
+          status.textContent = `Galat: ${payload.detail || "Gagal memproses PDF."}`;
           return;
         }
         status.innerHTML =
-          `Parsed <strong>${escapeHtml(payload.filename)}</strong>: <strong>${payload.extracted_count}</strong> references extracted, <strong>${payload.matched_known_count}</strong> matched known citation nodes (${payload.unique_matched_targets} unique targets).`;
+          `Berhasil memproses <strong>${escapeHtml(payload.filename)}</strong>: <strong>${payload.extracted_count}</strong> referensi terbaca, <strong>${payload.matched_known_count}</strong> cocok dengan target graf (${payload.unique_matched_targets} target unik).`;
         document.getElementById("pdfResultsGrid").style.display = "grid";
 
         document.getElementById("pdfCoupledBody").innerHTML = (payload.closest_corpus_papers || []).length
@@ -1444,7 +1888,7 @@
                 </tr>`
               )
               .join("")
-          : `<tr><td colspan="4" style="color:var(--ink-subtle);">No shared references matched corpus papers yet.</td></tr>`;
+          : `<tr><td colspan="4" style="color:var(--ink-subtle);">Belum ada makalah korpus yang berbagi referensi.</td></tr>`;
 
         document.getElementById("pdfRefsBody").innerHTML = (payload.extracted_references || [])
           .map(
@@ -1454,17 +1898,17 @@
               <td class="num">${escapeHtml(r.year || "—")}</td>
               <td>${
                 r.match_status === "matched_known"
-                  ? `<span class="badge badge-topic">Known (in=${r.matched_in_degree})</span>`
-                  : `<span class="badge">External</span>`
+                  ? `<span class="badge badge-topic">Dikenal (in=${r.matched_in_degree})</span>`
+                  : `<span class="badge">Eksternal</span>`
               }</td>
             </tr>`
           )
           .join("");
       } catch (err) {
-        status.textContent = `Request failed: ${err}`;
+        status.textContent = `Permintaan gagal: ${err}`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Extract & Match";
+        btn.textContent = "Ekstrak & Cocokkan";
       }
     });
 

@@ -65,7 +65,7 @@ def test_bibliometric_api_endpoints_and_pdf_upload() -> None:
 
     root_page = client.get("/")
     assert root_page.status_code == 200
-    assert "Bibliometric Workbench" in root_page.text
+    assert "Studio Bibliometrik" in root_page.text
 
     ov = client.get("/api/overview")
     assert ov.status_code == 200
@@ -73,14 +73,23 @@ def test_bibliometric_api_endpoints_and_pdf_upload() -> None:
     assert ov_json["cocitation_graph"]["modularity"] > 0
     assert ov_json["bibliographic_coupling"]["modularity"] > 0
     assert len(ov_json["sensitivity_analysis"]) == 5
+    hm = ov_json["cocitation_heatmap"]
+    assert len(hm["nodes"]) == 15
+    assert len(hm["matrix"]) == 15
 
     for mode in ("cocitation", "coupling", "directed"):
-        net = client.get(f"/api/network?mode={mode}&max_nodes=30")
+        net = client.get(f"/api/network?mode={mode}&max_nodes=36&sampling=stratified")
         assert net.status_code == 200
         n_json = net.json()
         assert n_json["mode"] == mode
         assert len(n_json["nodes"]) > 0
         assert len(n_json["clusters"]) > 0
+        if mode == "cocitation":
+            assert any(n["community_id"] == 5 for n in n_json["nodes"])
+            assert "backbone" in n_json["links"][0]
+            assert (
+                n_json["stats"]["backbone_edges"] <= n_json["stats"]["rendered_edges"]
+            )
 
     bad = client.post(
         "/api/upload-pdf",
