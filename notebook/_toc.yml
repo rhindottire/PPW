@@ -39,6 +39,9 @@ chapters:
       - file: IE/03-MachineLearning-IE-230411100197
       - file: IE/04-Dataset-230411100197
       - file: IE/05-DeepLearning-IE-230411100197
+      - file: IE/06-Transformer-IE-230411100197
+      - file: IE/07-UAS-Code-PRGC-230411100197
+      - file: IE/07-UAS-Modif-PRGC-230411100197
   - file: ML
     sections:
       - file: ML/Proposal.ipynb

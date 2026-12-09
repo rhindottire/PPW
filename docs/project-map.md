@@ -60,7 +60,7 @@ principles live in `AGENTS.md`; concrete paths, counts, and structures live here
   - `resource/Web-Mining/` — course lecture/assignment materials (`.ppt`/`.pptx` +
     readable `.md`, assets under `lecture-{N}-assets/` as `slide{NN}-{slug}.png`).
   - `resource/IE/` — lecturer-provided IE sub-project (see below).
-- `img/` — web book logo (`Doo.jpg`).
+- `img/` — web book logo (`DIO.jpg`).
 - `requirements.txt` — pinned package list (gensim is installed via a separate
   script — see section `[12]`).
 - `docs/` — this project map plus `ie-task-log.md`, the IE task history (status,
