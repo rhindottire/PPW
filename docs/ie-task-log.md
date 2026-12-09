@@ -21,6 +21,8 @@ data hanya untuk tahu di mana posisi pekerjaan.
 | T3 Machine Learning | `notebook/IE/03-MachineLearning-IE-230411100197.ipynb` | `IE-MachineLearning-230411100197.pdf`, `IE-modif-ML-230411100197.pdf`; `ML2-work/*.pkl`; `PN-Ngawi/IE-ml-dataset-230411100197.csv` | selesai, elegant unified notebook (16 sel), verifikasi 2026-11-05 | kanonisasi `JUDG` selesai |
 | T4 Dataset | `notebook/IE/04-Dataset-230411100197.ipynb` | `IE-Dataset-230411100197.pdf`; `dataset/` (`PN-NGW-230411100197.csv` [1.22M baris, skema `doc,sentence,word,prev,next,tag`] + `.txt`, `pemeriksa.txt`, `PDF/`, `TXT/`, `unduh/daftar-unduhan.csv`) | selesai, elegant notebook (12 sel), verifikasi 2026-11-05 | kirim CSV+TXT ke GCR |
 | T5 Deep Learning | `notebook/IE/05-DeepLearning-IE-230411100197.ipynb` | `IE-coba-DL1-230411100197.pdf`, `IE-coba-DL2-230411100197.pdf`, `IE-modif-DL-230411100197.pdf` | selesai, elegant unified notebook (16 sel), verifikasi 2026-11-17 | — |
+| T6 Transformer | `notebook/IE/06-Transformer-IE-230411100197.ipynb` | `IE-coba-BERT-230411100197.pdf` (93 hal), `IE-modif-BERT-230411100197.pdf` (18 hal); `PN-Ngawi/PN-NGW-BERT-*.csv` | selesai, elegant unified notebook (17 sel), verifikasi 2026-11-24 | — |
+| UAS (PRGC) | `notebook/IE/07-UAS-Code-PRGC-230411100197.ipynb`, `notebook/IE/07-UAS-Modif-PRGC-230411100197.ipynb` | `UAS-Code-230411100197.pdf`, `UAS-Modif-230411100197.pdf`, `UAS-Summary-230411100197.docx/.pdf`; `PRGC/` (`ex1`/`ex2`/`ex3` checkpoints + `eval_summary.json`) | selesai, eksekusi nyata GTX 1650, verifikasi 2026-12-09 | kirim 3 PDF ke GCR |
 
 Ringkasan tiap tugas untuk pembaca (halaman web book) ada di `notebook/IE.md`
 seksi `## Task N`, ditutup baris `Proses pengerjaan: [Task N](...)`.
@@ -115,6 +117,24 @@ Jangan di-derive ulang tiap sesi.
     Inferensi nyata pada dokumen putusan membuktikan ekstraksi akurat untuk seluruh
     entitas putusan (nomor perkara, terdakwa, majelis hakim, panitera).
   - PDF deliverable: `data/IE/IE-modif-DL-230411100197.pdf` (277 KB).
+- **T6 Transformer**
+  - **Uji Coba 4 Model Dosen**: 4 notebook acuan dosen (`cahya/bert`, `indolem/indobert`, `cahya/roberta`, `Venkatesh/xlm-roberta`) diselaraskan path data lokalnya (`LEGALBERTNER-POS-PREV-NEXT-200.csv`), dibersihkan metadata widget Colab, dan diekspor ke `IE-coba-BERT-230411100197.pdf` sebagai bukti verifikasi kode dosen.
+  - **Pembersihan Cacat Label `'nan'`**: Menghapus kelas ke-26 palsu pada dataset dosen, merestorasi 25 kelas murni IOB (12 entitas × B/I + O) pada korpus PN Ngawi.
+  - **Ablasi Pengoptimalan**: Membandingkan empiris SGD (LR=5e-3) bawaan dosen vs AdamW (LR=2e-5, weight decay=0.01) modern, membuktikan AdamW memberikan konvergensi loss yang stabil pada subword transformer.
+  - **Benchmark 4 Arsitektur**: Melatih dan membandingkan 4 model Transformer pada subset terstandarisasi 1.200 kalimat non-O PN Ngawi di GPU GTX 1650 (CUDA) dengan pembersihan VRAM berkala.
+  - **Inferensi Entitas Hukum**: Mengembangkan fungsi `extract_court_entities` untuk merekonstruksi 12 entitas putusan peradilan terstruktur dari wacana bebas (diuji dengan data anonim/sintetis sesuai standar privasi workspace).
+  - **Hasil Evaluasi**: BERT-Cahya mencapai Token Accuracy 97,40% (Macro F1 non-O 76,45%, Test Loss 0,0851), disusul IndoBERT (Acc 96,46%, F1 51,67%, Loss 0,1155), RoBERTa-Cahya (Acc 93,10%, F1 51,93%, Loss 0,2136), dan XLM-RoBERTa (Acc 91,72%, F1 25,09%, Loss 0,3093).
+  - PDF deliverable: `data/IE/IE-coba-BERT-230411100197.pdf` (487 KB, 93 halaman) dan `data/IE/IE-modif-BERT-230411100197.pdf` (256 KB, 18 halaman).
+
+- **UAS (Tugas 07 — PRGC ACL-IJCNLP 2021)**
+  - **Duplikasi Nyata (`ex1`, `WebNLG*` 171 relasi, `concat`, 8 epoch)**: Melatih dan mengevaluasi `BertForRE` secara riil di GTX 1650 (setelah fix kompatibilitas PyTorch 2.14: `val/test_batch_size=8`, `weights_only=False`, iterator epoch di `train.py`, argumen CLI `evaluate.py`), mencapai `Val F1 = 0.902` dan `Test P = 87.29%, R = 90.32%, F1 = 88.78%` (`1428/1636/1581`).
+  - **Modifikasi & Eksperimen Nyata (`ex2`, `ex3`, Ablasi, Threshold, Granular)**:
+    - `ex2` (`WebNLG*`, `emb_fusion=sum`, 5 epoch): `Test P = 82.28%, R = 88.68%, F1 = 85.36%`.
+    - `ex3` (`WebNLG` penuh 216 relasi, `concat`, 5 epoch): `Test P = 75.33%, R = 81.52%, F1 = 78.30%`.
+    - Ablasi inferensi nyata `ex1`: `w/o GCM` (`tag_mapping_nearest`) turun ke `F1 = 77.04%`, sedangkan `w/o PRJ` (tanpa *negative relation sampling*) memicu 30.950 prediksi palsu (`F1 = 9.01%`).
+    - *Threshold sweep* nyata `ex1`: `rel_threshold = 0.3` mencapai puncak `F1 = 89.20%` (`P = 88.83%, R = 89.56%`).
+    - Evaluasi granular `ex1`: `Normal 81.00%`, `EPO 94.38%`, `SEO 90.35%`, `SOO 90.17%`.
+  - **Deliverable Tugas 07**: `data/IE/UAS-Code-230411100197.pdf`, `data/IE/UAS-Modif-230411100197.pdf`, serta `data/IE/UAS-Summary-230411100197.docx/.pdf` (17 hal A4, standar FT UTM, 11 referensi IEEE ber-DOI aktif).
 
 ## Jebakan yang Sudah Pernah Kena
 

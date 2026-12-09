@@ -64,3 +64,33 @@
 
 **Process:** [Task 5](IE/05-DeepLearning-IE-230411100197.ipynb)
 
+
+## Task 6 — Transformer
+
+**Objective.** Apply Transformer-based Information Extraction to court decision documents.
+
+**What to do.**
+1. Study Transformer IE code provided in the class drive across 4 distinct architectures (BERT-Cahya, IndoBERT, RoBERTa-Cahya, and XLM-RoBERTa).
+2. Execute baseline verification trials on the provided corpus and export the consolidated trial report (`IE-coba-BERT-230411100197.pdf`).
+3. Construct a clean sequence dataset formatted for Transformer architectures using criminal court decisions from PN Ngawi (`PN-NGW-BERT-SUBSET-1200.csv`).
+4. Resolve the legacy label `'nan'` defect, restoring the classification space to the canonical 25 IOB classes (12 legal entities + `O`).
+5. Conduct an optimization ablation study empirically evaluating vanilla SGD ($LR = 5 \times 10^{-3}$) against AdamW ($LR = 2 \times 10^{-5}$) with decoupled weight decay.
+6. Benchmark the 4 Transformer architectures with subword label alignment (`-100` masking) and dual evaluation (Token Accuracy and True Entity Macro F1-Score).
+7. Implement structured legal entity extraction (`extract_court_entities`) demonstrating real-world inference and export the documented pipeline to PDF (`IE-modif-BERT-230411100197.pdf`).
+
+**Process:** [Task 6](IE/06-Transformer-IE-230411100197.ipynb)
+
+
+## UAS — Relational Extraction
+
+**Objective.** Reproduce and modify the ACL-IJCNLP 2021 PRGC relational triple extraction framework on local GPU hardware.
+
+**What to do.**
+1. Survey competitive NLP literature across NER, RE, EE, and CR, selecting ACL-IJCNLP 2021 PRGC (`hy-struggle/PRGC`) and compiling an 11-model SOTA comparison table.
+2. Duplicate the official PRGC pipeline on the **WebNLG\*** benchmark (5,019 train / 703 test sentences, 171 relations) on local NVIDIA GeForce GTX 1650 (8 epochs, achieving Precision 87.29%, Recall 90.32%, F1 88.78%), and export `UAS-Code-230411100197.pdf`.
+3. Modify the framework across parameters/architecture (`emb_fusion=sum` yielding 85.36% F1), comparative dataset (`WebNLG` full-span 216 relations yielding 78.30% F1), real checkpoint ablation (`w/o PRJ` 9.01%, `w/o GCM` 77.04%), and real threshold sensitivity sweep ($\theta_{rel}=0.3$ peaking at 89.20% F1).
+4. Add granular overlapping-triple diagnostics (`Normal`, `EPO`, `SEO`, `SOO` and $N=1\text{--}5+$) plus end-to-end free-text inference (`predict_triples`), exporting `UAS-Modif-230411100197.pdf`.
+5. Produce the academic summary report (`UAS-Summary-230411100197.docx` and `.pdf`) covering points a–n with verified IEEE citations.
+
+**Process:** [Task UAS Code](IE/07-UAS-Code-PRGC-230411100197.ipynb) | [Task UAS Modif](IE/07-UAS-Modif-PRGC-230411100197.ipynb)
+
